@@ -297,7 +297,7 @@ async function checkDojo(browser, name, width, height) {
     assert(await page.locator('input[name="guide"][value="no"]').isChecked());
     assert.equal(await page.locator("#brainstormStart").innerText(),"提出方法と誘導の有無を選んだら、ひとりブレインストーミング開始です！\n慣れてきたら、タイマーをonにしてみましょう🕒");
     assert(await page.locator('input[name="memoMode"][value="photo"]').isChecked());
-    assert.equal(await page.locator("#memoModeHint").innerText(),"※ 試験本番を意識したスタイルです。");
+    assert.equal(await page.locator("#memoModeHint").count(),0);
     assert.equal(await page.locator("#memo-free").isVisible(),false);
     assert(await page.locator("#photoMemoNote").isVisible());
     await page.locator("#ownText").fill("制服は必要ですか。");
@@ -318,7 +318,7 @@ async function checkDojo(browser, name, width, height) {
     await page.locator("#remove-item-2").click();
     await page.locator('input[name="guide"][value="no"]').check();
     await page.locator('input[name="memoMode"][value="text"]').check();
-    assert.equal(await page.locator("#memoModeHint").innerText(),"※ スマホやキーボードでの入力が苦手なら、タイマーの設定時間を多めに設定しましょう。");
+    assert.equal(await page.locator("#memoModeHint").count(),0);
     assert.equal(await page.locator("#photoMemoNote").isVisible(),false);
     await page.locator("#memo-free").fill("直接入力の下書き");
     await page.locator('input[name="memoMode"][value="photo"]').check();
@@ -583,7 +583,7 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator(".timer-guidance summary").innerText(),"（使い方のヒント）");
     await page.locator(".timer-guidance summary").click();
     assert(await page.locator(".timer-guidance .note").isVisible());
-    assert.match(await page.locator(".timer-guidance").innerText(), /構想を練るのが苦手な人は、まずは時間制限を設けずに取り組むのがおすすめです。\s*慣れてきたら、まずは５分のタイマーを設定してみましょう。（最終的には、100wordsで３分が目標です）/);
+    assert.match(await page.locator(".timer-guidance").innerText(), /構想を練るのが苦手な人は、まずは時間制限を設けずに取り組むのがおすすめです。\s*慣れてきたら、まずは５分のタイマーを設定してみましょう。（最終的には、100wordsで３分が目標です）\s*スマホやキーボードでの入力が苦手なら、設定時間は多めに設定しましょう。/);
     await page.locator(".timer-guidance summary").click();
     assert.equal(await page.locator(".timer-guidance").evaluate(e=>e.open),false);
     await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
