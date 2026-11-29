@@ -476,7 +476,7 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(difficultyBank.filter(r=>r.d==="basic").length,12);
     assert.equal(difficultyBank.filter(r=>r.d==="advanced").length,19);
     assert.equal(difficultyBank.filter(r=>r.d==="standard"&&r.k==="personal").length,9);
-    assert.deepEqual(difficultyBank.filter(r=>r.q==="あなたの趣味、部活動、習い事のいずれかについて述べなさい。"),[{k:"personal",q:"あなたの趣味、部活動、習い事のいずれかについて述べなさい。",d:"standard"}]);
+    assert.deepEqual(difficultyBank.filter(r=>r.q==="趣味・部活動・習い事での思い出を書きなさい。"),[{k:"personal",q:"趣味・部活動・習い事での思い出を書きなさい。",d:"standard"}]);
     assert.deepEqual(difficultyBank.filter(r=>r.q==="これまでの人生でうれしかった経験について述べなさい。"),[{k:"personal",q:"これまでの人生でうれしかった経験について述べなさい。",d:"standard"}]);
     for(const [prefix,expected] of [["定額制の動画配信サービス","advanced"],["日本社会の中で変えるべき","basic"],["高校在学中に文系か理系か","advanced"],["学校で生徒を年齢ではなく","advanced"],["外国から日本を訪れる観光客","advanced"]]){
       const matching=difficultyBank.filter(r=>r.q.startsWith(prefix));
