@@ -623,7 +623,7 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator(".timer-guidance summary").innerText(),"（使い方のヒント）");
     await page.locator(".timer-guidance summary").click();
     assert(await page.locator(".timer-guidance .note").isVisible());
-    assert.match(await page.locator(".timer-guidance").innerText(), /構想を練るのが苦手な人は、まずは時間制限を設けずに取り組むのがおすすめです。\s*慣れてきたら、タイマーを設定してみましょう。10分→５分→３分と徐々に短くするのが理想です。\s*スマホやキーボードでの入力が苦手なら、設定時間は長めにしましょう。/);
+    assert.match(await page.locator(".timer-guidance").innerText(), /構想を練るのが苦手な人は、まずは時間制限を設けずに取り組むのがおすすめです。\s*慣れてきたら、タイマーを設定してみましょう。10分→５分→３分と徐々に短くするのが理想です。\s*スマホやキーボードでの入力が苦手なら、設定時間は長めに。/);
     await page.locator(".timer-guidance summary").click();
     assert.equal(await page.locator(".timer-guidance").evaluate(e=>e.open),false);
     await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
