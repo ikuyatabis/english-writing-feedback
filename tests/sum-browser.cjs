@@ -472,9 +472,11 @@ async function checkDojo(browser, name, width, height) {
     assert(await page.locator("#kind").isVisible());
     assert(await page.locator("#difficulty").isVisible());
     const difficultyBank=await page.evaluate(()=>Object.entries(bank).flatMap(([k,qs])=>qs.map(q=>({k,q,d:difficultyOf(k,q)}))));
-    assert.equal(difficultyBank.length,38);
-    assert.equal(difficultyBank.filter(r=>r.d==="basic").length,19);
+    assert.equal(difficultyBank.length,39);
+    assert.equal(difficultyBank.filter(r=>r.d==="basic").length,12);
     assert.equal(difficultyBank.filter(r=>r.d==="advanced").length,19);
+    assert.equal(difficultyBank.filter(r=>r.d==="standard"&&r.k==="personal").length,8);
+    assert.deepEqual(difficultyBank.filter(r=>r.q==="これまでの人生でうれしかった経験について述べなさい。"),[{k:"personal",q:"これまでの人生でうれしかった経験について述べなさい。",d:"standard"}]);
     for(const [prefix,expected] of [["定額制の動画配信サービス","advanced"],["日本社会の中で変えるべき","basic"],["高校在学中に文系か理系か","advanced"],["学校で生徒を年齢ではなく","advanced"],["外国から日本を訪れる観光客","advanced"]]){
       const matching=difficultyBank.filter(r=>r.q.startsWith(prefix));
       assert.equal(matching.length,1,prefix);
@@ -550,8 +552,11 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator("#ownPersonalHint").isVisible(),false);
     await page.locator("#kind").selectOption("opinion");
     assert.equal(await page.locator("#originalPersonalHint").isVisible(),false);
-    await page.locator("#kind").selectOption("personal");
     assert.equal(await page.locator("#difficulty").inputValue(),"basic");
+    assert.deepEqual(await page.locator("#difficulty option").evaluateAll(es=>es.map(e=>[e.value,e.textContent.trim()])),[["basic","基礎"],["advanced","発展"]]);
+    await page.locator("#kind").selectOption("personal");
+    assert.equal(await page.locator("#difficulty").inputValue(),"standard");
+    assert.deepEqual(await page.locator("#difficulty option").evaluateAll(es=>es.map(e=>[e.value,e.textContent.trim()])),[["standard","標準"]]);
     assert.equal(await page.locator("#advancedQuestionAdviceHint").isVisible(),false);
     assert(await page.locator("#basicQuestionAdviceHint").isVisible());
     assert.equal(await page.locator("#basicQuestionAdviceHint").innerText(),"「発展」では、より多角的な視点から構想を深める助言を受けられます。");
@@ -559,8 +564,12 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator("#question").isVisible(),false);
     assert.equal(await page.locator("#next").innerText(),"問題を見る");
     await page.locator("#next").click();
-    assert.match(await page.locator("#question").innerText(),/^（基礎レベル）.+/);
+    assert.match(await page.locator("#question").innerText(),/^（標準）.+/);
     assert(await page.locator("#memo-a").isVisible());
+    await page.locator("#memo-a").fill("経験");
+    const standardPrompt=await capturePrompt();
+    assert.match(standardPrompt,/"問題の難易度": "標準"/);
+    assert.match(standardPrompt,/【学習モード】基礎/);
     await page.locator('input[name="source"][value="own"]').check();
     assert.equal(await page.locator("#kind").isVisible(), false);
     assert.equal(await page.locator("#memo-stance").count(), 0);
