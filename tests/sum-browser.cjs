@@ -175,6 +175,11 @@ async function checkDojo(browser, name, width, height) {
     await page.locator(".tool-howto summary").click();
     assert.equal(await page.locator(".tool-howto").evaluate(e => e.open), true);
     assert.equal(await page.locator(".control-dock").evaluate(e => getComputedStyle(e).position), "sticky");
+    assert.equal(await page.locator('input[name="source"][value="own"]').locator('..').innerText(),"自分で問題を準備する");
+    assert(await page.locator('input[name="problemMode"][value="photo"]').isChecked());
+    assert.equal(await page.locator("#ownText").isVisible(),false);
+    assert(await page.locator("#problemPhotoNote").isVisible());
+    await page.locator('input[name="problemMode"][value="text"]').check();
     await page.locator("#ownText").click({trial:true});
     await page.locator(".tool-howto summary").click();
     assert.equal(await page.locator(".tool-howto").evaluate(e => e.open), false);
