@@ -472,10 +472,11 @@ async function checkDojo(browser, name, width, height) {
     assert(await page.locator("#kind").isVisible());
     assert(await page.locator("#difficulty").isVisible());
     const difficultyBank=await page.evaluate(()=>Object.entries(bank).flatMap(([k,qs])=>qs.map(q=>({k,q,d:difficultyOf(k,q)}))));
-    assert.equal(difficultyBank.length,39);
+    assert.equal(difficultyBank.length,42);
     assert.equal(difficultyBank.filter(r=>r.d==="basic").length,12);
     assert.equal(difficultyBank.filter(r=>r.d==="advanced").length,19);
-    assert.equal(difficultyBank.filter(r=>r.d==="standard"&&r.k==="personal").length,8);
+    assert.equal(difficultyBank.filter(r=>r.d==="standard"&&r.k==="personal").length,11);
+    for(const q of ["あなたの趣味について述べなさい。","これまでに参加した部活動について述べなさい。","これまでに取り組んだ習い事について述べなさい。"])assert.deepEqual(difficultyBank.filter(r=>r.q===q),[{k:"personal",q,d:"standard"}]);
     assert.deepEqual(difficultyBank.filter(r=>r.q==="これまでの人生でうれしかった経験について述べなさい。"),[{k:"personal",q:"これまでの人生でうれしかった経験について述べなさい。",d:"standard"}]);
     for(const [prefix,expected] of [["定額制の動画配信サービス","advanced"],["日本社会の中で変えるべき","basic"],["高校在学中に文系か理系か","advanced"],["学校で生徒を年齢ではなく","advanced"],["外国から日本を訪れる観光客","advanced"]]){
       const matching=difficultyBank.filter(r=>r.q.startsWith(prefix));
