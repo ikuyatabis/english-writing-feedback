@@ -56,10 +56,10 @@ test("HTML includes the official label and all eight menus in the required order
   assert.match(homepage, /<a class="card sum" href="\.\/sum\/">/);
   assert.match(homepage, /<a class="card dojo"[^>]*><span class="new-mark">new<\/span><h2>ブレスト道場<\/h2><p>初めの一歩｜自由英作文<\/p>/);
   assert.match(homepage, /<a class="card ito"[^>]*><h2>伊都への恋文<\/h2>/);
-  assert.match(homepage, /<a class="card sum"[^>]*><h2>より抜き図書館<\/h2>/);
+  assert.match(homepage, /<a class="card sum"[^>]*><h2>よりぬき図書館<\/h2>/);
   assert.match(homepage, /<a class="card eiken"[^>]*><span class="new-mark">試験運用中<\/span>/);
-  assert.match(homepage, /<h2>より抜き図書館<\/h2>/);
-  assert.match(homepage, /<p>船頭多くして船山に上る｜要約問題<\/p>/);
+  assert.match(homepage, /<h2>よりぬき図書館<\/h2>/);
+  assert.match(homepage, /<p>船頭多くして｜要約問題<\/p>/);
   const order = [...homepage.matchAll(/class="card [^"]+" href="\.\/([^/]+)\//g)].map(m => m[1]);
   assert.deepEqual(order, ["brain", "misc", "ito", "trans", "sum", "eiken", "buncan", "mita"]);
   assert.match(homepage, /入試英語の支援ツール<span class="lead-detsu">でつ<\/span>/);

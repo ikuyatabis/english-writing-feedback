@@ -84,10 +84,10 @@ async function checkHome(browser, name, width, height) {
   }
   assert.deepEqual(titles, [
     "ブレスト道場", "持ち込み診療所", "伊都への恋文",
-    "ことのは研究室", "より抜き図書館", "英検の庵",
+    "ことのは研究室", "よりぬき図書館", "英検の庵",
     "待ってろ文キャン", "三田キャンへの道"
   ]);
-  assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして船山に上る｜要約問題');
+  assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして｜要約問題');
   assert.match(await page.locator(".lead").innerText(), /入試英語の支援ツール\s*でつ/);
   assert.equal(await page.locator(".lead-detsu").innerText(), "でつ");
   assert.equal(await page.locator(".lead-detsu").evaluate(e => getComputedStyle(e).display), "block");
@@ -333,7 +333,7 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.getByText("アドバイスのみ（標準）※最速です",{exact:true}).count(),0);
     assert.equal(await page.getByText("※ 不要であれば✓を外してください。",{exact:true}).count(),1);
     assert.equal(await page.locator("#phrases").evaluate(e=>e.parentElement.textContent.trim()),"テーマに即したおすすめフレーズも入手する");
-    assert.equal(await page.locator("#example").evaluate(e=>e.parentElement.textContent.trim()),"英語の解答例も入手する");
+    assert.equal(await page.locator("#example").evaluate(e=>e.parentElement.textContent.trim()),"構想メモを生かした英語の解答例も入手する");
     assert(await page.locator("#example").evaluate(e=>e.parentElement.nextElementSibling.textContent==="※ 不要であれば✓を外してください。"));
     assert.equal(await page.getByText("※英文の解答例の作成には時間がかかる場合があります。",{exact:true}).count(),0);
     assert(await page.locator("#phrases").isChecked());
