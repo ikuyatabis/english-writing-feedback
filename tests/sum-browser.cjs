@@ -289,12 +289,12 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator("header").getByText("Baby steps to giant strides. ― 千里の道も一歩から", { exact: true }).count(), 1);
     assert(await page.locator('input[name="source"][value="own"]').isChecked());
     assert.equal(await page.locator("#kind").isVisible(), false);
-    assert.equal(await page.locator('label[for="kind"]').isVisible(), false);
+    assert.equal(await page.locator('label[for="kind"],label[for="ownKind"]').count(),0);
     assert(await page.locator("#ownKind").isVisible());
     assert.equal(await page.locator("#ownKind").inputValue(), "opinion");
     assert.deepEqual(await page.locator("#ownKind option").evaluateAll(es=>es.map(e=>e.value)),["opinion","advice","personal","own"]);
-    assert.equal(await page.locator('#ownKind option[value="personal"]').textContent(),"自分自身についての記述");
-    assert.equal(await page.locator('#kind option[value="personal"]').textContent(),"自分自身についての記述");
+    assert.deepEqual(await page.locator("#ownKind option").evaluateAll(es=>es.map(e=>e.textContent)),["分類① 意見の表明","分類② 提案・助言","分類③ 自分自身についての記述","指定なし"]);
+    assert.deepEqual(await page.locator("#kind option").evaluateAll(es=>es.map(e=>e.textContent)),["分類① 意見の表明","分類② 提案・助言","分類③ 自分自身についての記述"]);
     assert.equal(await page.locator("#ownPersonalHint").isVisible(),false);
     assert.equal(await page.locator("#originalPersonalHint").isVisible(),false);
     assert(await page.locator("#ownKind").evaluate(e => Boolean(e.compareDocumentPosition(document.getElementById("ownText")) & Node.DOCUMENT_POSITION_FOLLOWING)));
