@@ -303,6 +303,10 @@ async function checkDojo(browser, name, width, height) {
     await page.locator("#ownText").fill("制服は必要ですか。");
     let photoPrompt=await capturePrompt();
     assert.match(photoPrompt,/写真が未添付の場合は/);
+    const assertPhotoReadingPolicy=prompt=>{
+      for(const part of ["【写真の判読不能箇所の確認：最優先指示】","確認が済むまでこれらの処理を保留する","直前・直後の短い日本語または英語を引用","判読不能箇所を [?] で示す","合理的な候補がある場合だけ","番号を付けて一度にまとめて尋ねる","全文の再入力は求めない","確認への回答それ自体を構想メモの改善・訂正として扱わない","軽微な判読上の疑義まで一律に確認・保留を求めない","Word・PDFファイルは作成しない"])assert(prompt.includes(part),part);
+    };
+    assertPhotoReadingPolicy(photoPrompt);
     assert.match(photoPrompt,/"提出方法": "写真をChatGPTに添付"/);
     assert(await page.locator('input[name="problemMode"][value="text"]').isChecked());
     await page.locator('input[name="problemMode"][value="photo"]').check();
@@ -311,12 +315,14 @@ async function checkDojo(browser, name, width, height) {
     const bothPhotos=await capturePrompt();
     assert.match(bothPhotos,/【写真で提出する問題文：最優先確認】/);
     assert.match(bothPhotos,/問題文と構想メモの両方を写真で提出する指定/);
+    assertPhotoReadingPolicy(bothPhotos);
     assert(!bothPhotos.includes("制服は必要ですか。"));
     await page.locator('input[name="memoMode"][value="text"]').check();
     await page.locator("#memo-free").fill("写真問題の構想");
     const problemOnly=await capturePrompt();
     assert.match(problemOnly,/写真で提出する問題文/);
     assert.match(problemOnly,/写真問題の構想/);
+    assertPhotoReadingPolicy(problemOnly);
     assert(!problemOnly.includes("【写真で提出する構想メモ：最優先確認】"));
     await page.locator("#memo-free").fill("");
     await page.locator('input[name="memoMode"][value="photo"]').check();
