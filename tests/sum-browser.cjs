@@ -463,6 +463,15 @@ async function checkDojo(browser, name, width, height) {
     assert(!(await page.locator("#ownText").isVisible()));
     assert(await page.locator("#kind").isVisible());
     assert(await page.locator("#difficulty").isVisible());
+    const difficultyBank=await page.evaluate(()=>Object.entries(bank).flatMap(([k,qs])=>qs.map(q=>({k,q,d:difficultyOf(k,q)}))));
+    assert.equal(difficultyBank.length,38);
+    assert.equal(difficultyBank.filter(r=>r.d==="basic").length,19);
+    assert.equal(difficultyBank.filter(r=>r.d==="advanced").length,19);
+    for(const [prefix,expected] of [["定額制の動画配信サービス","advanced"],["日本社会の中で変えるべき","basic"],["高校在学中に文系か理系か","advanced"],["学校で生徒を年齢ではなく","advanced"],["外国から日本を訪れる観光客","advanced"]]){
+      const matching=difficultyBank.filter(r=>r.q.startsWith(prefix));
+      assert.equal(matching.length,1,prefix);
+      assert.equal(matching[0].d,expected,prefix);
+    }
     assert.equal(await page.locator("#advancedQuestionAdviceHint").isVisible(),false);
     assert(await page.locator("#basicQuestionAdviceHint").isVisible());
     assert.equal(await page.locator("#basicQuestionAdviceHint").innerText(),"「発展」では、より多角的な視点から構想を深める助言を受けられます。");
