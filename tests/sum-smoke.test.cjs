@@ -361,3 +361,32 @@ test("Free-plan thinking guidance is identical across the homepage and all eight
     else assert.equal(guide, expected, file);
   }
 });
+
+
+test("Brain original questions are shuffled without repetition within each category and difficulty", () => {
+  const source = fs.readFileSync(path.join(__dirname, "..", "brain", "index.html"), "utf8");
+  const bankStart = source.indexOf("const bank=");
+  const bankEnd = source.indexOf("function syncDifficulty()", bankStart);
+  const orderStart = source.indexOf("const questionOrders=new Map()");
+  const orderEnd = source.indexOf("let current=", orderStart);
+  assert(bankStart >= 0 && bankEnd > bankStart && orderStart >= 0 && orderEnd > orderStart);
+  const context = vm.createContext({});
+  vm.runInContext(source.slice(bankStart, bankEnd) + source.slice(orderStart, orderEnd), context);
+  const groups = JSON.parse(vm.runInContext("JSON.stringify(Object.entries(bank).flatMap(([k, qs]) => [...new Set(qs.map(q => difficultyOf(k, q)))].map(d => ({k, d, pool: qs.filter(q => difficultyOf(k, q) === d)}))))", context));
+  assert.equal(groups.length, 5);
+  assert.equal(groups.reduce((n,g)=>n+g.pool.length,0),41);
+  const draw = g => vm.runInContext("nextOriginalQuestion("+JSON.stringify(g.k)+","+JSON.stringify(g.d)+")", context);
+  for (const g of groups) {
+    g.seen = [draw(g)];
+    assert(g.pool.includes(g.seen[0]));
+  }
+  // Switching category/difficulty must not reset the other groups' orders.
+  for (const g of groups) {
+    while (g.seen.length < g.pool.length) g.seen.push(draw(g));
+    assert.equal(new Set(g.seen).size,g.pool.length,g.k+":"+g.d);
+    assert.deepEqual([...g.seen].sort(),[...g.pool].sort());
+    const second = Array.from({length:g.pool.length},()=>draw(g));
+    if (g.pool.length > 1) assert.notEqual(second[0],g.seen.at(-1));
+    assert.deepEqual([...second].sort(),[...g.pool].sort());
+  }
+});

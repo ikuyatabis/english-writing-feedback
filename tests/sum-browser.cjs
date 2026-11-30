@@ -770,6 +770,34 @@ async function checkDojo(browser, name, width, height) {
   }finally{await context.close();}
 }
 
+async function checkOriginalQuestionOrder(browser) {
+  const context=await browser.newContext({viewport:{width:390,height:844}});
+  try {
+    const page=await context.newPage();
+    await page.goto(pathToFileURL(path.resolve(__dirname,"..","brain","index.html")).href);
+    await page.locator('input[name="source"][value="original"]').check();
+    const groups=await page.evaluate(()=>Object.entries(bank).flatMap(([k,qs])=>[...new Set(qs.map(q=>difficultyOf(k,q)))].map(d=>({k,d,pool:qs.filter(q=>difficultyOf(k,q)===d)}))));
+    const select=async g=>{
+      await page.locator("#kind").selectOption(g.k);
+      if(g.k!=="personal")await page.locator("#difficulty").selectOption(g.d);
+    };
+    const draw=async()=>{
+      await page.locator("#next").click();
+      return (await page.locator("#question").innerText()).replace(/^（[^）]+）/,"");
+    };
+    for(const g of groups){await select(g);g.first=await draw();assert(g.pool.includes(g.first));}
+    for(const g of groups){
+      await select(g);
+      const seen=[g.first];
+      while(seen.length<g.pool.length)seen.push(await draw());
+      assert.deepEqual([...seen].sort(),[...g.pool].sort(),g.k+":"+g.d);
+      const firstNext=await draw();
+      assert(g.pool.includes(firstNext));
+      if(g.pool.length>1)assert.notEqual(firstNext,seen.at(-1));
+    }
+  }finally{await context.close();}
+}
+
 async function checkHistory(browser, name, width, height) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   await context.route(/fonts\.googleapis\.com|fonts\.gstatic\.com/, route => route.abort());
@@ -849,6 +877,7 @@ async function checkAuditHowto(browser, width, height) {
     await checkHome(browser, "desktop", 1365, 900);
     await checkHome(browser, "mobile", 390, 844);
     await checkHome(browser, "small-mobile", 320, 700);
+    await checkOriginalQuestionOrder(browser);
     await checkDojo(browser, "desktop", 1365, 900);
     await checkDojo(browser, "tablet", 820, 1180);
     await checkDojo(browser, "mobile", 390, 844);
