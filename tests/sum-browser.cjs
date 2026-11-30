@@ -300,7 +300,7 @@ async function checkDojo(browser, name, width, height) {
     assert(await page.locator("#ownKind").evaluate(e => Boolean(e.compareDocumentPosition(document.getElementById("ownText")) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.locator("#difficulty").isVisible(), false);
     assert(await page.locator('input[name="guide"][value="no"]').isChecked());
-    assert.equal(await page.locator("#brainstormStart").innerText(),"誘導の有無を選んだら、ひとりブレインストーミング開始です！慣れてきたら、タイマーをonに🕒");
+    assert.equal(await page.locator("#brainstormStart").innerText(),"誘導の有無を選んだら、ひとりブレインストーミング開始です！ 慣れてきたら、タイマーをonに🕒");
     assert(await page.locator('input[name="memoMode"][value="photo"]').isChecked());
     assert.equal(await page.locator("#memoModeHint").count(),0);
     assert.equal(await page.locator("#memo-free").isVisible(),false);
