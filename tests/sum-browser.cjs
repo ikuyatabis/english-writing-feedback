@@ -472,10 +472,11 @@ async function checkDojo(browser, name, width, height) {
     assert(await page.locator("#kind").isVisible());
     assert(await page.locator("#difficulty").isVisible());
     const difficultyBank=await page.evaluate(()=>Object.entries(bank).flatMap(([k,qs])=>qs.map(q=>({k,q,d:difficultyOf(k,q)}))));
-    assert.equal(difficultyBank.length,40);
+    assert.equal(difficultyBank.length,41);
     assert.equal(difficultyBank.filter(r=>r.d==="basic").length,12);
     assert.equal(difficultyBank.filter(r=>r.d==="advanced").length,19);
-    assert.equal(difficultyBank.filter(r=>r.d==="standard"&&r.k==="personal").length,9);
+    assert.equal(difficultyBank.filter(r=>r.d==="standard"&&r.k==="personal").length,10);
+    assert.deepEqual(difficultyBank.filter(r=>r.q==="あなたの恩師・お世話になった人について書きなさい。"),[{k:"personal",q:"あなたの恩師・お世話になった人について書きなさい。",d:"standard"}]);
     assert.deepEqual(difficultyBank.filter(r=>r.q==="趣味・部活動・習い事での思い出を書きなさい。"),[{k:"personal",q:"趣味・部活動・習い事での思い出を書きなさい。",d:"standard"}]);
     assert.deepEqual(difficultyBank.filter(r=>r.q==="これまでの人生でうれしかった経験について述べなさい。"),[{k:"personal",q:"これまでの人生でうれしかった経験について述べなさい。",d:"standard"}]);
     for(const [prefix,expected] of [["定額制の動画配信サービス","advanced"],["日本社会の中で変えるべき","basic"],["高校在学中に文系か理系か","advanced"],["学校で生徒を年齢ではなく","advanced"],["外国から日本を訪れる観光客","advanced"]]){
