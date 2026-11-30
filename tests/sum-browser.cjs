@@ -402,8 +402,8 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator(".output-format-picker .note").innerText(),"Word・PDFはJIS B5（182×257 mm）・縦向き。");
     assert.equal(await page.getByText("アドバイスのみ（標準）※最速です",{exact:true}).count(),0);
     assert.equal(await page.getByText("※ 必要に応じて✓を入れてください。",{exact:true}).count(),1);
-    assert.equal(await page.locator("#phrases").evaluate(e=>e.parentElement.textContent.trim()),"テーマに即したおすすめフレーズも入手する");
-    assert.equal(await page.locator("#example").evaluate(e=>e.parentElement.textContent.trim()),"構想メモを生かした英語の解答例も入手する");
+    assert.equal(await page.locator("#phrases").evaluate(e=>e.parentElement.textContent.trim()),"テーマに即したおすすめフレーズを入手する");
+    assert.equal(await page.locator("#example").evaluate(e=>e.parentElement.textContent.trim()),"構想メモを生かした英語の解答例を入手する");
     assert(await page.locator("#example").evaluate(e=>e.parentElement.nextElementSibling.textContent==="※ 必要に応じて✓を入れてください。"));
     assert.equal(await page.getByText("※英文の解答例の作成には時間がかかる場合があります。",{exact:true}).count(),0);
     assert(await page.locator("#phrases").isChecked());
