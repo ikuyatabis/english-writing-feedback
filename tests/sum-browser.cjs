@@ -105,7 +105,7 @@ async function checkHome(browser, name, width, height) {
   }));
   assert.equal(bounds.length, 8, "Homepage must show eight content cards");
   assert.equal(await page.locator(".card.dojo").getAttribute("href"), "./brain/");
-  assert.equal(await page.locator(".card.dojo p").innerText(), "千里の道も｜自由英作文");
+  assert.equal(await page.locator(".card.dojo p").innerText(), "自由英作文入門");
   assert.equal(await page.locator(".card.eiken p").innerText(), "準1～準2p｜ライティング");
   if(name==="mobile"){
     await page.setViewportSize({width:852,height:393});
