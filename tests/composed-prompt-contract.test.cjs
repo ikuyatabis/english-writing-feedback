@@ -170,7 +170,7 @@ test("Brain dojo: bank, syntax, defaults, mode and optional output contracts",()
  const html=fs.readFileSync(path.join(root,"brain/index.html"),"utf8");
  const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];new vm.Script(js);
  assert.match(html,/name="level" value="basic" checked/);assert.match(html,/name="level" value="basic" checked> 基礎/);assert.match(html,/name="level" value="advanced"> 発展/);assert.match(html,/<option value="basic">基礎<\/option><option value="advanced">発展<\/option>/);assert.doesNotMatch(html,/value="(?:standard|applied)"/);assert.match(html,/画面表示のみ（標準）※最速です/);assert.match(html,/name="output" value="screen" checked/);
- assert.match(html,/type="checkbox" id="phrases" checked>/);assert.match(html,/type="checkbox" id="example">/);
+ assert.match(html,/type="checkbox" id="phrases" checked>/);assert.match(html,/type="checkbox" id="example" checked>/);
  assert.match(html,/clock\.overtime/);assert.doesNotMatch(html,/スタンダード|アドバンスト/);
  const bankCode=js.slice(js.indexOf("const bank="),js.indexOf("function syncDifficulty"));
  const bankContext=vm.createContext({});vm.runInContext(bankCode,bankContext);
