@@ -64,7 +64,9 @@ function checkMenu(html, page) {
   assert.deepEqual(labels.map(x => x[1].trim()), expectedMenu.map(([, label]) => label), page + ": user-facing labels");
 }
 
+const paginationRule = "段落の改ページ設定は使用禁止とする。見出し・本文・表内・空行を含む全段落で，「次の段落と分離しない」（keepNext），「段落を分割しない」（keepLines），「段落前で改ページする」（pageBreakBefore），「改ページ時１行残して段落を区切らない」（widowControl）をすべて無効にする。標準スタイル・継承元・直接段落書式のいずれからも有効にならないようにし，ページの区切りは自然な自動改ページに任せる。完成.docxの段落・スタイル設定を検査し，これらの設定が有効な段落がないことを確認し，編集記号表示時に改ページ設定に由来する行頭の黒い点・四角が出ない状態にしてから提供する。";
 const commonWordRequirements = [
+  paginationRule,
   "【Word書式：共通仕様】",
   "JIS B5（182×257mm）縦",
   "余白は上下左右とも15mm",
@@ -154,4 +156,18 @@ test("Clinic score is displayed first without changing other content display ord
   }
   const eiken = fs.readFileSync(path.join(root, "eiken", "index.html"), "utf8");
   assert(eiken.includes("【表示順】①形式・語数・設問条件の確認"));
+});
+
+
+test("Brain dojo: pagination prohibition in actual Word-based output instructions only", () => {
+  const html = fs.readFileSync(path.join(root,"brain","index.html"),"utf8");
+  const start=html.indexOf("function build(){"), end=html.indexOf("\nasync function copyText",start);
+  assert(start>=0 && end>start);
+  const source=html.slice(start,end);
+  for(const mode of modes){
+    const values={ownText:{value:"制服は必要ですか。"},ownKind:{value:"opinion",selectedOptions:[{textContent:"意見の表明"}]},kind:{value:"opinion",selectedOptions:[{textContent:"意見の表明"}]},difficulty:{value:"basic"},phrases:{checked:true},example:{checked:true}};
+    const ctx={ $:id=>values[id],chosen:n=>({source:"own",level:"basic",output:mode,guide:"no",problemMode:"text",memoMode:"text"})[n], paperProblem:()=>false,paperMemo:()=>false,memoEntries:()=>[{id:"memo-free",value:"安全面"}],document:{querySelector:()=>({textContent:"構想メモ"})},difficultyLabel:v=>v,current:"" };
+    const prompt=vm.runInNewContext(source+"\nbuild();",ctx,{timeout:3000});
+    assert.equal(prompt.includes(paginationRule),mode!=="screen",mode);
+  }
 });

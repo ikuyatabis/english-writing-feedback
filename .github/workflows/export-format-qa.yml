@@ -11,6 +11,7 @@ on:
       - "trans/index.html"
       - "sum/index.html"
       - "eiken/index.html"
+      - "brain/index.html"
       - "tests/export-format-contract.test.cjs"
       - "tests/composed-prompt-contract.test.cjs"
       - ".github/workflows/export-format-qa.yml"
@@ -23,6 +24,7 @@ on:
       - "trans/index.html"
       - "sum/index.html"
       - "eiken/index.html"
+      - "brain/index.html"
       - "tests/export-format-contract.test.cjs"
       - "tests/composed-prompt-contract.test.cjs"
       - ".github/workflows/export-format-qa.yml"
@@ -39,5 +41,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Test all seven content pages and four export modes
+      - name: Test all eight content pages and four export modes
         run: node --test tests/export-format-contract.test.cjs tests/composed-prompt-contract.test.cjs
