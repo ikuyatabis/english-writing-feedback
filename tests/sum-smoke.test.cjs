@@ -390,3 +390,39 @@ test("Brain original questions are shuffled without repetition within each categ
     assert.deepEqual([...second].sort(),[...g.pool].sort());
   }
 });
+
+
+test("Brain original question shuffle uses controlled random values and preserves the order until exhaustion", () => {
+  const source = fs.readFileSync(path.join(__dirname, "..", "brain", "index.html"), "utf8");
+  const bankStart = source.indexOf("const bank=");
+  const bankEnd = source.indexOf("function syncDifficulty()", bankStart);
+  const orderStart = source.indexOf("const questionOrders=new Map()");
+  const orderEnd = source.indexOf("let current=", orderStart);
+  assert(bankStart >= 0 && bankEnd > bankStart && orderStart >= 0 && orderEnd > orderStart);
+  const setup = source.slice(bankStart, bankEnd) + source.slice(orderStart, orderEnd);
+  const fixture = vm.createContext({});
+  vm.runInContext(setup, fixture);
+  const groups = JSON.parse(vm.runInContext("JSON.stringify(Object.entries(bank).flatMap(([k, qs]) => [...new Set(qs.map(q => difficultyOf(k, q)))].map(d => ({k, d, pool: qs.filter(q => difficultyOf(k, q) === d)}))))", fixture));
+  const eligible = groups.filter(g => g.pool.length >= 3);
+  assert(eligible.length > 0, "Need at least one pool with three or more questions");
+  for (const g of eligible) {
+    const n = g.pool.length;
+    // Fisher-Yates: choosing the current index leaves the order unchanged;
+    // choosing index zero at each step rotates the original order left once.
+    for (const [value, expected] of [
+      [0.999999, g.pool],
+      [0, [...g.pool.slice(1), g.pool[0]]],
+    ]) {
+      let calls = 0;
+      const context = vm.createContext({ randomForTest: () => { calls++; return value; } });
+      vm.runInContext(setup + "\nMath.random = randomForTest;", context);
+      const draw = () => vm.runInContext("nextOriginalQuestion(" + JSON.stringify(g.k) + "," + JSON.stringify(g.d) + ")", context);
+      const actual = [];
+      for (let i = 0; i < n; i++) {
+        actual.push(draw());
+        assert.equal(calls, n - 1, g.k + ":" + g.d + " must shuffle once per cycle");
+      }
+      assert.deepEqual(actual, expected, g.k + ":" + g.d + " random=" + value);
+    }
+  }
+});
