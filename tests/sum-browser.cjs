@@ -9,6 +9,17 @@ const target = pathToFileURL(path.resolve(__dirname, "..", "sum", "index.html"))
 const homeTarget = pathToFileURL(path.resolve(__dirname, "..", "index.html")).href;
 const historyTarget = pathToFileURL(path.resolve(__dirname, "..", "history", "index.html")).href;
 const artifacts = path.resolve(__dirname, "..", "test-artifacts");
+// Verify the shared circled item-number typography and the dojo source-first structure.
+for(const name of ["brain/index.html","misc/index.html","ito/index.html","trans/index.html","sum/index.html","eiken/index.html","buncan/index.html","mita/index.html"]){
+  const html=fs.readFileSync(path.resolve(__dirname,"..",name),"utf8");
+  assert(html.includes("項目番号として用いる丸付き数字（①②③④…）は，その文字自体の和文・欧文フォント（eastAsia／ASCII／hAnsi）をすべてＭＳ ゴシックに直接指定し，東アジア文字優先（hint=eastAsia）を設定し，太字とする。通常の英数字に対するCenturyの指定を継承させない。"),name+" circled item numbers");
+}
+{
+  const dojo=fs.readFileSync(path.resolve(__dirname,"..","brain","index.html"),"utf8");
+  assert(dojo.includes("タイトルは「ブレスト道場／構想メモへのアドバイス」とする。タイトルの直後に【入力された問題・課題】の独立した見出しを設け、実際の問題文・課題を全文掲載する。画面入力・オリジナル問題・写真提出のいずれでも、誤字・脱字、句読点、全角・半角、意味のある改行や空白を勝手に変更せず、写真は既定の判読・確認手順に従う。「課題：」に続けて１行で示す形式にしない。次に【入力された構想メモ】、その後に【良い点】【改善点】を置き、英語表現への指摘は必要時に示し、【おすすめフレーズ】【英語の解答例】は希望時のみ続ける。Word・PDFではタイトルと各項目見出しをＭＳ ゴシック・太字・10.5ptとし、原資料・助言の本文は通常書式を用い、タイトル後及び独立項目間には既定の空行を入れる。"));
+  assert(dojo.includes("$('ownText').value:current"));
+  assert(dojo.includes("if(!problemPhoto&&!q.trim())"));
+}
 // Dojo phrase typography: regular Century by default, selective Century Schoolbook bold.
 {
   const dojo=fs.readFileSync(path.resolve(__dirname,"..","brain","index.html"),"utf8");
@@ -324,7 +335,7 @@ async function checkDojo(browser, name, width, height) {
       for(const part of ["【写真の判読不能箇所の確認：最優先指示】","確認が済むまでこれらの処理を保留する","直前・直後の短い日本語または英語を引用","判読不能箇所を [?] で示す","合理的な候補がある場合だけ","番号を付けて一度にまとめて尋ねる","全文の再入力は求めない","確認への回答それ自体を構想メモの改善・訂正として扱わない","軽微な判読上の疑義まで一律に確認・保留を求めない","Word・PDFファイルは作成しない"])assert(prompt.includes(part),part);
     };
     const assertMemoReprintPolicy=prompt=>{
-      for(const clause of ["【構想メモの原文再掲・解釈：必須】","課題の直後、良い点・改善点などの助言の前に","【入力された構想メモ】","句読点（「、」「，」等）","原文保持を通常の表記統一","意味や助言に影響しない軽微な日本語の誤字・脱字は指摘せず","該当する原文とどのように解釈したか","英語表現の明らかな誤りに対する既定の学習上の指摘"])assert(prompt.includes(clause),clause);
+      for(const clause of ["【構想メモの原文再掲・解釈：必須】","【入力された問題・課題】の直後、良い点・改善点などの助言の前に","【入力された構想メモ】","句読点（「、」「，」等）","原文保持を通常の表記統一","意味や助言に影響しない軽微な日本語の誤字・脱字は指摘せず","該当する原文とどのように解釈したか","英語表現の明らかな誤りに対する既定の学習上の指摘"])assert(prompt.includes(clause),clause);
     };
     assertMemoReprintPolicy(photoPrompt);
     assertPhotoReadingPolicy(photoPrompt);
