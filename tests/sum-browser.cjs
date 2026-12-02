@@ -9,6 +9,12 @@ const target = pathToFileURL(path.resolve(__dirname, "..", "sum", "index.html"))
 const homeTarget = pathToFileURL(path.resolve(__dirname, "..", "index.html")).href;
 const historyTarget = pathToFileURL(path.resolve(__dirname, "..", "history", "index.html")).href;
 const artifacts = path.resolve(__dirname, "..", "test-artifacts");
+// All export prompts use quiet screen mode and actual milestone-only file progress.
+for(const name of ["brain/index.html","misc/index.html","ito/index.html","trans/index.html","sum/index.html","eiken/index.html","buncan/index.html","mita/index.html"]){
+  const html=fs.readFileSync(path.resolve(__dirname,"..",name),"utf8");
+  assert(html.includes("【画面表示のみ：速度優先】進捗表示や作業経過の報告は自主的に行わず，必要な確認を除き，結果を直接画面に示す。Word・PDFファイルは作成しない。"),name+" screen mode");
+  assert(html.includes("【Word・PDF出力時の進捗表示：共通規定】画面上の作業中メッセージを表示できる場合は，本来の処理の節目で，次の５段階の進捗を簡潔に示す。第１段階　問題・答案の確認／第２段階　採点・添削／第３段階　改善例・解答例の作成／第４段階　指定形式のファイル作成／第５段階　最終確認。各段階の名称は実際のコンテンツ・依頼に合わせる（構想メモの確認・構想への助言・希望されたフレーズや解答例の作成等）。希望されていない作業は追加せず，第３段階は必要に応じて学習資料の整理とする。第４段階はWordのみならWordファイルの作成，PDFのみならPDFファイルの作成，両方ならWord・PDFファイルの作成と表示する。可能なら５段階の一覧で完了済みを✓，現在の工程を太字と「処理中」，未着手を未完了として示し，末尾に「５工程中○工程が完了」と実際の完了工程数を示す。１回の表示を簡潔にし，実際に工程が変わったときだけ更新する。工程の完了が確認できない場合は完了と表示しない。工程数は所要時間や処理全体の進捗率ではないため，残り時間・時間ベースの進捗率を推測で表示しない。進捗表示のための別処理・待機・ツール呼び出し・確認・利用者との往復は追加しない。作業中メッセージを表示できない場合は進捗表示を省略し，処理を継続する。進捗一覧を完成ファイルや最終回答に記載しない。保留・失敗の場合は既定の案内を優先し，完了したと装わない。技術的な作業報告は従来どおり省く。"),name+" file progress");
+}
 // Verify the shared circled item-number typography and the dojo source-first structure.
 for(const name of ["brain/index.html","misc/index.html","ito/index.html","trans/index.html","sum/index.html","eiken/index.html","buncan/index.html","mita/index.html"]){
   const html=fs.readFileSync(path.resolve(__dirname,"..",name),"utf8");
