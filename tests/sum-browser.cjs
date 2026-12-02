@@ -493,6 +493,8 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator("#question").isVisible(),false);
     assert.equal(await page.locator("#question").textContent(),"");
     assert.equal(await page.locator("#next").innerText(),"問題を見る");
+    const questionControlGap=await page.evaluate(()=>document.getElementById("next").getBoundingClientRect().top-document.getElementById("difficulty").getBoundingClientRect().bottom);
+    assert(questionControlGap>=11.5,"Question button must have at least 12px of vertical spacing after the difficulty selector");
     await page.locator('input[name="level"][value="advanced"]').check();
     assert(await page.locator("#advancedQuestionAdviceHint").isVisible());
     assert.equal(await page.locator("#basicQuestionAdviceHint").isVisible(),false);
