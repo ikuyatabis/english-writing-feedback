@@ -9,6 +9,12 @@ const target = pathToFileURL(path.resolve(__dirname, "..", "sum", "index.html"))
 const homeTarget = pathToFileURL(path.resolve(__dirname, "..", "index.html")).href;
 const historyTarget = pathToFileURL(path.resolve(__dirname, "..", "history", "index.html")).href;
 const artifacts = path.resolve(__dirname, "..", "test-artifacts");
+// All canonical export prompts must suppress technical status reports without skipping validation.
+for(const name of ["brain/index.html","misc/index.html","ito/index.html","trans/index.html","sum/index.html","eiken/index.html","buncan/index.html","mita/index.html"]){
+  const html=fs.readFileSync(path.resolve(__dirname,"..",name),"utf8");
+  for(const clause of ["【ファイル作成時の画面表示：共通最優先規定】","検証を省略しない","技術的な作業経過や検証結果","原則として完成ファイルのダウンロードリンクのみ","実質的な支障が残る場合","目視検証だけに代替フォントを使用したことは，それ自体を報告しない"])assert(html.includes(clause),name+" missing "+clause);
+  assert(!html.includes("置換や埋め込みの制約があれば利用者に明示する"),name+" contradictory font disclosure");
+}
 fs.mkdirSync(artifacts, { recursive: true });
 
 async function checkPage(browser, name, width, height) {
