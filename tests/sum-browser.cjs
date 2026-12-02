@@ -9,6 +9,12 @@ const target = pathToFileURL(path.resolve(__dirname, "..", "sum", "index.html"))
 const homeTarget = pathToFileURL(path.resolve(__dirname, "..", "index.html")).href;
 const historyTarget = pathToFileURL(path.resolve(__dirname, "..", "history", "index.html")).href;
 const artifacts = path.resolve(__dirname, "..", "test-artifacts");
+// Dojo phrase typography: regular Century by default, selective Century Schoolbook bold.
+{
+  const dojo=fs.readFileSync(path.resolve(__dirname,"..","brain","index.html"),"utf8");
+  assert(dojo.includes("おすすめフレーズの英語はCentury（通常色・非太字）を基本とし、強調が必要な箇所に限りCentury Schoolbookの太字（Bold）を使用する。おすすめフレーズ全体を一律に太字にしない"));
+  assert(!dojo.includes("おすすめフレーズの英語はCentury Schoolbook Bold（通常色）"));
+}
 // All canonical export prompts must suppress technical status reports without skipping validation.
 for(const name of ["brain/index.html","misc/index.html","ito/index.html","trans/index.html","sum/index.html","eiken/index.html","buncan/index.html","mita/index.html"]){
   const html=fs.readFileSync(path.resolve(__dirname,"..",name),"utf8");
