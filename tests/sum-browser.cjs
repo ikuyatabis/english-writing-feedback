@@ -852,6 +852,11 @@ async function checkTranslationZeroScore(browser, name, width, height) {
     assert.equal(await points.inputValue(), "20");
     assert.equal(await button.innerText(), "０点に設定する");
     assert.equal(await button.getAttribute("type"), "button");
+    const hint = page.locator("#scoreHint");
+    assert.equal(await hint.innerText(), "※ヒント：０点に設定すると得点なしで採点します");
+    assert.equal(await points.getAttribute("aria-describedby"), "scoreHint");
+    assert.equal(await hint.evaluate(e => getComputedStyle(e).color), "rgb(204, 0, 0)");
+    assert.equal(await hint.evaluate(e => getComputedStyle(e).fontWeight), "700");
     const unit = page.locator(".score-row .score-unit");
     assert.equal(await unit.innerText(), "点満点");
     const p = await points.boundingBox(), u = await unit.boundingBox(), b = await button.boundingBox();
