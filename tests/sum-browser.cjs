@@ -862,6 +862,7 @@ async function checkHistory(browser, name, width, height) {
       };
     }));
     assert(entries.length > 0, "History must have dated entries");
+    assert(entries.some(entry => entry.date === "2026-11-30" && entry.description === "ブレスト道場を更新（入力方法を刷新）" && entry.links.includes("../brain/")), "Missing 2026-11-30 brainstorm input update");
     for (let i = 0; i < entries.length; i++) {
       const entry = entries[i];
       assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/, "History machine date");
