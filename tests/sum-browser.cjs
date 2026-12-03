@@ -836,6 +836,39 @@ async function checkOriginalQuestionOrder(browser) {
   }finally{await context.close();}
 }
 
+
+async function checkTranslationZeroScore(browser, name, width, height) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await context.route(/fonts\.googleapis\.com|fonts\.gstatic\.com/, route => route.abort());
+  try {
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(pathToFileURL(path.resolve(__dirname, "..", "trans", "index.html")).href, { waitUntil: "domcontentloaded" });
+    const points = page.locator("#examPoints"), button = page.locator("#zeroScore");
+    assert.equal(await points.inputValue(), "20");
+    assert.equal(await button.innerText(), "０点に設定する");
+    assert.equal(await button.getAttribute("type"), "button");
+    const p = await points.boundingBox(), b = await button.boundingBox();
+    assert(p && b && b.x >= p.x + p.width && Math.abs((p.y+p.height/2)-(b.y+b.height/2)) <= 2 && b.x+b.width <= width, name+" translation zero-score shortcut must fit to the right of points");
+    await page.locator("#problem").fill("私は昨日図書館へ行った。");
+    await page.locator("#answer").fill("I went to the library yesterday.");
+    await button.click();
+    assert.equal(await points.inputValue(), "0");
+    assert.match(await page.evaluate(() => makePrompt()), /配点：0点。点数・減点数値は表示せず/);
+    await points.fill("25");
+    assert.match(await page.evaluate(() => makePrompt()), /配点：25点。これを満点として/);
+    await points.fill("");
+    assert.match(await page.evaluate(() => makePrompt()), /配点未入力。点数・減点数値は表示せず/);
+    await button.click();
+    assert.equal(await points.inputValue(), "0");
+    assert.equal(await page.locator("#answer").inputValue(), "I went to the library yesterday.");
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+}
+
 async function checkHistory(browser, name, width, height) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   await context.route(/fonts\.googleapis\.com|fonts\.gstatic\.com/, route => route.abort());
@@ -922,6 +955,10 @@ async function checkAuditHowto(browser, width, height) {
     await checkDojo(browser, "mobile", 390, 844);
     await checkDojo(browser, "iphone15pro-portrait", 393, 852);
     await checkDojo(browser, "small-mobile", 320, 700);
+    await checkTranslationZeroScore(browser, "desktop", 1365, 900);
+    await checkTranslationZeroScore(browser, "mobile", 390, 844);
+    await checkTranslationZeroScore(browser, "small-mobile", 320, 700);
+    await checkTranslationZeroScore(browser, "landscape", 852, 393);
     await checkHistory(browser, "desktop", 1365, 900);
     await checkHistory(browser, "mobile", 390, 844);
     await checkHistory(browser, "small-mobile", 320, 700);
