@@ -846,6 +846,9 @@ async function checkTranslationZeroScore(browser, name, width, height) {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(pathToFileURL(path.resolve(__dirname, "..", "trans", "index.html")).href, { waitUntil: "domcontentloaded" });
     const points = page.locator("#examPoints"), button = page.locator("#zeroScore");
+    assert.equal(await page.locator('label[for="examPoints"]').count(), 0);
+    assert.equal(await points.getAttribute("aria-label"), "配点");
+    assert.equal(await page.getByText("自由に変更できます。０または空欄に設定した場合は、得点を付けずに添削します。", { exact: true }).count(), 0);
     assert.equal(await points.inputValue(), "20");
     assert.equal(await button.innerText(), "０点に設定する");
     assert.equal(await button.getAttribute("type"), "button");
