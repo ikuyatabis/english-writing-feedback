@@ -127,6 +127,14 @@ async function checkHome(browser, name, width, height) {
   page.on("pageerror", err => errors.push(err.message));
   await page.goto(homeTarget, { waitUntil: "domcontentloaded" });
   const titles = await page.locator(".grid .card h2").evaluateAll(nodes => nodes.map(node => node.firstChild?.textContent?.trim() || ""));
+  for (const [selector, weight] of [["h1","800"],[".card h2","800"],[".howto-title","700"]]) {
+    const styles = await page.locator(selector).evaluateAll(nodes => nodes.map(node => ({family:getComputedStyle(node).fontFamily,weight:getComputedStyle(node).fontWeight})));
+    assert(styles.length > 0, "Missing homepage heading "+selector);
+    for (const style of styles) {
+      assert.match(style.family, /^["']?Shippori Mincho["']?,/);
+      assert.equal(style.weight, weight);
+    }
+  }
   assert.equal(await page.locator(".card.ito .new-mark").count(), 0);
   assert.equal(await page.locator(".card.sum .new-mark").count(), 0);
   assert.equal(await page.locator(".card.dojo .new-mark").count(), 0);
