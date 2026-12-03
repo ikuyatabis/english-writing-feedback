@@ -849,8 +849,10 @@ async function checkTranslationZeroScore(browser, name, width, height) {
     assert.equal(await points.inputValue(), "20");
     assert.equal(await button.innerText(), "０点に設定する");
     assert.equal(await button.getAttribute("type"), "button");
-    const p = await points.boundingBox(), b = await button.boundingBox();
-    assert(p && b && b.x >= p.x + p.width && Math.abs((p.y+p.height/2)-(b.y+b.height/2)) <= 2 && b.x+b.width <= width, name+" translation zero-score shortcut must fit to the right of points");
+    const unit = page.locator(".score-row .score-unit");
+    assert.equal(await unit.innerText(), "点満点");
+    const p = await points.boundingBox(), u = await unit.boundingBox(), b = await button.boundingBox();
+    assert(p && u && b && u.x >= p.x+p.width && b.x >= u.x+u.width && Math.abs((p.y+p.height/2)-(u.y+u.height/2)) <= 2 && Math.abs((p.y+p.height/2)-(b.y+b.height/2)) <= 2 && b.x+b.width <= width, name+" translation points, unit and zero-score shortcut must align on one row");
     await page.locator("#problem").fill("私は昨日図書館へ行った。");
     await page.locator("#answer").fill("I went to the library yesterday.");
     await button.click();

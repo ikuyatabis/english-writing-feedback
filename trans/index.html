@@ -110,7 +110,8 @@ textarea,input[type=number],input[type=text]{
 .meta-field input{display:block;width:100%;min-height:42px;font-size:.95rem}
 .score-field{grid-column:1/-1}
 .score-row{display:flex;align-items:center;gap:8px}
-.score-row #examPoints{flex:0 1 100px;min-width:0;width:100px}
+.score-row #examPoints{flex:0 1 100px;min-width:0;width:100px;font-size:inherit}
+.score-row .score-unit{flex-shrink:0;white-space:nowrap}
 #zeroScore{flex:0 0 auto;width:auto;white-space:nowrap;min-height:42px;padding:6px 12px;border:1px solid var(--gold);border-radius:4px;background:var(--tint);color:var(--gold-dark);font-family:var(--font-sans);font-size:.94rem;font-weight:400}
 .meta-description{font-size:.84rem;color:var(--sub);margin:0 0 12px}
 textarea{width:100%;min-height:150px;resize:vertical}
@@ -181,7 +182,7 @@ footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:
   <h2>配点を設定する</h2>
   <p class="meta-description">自由に変更できます。０または空欄に設定した場合は、得点を付けずに添削します。</p>
   <div class="meta-grid">
-    <div class="meta-field score-field"><label class="lbl" for="examPoints">配点</label><div class="score-row"><input type="number" id="examPoints" placeholder="例：20" min="0" max="1000" step="5" value="20" inputmode="decimal"><button type="button" id="zeroScore" aria-label="配点を０点に設定（得点なし添削）">０点に設定する</button></div></div>
+    <div class="meta-field score-field"><label class="lbl" for="examPoints">配点</label><div class="score-row"><input type="number" id="examPoints" placeholder="例：20" min="0" max="1000" step="5" value="20" inputmode="decimal"><span class="score-unit">点満点</span><button type="button" id="zeroScore" aria-label="配点を０点に設定（得点なし添削）">０点に設定する</button></div></div>
   </div>
 </section>
 <section class="panel">
