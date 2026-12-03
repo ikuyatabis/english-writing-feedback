@@ -16,7 +16,9 @@ function createHarness() {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   const elements = Object.fromEntries(ids.map(id => [id, {
     value: "", checked: false, hidden: false, textContent: "",
-    validity: { badInput: false }, addEventListener() {}
+    validity: { badInput: false }, listeners: {},
+    addEventListener(type, handler) { this.listeners[type] = handler; },
+    dispatchEvent(event) { this.listeners[event.type]?.(event); }
   }]));
   for (const [id, value] of Object.entries({
     examPoints: "40", approxWords: "100", minWords: "80",
@@ -39,7 +41,7 @@ function createHarness() {
     },
     querySelectorAll(query) { return query === ".word-unit" ? units : []; }
   };
-  const context = vm.createContext({ document, window: {}, navigator: {} });
+  const context = vm.createContext({ document, window: {}, navigator: {}, Event: class { constructor(type, options) { this.type = type; this.bubbles = options?.bubbles; } } });
   vm.runInContext(script, context, { timeout: 4000 });
   return {
     elements, selections, units,
@@ -138,6 +140,22 @@ test("100 characters within incurs no lower-bound deduction and has a 15-point c
   assert(prompt.includes("100字以内"));
   assert(prompt.includes("上限を超えたら超過量によらず一律－15点"));
   assert(prompt.includes("下限は設けず"));
+});
+
+test("zero-score shortcut preserves defaults and enables score-free feedback for both summary types", () => {
+  assert.match(html, /id="zeroScore"[^>]*>０点に設定する<\/button>/);
+  assert.match(html, /id="scoreHint">※ヒント：０点に設定すると得点なしで添削します<\/p>/);
+  const h = createHarness();
+  assert.equal(h.elements.examPoints.value, "40");
+  for (const kind of ["ja", "en"]) {
+    h.selections.kind = kind;
+    h.elements.examPoints.value = "40";
+    h.elements.zeroScore.listeners.click();
+    assert.equal(h.elements.examPoints.value, "0");
+    assert.match(h.call("makePrompt"), /【得点なし添削：最優先指示】/);
+    h.elements.examPoints.value = "25";
+    assert.match(h.call("makePrompt"), /配点：25点満点/);
+  }
 });
 
 test("score-free operation does not request numerical grading", () => {
