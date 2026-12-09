@@ -96,7 +96,11 @@ async function inspect(page, viewport, name) {
   assert(layout.scrollWidth <= viewport.width + 1, name + ": horizontal overflow");
   assert(layout.panel[0] >= -1 && layout.panel[0] + layout.panel[2] <= viewport.width + 1, name + ": panel overflow");
   assert(layout.rows.length > 0, name + ": no history entries");
-  for (const row of layout.rows) assert(row.dateRight <= row.descLeft + 1, name + ": rendered date text overlaps description");
+  for (const row of layout.rows) {
+    assert(row.dateRight <= row.descLeft + 1, name + ": rendered date text overlaps description");
+    const gap=row.descLeft-row.dateRight;
+    assert(gap>=4 && gap<=8, name + ": date-to-description gap " + gap);
+  }
   return layout;
 }
 function compare(a, b, name) {
