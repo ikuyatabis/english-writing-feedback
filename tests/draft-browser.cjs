@@ -35,11 +35,14 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       const style=e=>{const s=getComputedStyle(e);return [s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight]};
       const message=document.getElementById("feedback")||document.getElementById("actionMessage");
       return {button:style(button),hint:style(hint),padding:getComputedStyle(button).paddingBottom,
+        disclaimerMargin:document.querySelector('.disclaimer')?getComputedStyle(document.querySelector('.disclaimer')).marginTop:null,
         panelPadding:button.closest('.panel')?getComputedStyle(button.closest('.panel')).paddingBottom:null,
         margin:message&&message.textContent===""?[getComputedStyle(message).marginTop,getComputedStyle(message).marginBottom]:null};
     });
-    assert.deepEqual(layout.button,layout.hint,"Clear button and save hint typography");
+    assert.deepEqual(layout.button.filter((_,i)=>i!==2),layout.hint.filter((_,i)=>i!==2),"Clear button and save hint typography except weight");
+    assert.equal(layout.button[2],"700","Bold clear button");
     assert.equal(layout.padding,compact?"4px":"8px","Clear button padding");
+    if(!compact)assert.equal(layout.disclaimerMargin,"24px","Reduced space below clear row");
     if(compact)assert.equal(layout.panelPadding,"14px","Compact panel bottom padding");
     if(compact&&layout.margin)assert.deepEqual(layout.margin,["0px","0px"],"No blank feedback margin");
   };
