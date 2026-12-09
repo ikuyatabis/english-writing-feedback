@@ -832,8 +832,9 @@ async function checkDojo(browser, name, width, height) {
     await page.locator(".timer-guidance summary").click();
     assert.equal(await page.locator(".timer-guidance").evaluate(e=>e.open),false);
     await page.reload();
-    assert(await page.locator('input[name="timer"][value="off"]').isChecked());
-    assert.equal(await page.locator("#timerPanel").isVisible(),false);
+    assert(await page.locator('input[name="timer"][value="on"]').isChecked());
+    assert.equal(await page.locator("#timerPanel").isVisible(),true);
+    assert.equal(await page.locator("#clock").textContent(),String(await page.locator("#minutes").inputValue()).padStart(2,"0")+":00");
     assert(await page.locator(".timer-guidance summary").isVisible());
     assert.equal(await page.locator(".timer-guidance").evaluate(e=>e.open),false);
     assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+1);
@@ -994,6 +995,7 @@ async function checkAuditHowto(browser, width, height) {
     await checkHome(browser, "desktop", 1365, 900);
     await checkHome(browser, "mobile", 390, 844);
     await checkHome(browser, "small-mobile", 320, 700);
+    await require('./draft-browser.cjs').checkDraftPersistence(browser);
     await checkOriginalQuestionOrder(browser);
     await checkDojo(browser, "desktop", 1365, 900);
     await checkDojo(browser, "tablet", 820, 1180);

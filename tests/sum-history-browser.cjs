@@ -109,6 +109,7 @@ function compare(a, b, name) {
   const browser = await webkit.launch();
   try {
     await checkPublicPages(browser);
+    await require('./draft-browser.cjs').checkDraftPersistence(browser, {width:390,height:844});
     const context = await browser.newContext({ ...devices["iPhone 14"], viewport: portrait });
     await context.route(/fonts\.googleapis\.com|fonts\.gstatic\.com/, route => route.abort());
     const page = await context.newPage();
