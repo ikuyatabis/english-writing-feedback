@@ -21,6 +21,7 @@ async function check(browser,name,width,height){
   });
   const page=await context.newPage(),errors=[];
   page.on("pageerror",error=>errors.push(error.message));
+  const clearDraft=async()=>{page.once("dialog",d=>d.accept());await page.locator("#clearDraft").click();assert.equal(await page.locator("#answer").inputValue(),"");};
   try{
     await page.goto(target,{waitUntil:"domcontentloaded"});
     assert.deepEqual(await page.locator("#qno option").allTextContents(),["選択してください","〔４〕","〔５〕"]);
@@ -80,6 +81,10 @@ async function check(browser,name,width,height){
     assert(!prompt.includes("2025年度 前期 〔４〕"));
     await page.screenshot({path:path.join(artifacts,"ito-open-"+name+".png"),fullPage:true});
     await page.reload({waitUntil:"domcontentloaded"});
+    assert.equal(await page.locator("#year").inputValue(),"open2025");
+    assert.equal(await page.locator("#qno").inputValue(),"4");
+    assert.equal(await page.locator("#wc").innerText(),"19 語");
+    await clearDraft();
     await page.selectOption("#year","open2024");
     await page.selectOption("#qno","5");
     assert.equal(await page.locator("#problemTag").innerText(),"2024年度（23年秋実施） 〔５〕（30点）");
@@ -92,6 +97,8 @@ async function check(browser,name,width,height){
     assert.equal(await page.locator("#wc").innerText(),"130 語");
     assert.equal(await page.locator("#wcHint").count(),0);
     await page.reload({waitUntil:"domcontentloaded"});
+    assert.equal(await page.locator("#wc").innerText(),"130 語");
+    await clearDraft();
     await page.selectOption("#year","2026");
     await page.selectOption("#qno","4");
     assert.match(await page.locator("#problemTag").innerText(),/2026年度 〔４〕（40点）/);
@@ -105,6 +112,8 @@ async function check(browser,name,width,height){
     assert.match(original,/2026年度 〔４〕/);
     assert.match(original,/What are three essential abilities of good teachers/);
     await page.reload({waitUntil:"domcontentloaded"});
+    assert.equal(await page.locator("#wc").innerText(),"130 語");
+    await clearDraft();
     await page.selectOption("#year","2026");
     await page.selectOption("#qno","5");
     assert.equal(await page.locator("#problem svg").count(),1);
@@ -145,7 +154,7 @@ async function check(browser,name,width,height){
     for(const fmt of ["screen","word","pdf","both"]){
       await page.locator('input[name="outputFormat"][value="'+fmt+'"]').check();
       const data=await page.evaluate(()=>getExportInstruction());
-      if(fmt==="screen")assert.equal(data,"");
+      if(fmt==="screen")assert.equal(data,"【画面表示のみ：速度優先】進捗表示や作業経過の報告は自主的に行わず，必要な確認を除き，結果を直接画面に示す。Word・PDFファイルは作成しない。");
       else {
         assert.match(data,/【添削結果の出力形式：最優先】/);
         assert.match(data,/JIS B5/);
@@ -230,6 +239,8 @@ async function check(browser,name,width,height){
     const labelPrompt=await page.evaluate(()=>buildPrompt("2023-5","Answer.",1,"text"));
     assert.match(labelPrompt,/登録解答例の語数は，\(A\)\(B\)のラベルを除いた英文部分のみ/);
     await page.reload({waitUntil:"domcontentloaded"});
+    assert.equal(await page.locator("#answer").inputValue(),"A short model answer for test.");
+    await clearDraft();
     // Every mock has its original English prompt; data questions have a chart/table.
     for(const id of Object.keys((await page.evaluate(()=>OPEN_QUESTIONS)))){
       const [,yr,q]=/^open(20\d{2})-([45])$/.exec(id);
