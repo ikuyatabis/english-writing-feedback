@@ -26,12 +26,22 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
   const fill=async(id,value)=>page.locator("#"+id).fill(value);
   const val=async(id,value)=>assert.equal(await page.locator("#"+id).inputValue(),value,id);
   const change=async(id,value)=>page.locator("#"+id).selectOption(value);
-  const clear=async(accept)=>{page.once("dialog",d=>accept?d.accept():d.dismiss());await page.locator("#clearDraft").click();};
+  const clear=async(accept,top=false)=>{page.once("dialog",d=>accept?d.accept():d.dismiss());await page.locator(top?"#clearDraftTop":"#clearDraft").click();};
   const reload=async()=>{await page.reload();await page.locator("#clearDraft").waitFor();};
-  const open=async(name)=>{await page.goto(base+"/"+name+"/");await page.locator("#clearDraft").waitFor();};
+  const open=async(name)=>{
+    await page.goto(base+"/"+name+"/");await page.locator("#clearDraftTop").waitFor();await page.locator("#clearDraft").waitFor();
+    const layout=await page.evaluate(()=>{
+      const top=document.querySelector(".lab-draft-top-card"),button=document.getElementById("clearDraftTop");
+      const parent=top.parentElement;
+      const cards=[...parent.children].filter(e=>e.matches(".controls,.panel"));
+      return {first:cards[0]===top,label:button.textContent,weight:getComputedStyle(button).fontWeight,
+        count:document.querySelectorAll("#clearDraftTop").length};
+    });
+    assert.deepEqual(layout,{first:true,label:"入力内容をクリアする",weight:"700",count:1},name+" top clear card");
+  };
   const checkDraftLayout=async(compact)=>{
     const layout=await page.evaluate(()=>{
-      const button=document.getElementById("clearDraft"),hint=document.querySelector(".lab-draft-hint");
+      const button=document.getElementById("clearDraft"),hint=button.closest(".lab-draft-actions").querySelector(".lab-draft-hint");
       const style=e=>{const s=getComputedStyle(e);return [s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight]};
       const message=document.getElementById("feedback")||document.getElementById("actionMessage");
       return {button:style(button),hint:style(hint),padding:getComputedStyle(button).paddingBottom,
@@ -61,7 +71,10 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       for(const [id,v] of Object.entries(c.values))await fill(id,v);
       await reload();await c.verify();await selected("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await val(id,v);
-      await clear(false);for(const [id,v] of Object.entries(c.values))await val(id,v);
+      await clear(false,true);for(const [id,v] of Object.entries(c.values))await val(id,v);
+      await clear(true,true);await reload();await c.verify();await selected("outputFormat","both");
+      for(const id of Object.keys(c.values))await val(id,"");
+      for(const [id,v] of Object.entries(c.values))await fill(id,v);
       await clear(true);await reload();await c.verify();await selected("outputFormat","both");
       for(const id of Object.keys(c.values))await val(id,"");
       console.log("Draft "+c.id+": PASS (reload, cancel clear, clear, settings)");
@@ -82,7 +95,8 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     // Same-origin tab close/reopen, not merely reload.
     await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(String(e)));
     await open("brain");assert.equal(await page.locator("#question").textContent(),question);await val("memo-free","Original memo H");
-    await clear(true);await reload();await val("memo-free","");
+    await clear(false,true);await val("memo-free","Original memo H");
+    await clear(true,true);await reload();await val("memo-free","");
     await check("source","own");await val("ownText","");await val("memo-free","");
     await check("guide","yes");await val("memo-r1","");await val("memo-r2","");await val("memo-conclusion","");
     await selected("output","both");await selected("timer","on");await val("minutes","3");
