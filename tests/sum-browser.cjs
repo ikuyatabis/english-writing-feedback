@@ -224,7 +224,11 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator(".tricolor span").count(), 3);
     assert.match(await page.locator("body").evaluate(e => getComputedStyle(e).fontFamily), /Zen Kaku Gothic New/);
     assert.match(await page.locator("h1").evaluate(e => getComputedStyle(e).fontFamily), /Shippori Mincho/);
-    assert.equal(await page.locator(".sheet-wrap > .panel").count(), 4);
+    const cards=page.locator(".sheet-wrap > .panel");
+    assert.equal(await cards.count(), 5);
+    assert.equal(await cards.first().locator("#clearDraftTop").count(), 1);
+    assert.equal(await cards.nth(1).locator("h2").innerText(), "問題を選ぶ");
+    assert.equal(await page.locator(".sheet-wrap > .panel:not(.lab-draft-top-card)").count(), 4);
     assert.equal(await page.locator("#go").innerText(),"ChatGPTを開く");
     assert.equal(await page.getByText("指示文を表示",{exact:true}).count(),0);
     assert.equal(await page.locator("#manualBox").isVisible(),false);
