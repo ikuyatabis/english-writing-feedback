@@ -29,6 +29,18 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
   const clear=async(accept)=>{page.once("dialog",d=>accept?d.accept():d.dismiss());await page.locator("#clearDraft").click();};
   const reload=async()=>{await page.reload();await page.locator("#clearDraft").waitFor();};
   const open=async(name)=>{await page.goto(base+"/"+name+"/");await page.locator("#clearDraft").waitFor();};
+  const checkDraftLayout=async(compact)=>{
+    const layout=await page.evaluate(()=>{
+      const button=document.getElementById("clearDraft"),hint=document.querySelector(".lab-draft-hint");
+      const style=e=>{const s=getComputedStyle(e);return [s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight]};
+      const message=document.getElementById("feedback")||document.getElementById("actionMessage");
+      return {button:style(button),hint:style(hint),padding:getComputedStyle(button).paddingBottom,
+        margin:message&&message.textContent===""?[getComputedStyle(message).marginTop,getComputedStyle(message).marginBottom]:null};
+    });
+    assert.deepEqual(layout.button,layout.hint,"Clear button and save hint typography");
+    assert.equal(layout.padding,compact?"4px":"8px","Clear button padding");
+    if(compact&&layout.margin)assert.deepEqual(layout.margin,["0px","0px"],"No blank feedback margin");
+  };
   try{
     const cases=[
       {id:"misc",values:{problem:"設問 A",answer:"My answer A."},prepare:async()=>{await check("wordmode","range");await fill("minWords","71");await fill("maxWords","99");},verify:async()=>{await selected("wordmode","range");await val("minWords","71");await val("maxWords","99");}},
@@ -40,7 +52,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       {id:"mita",values:{essayInput:"My answer G."},prepare:async()=>change("problemSelect","2026-A"),verify:async()=>val("problemSelect","2026-A")}
     ];
     for(const c of cases){
-      await open(c.id);await c.prepare();await check("outputFormat","both");
+      await open(c.id);await c.prepare();await checkDraftLayout(!["ito","buncan","mita"].includes(c.id));await check("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await fill(id,v);
       await reload();await c.verify();await selected("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await val(id,v);
@@ -49,7 +61,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       for(const id of Object.keys(c.values))await val(id,"");
       console.log("Draft "+c.id+": PASS (reload, cancel clear, clear, settings)");
     }
-    await open("brain");await check("problemMode","text");await check("memoMode","text");
+    await open("brain");await checkDraftLayout(true);await check("problemMode","text");await check("memoMode","text");
     await fill("ownText","Original question H");await fill("memo-free","Free memo H");
     await check("guide","yes");await fill("memo-stance","Yes H");await fill("memo-r1","Reason H");
     await page.locator("#add").click();await fill("memo-r2","Second H");
