@@ -47,7 +47,8 @@
     const button=document.createElement("button");button.id="clearDraft";button.type="button";button.textContent="入力内容をクリアする";
     button.title="このブラウザに保存した入力内容も消去します。";
     button.style.cssText="appearance:none;background:transparent;color:inherit;border:0;box-shadow:none;padding:8px 0;min-height:32px;min-width:0;width:auto;font-size:.82rem;font-weight:400;text-decoration:underline;cursor:pointer;line-height:1.4";
-    row.append(status,button);anchor.insertAdjacentElement("afterend",row);
+    const hint=document.createElement("span");hint.textContent="入力内容はこのブラウザに自動保存されます。共用端末では利用後にクリアしてください。";hint.style.cssText="font-size:.78rem;color:inherit;opacity:.8;flex:1;min-width:0;overflow-wrap:anywhere";
+    row.append(hint,status,button);anchor.insertAdjacentElement("afterend",row);
     function notice(message){status.textContent=message;status.hidden=!message;}
     let storage=null,lastRaw=null,lastState=null,restoring=true,blocked=false;
     try{storage=global.localStorage;lastRaw=storage.getItem(key);}
@@ -89,7 +90,7 @@
     document.addEventListener("click",()=>persist());
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist();});
     global.addEventListener("pagehide",()=>persist());
-    global.addEventListener("storage",e=>{if(storage&&(e.key===key||e.key===null)&&storage.getItem(key)!==lastRaw)conflict();});
+    global.addEventListener("storage",e=>{try{if(storage&&(e.key===key||e.key===null)&&storage.getItem(key)!==lastRaw)conflict();}catch(_){notice("保存内容を確認できません。");}});
     button.addEventListener("click",()=>{
       if(blocked){notice("別のタブで保存内容が変更されています。再読み込みしてから消去してください。");return;}
       if(!global.confirm("入力内容を消去しますか？\n消去した内容は復元できません。"))return;

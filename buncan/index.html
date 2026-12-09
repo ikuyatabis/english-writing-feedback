@@ -1197,7 +1197,7 @@ async function handoffToChatGPT(basePrompt){
   });
 
   if(typeof LabDraft!=="undefined")LabDraft.mount({
-    id:"buncan",anchor:gradeBtn.parentElement,
+    id:"buncan",anchor:"#problemArea",
     captureExtra:()=>({remembered}),
     migrate(api){
       if(!oldDraft||!problemById[oldDraft.id]||typeof oldDraft.answer!=="string")return null;

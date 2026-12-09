@@ -1378,7 +1378,7 @@ resubmitImporter = createImporter({
 });
 
 if(typeof LabDraft!=="undefined")LabDraft.mount({
- id:"mita",anchor:"#loadingBox",
+ id:"mita",anchor:"#answerPanel",
  captureExtra:()=>({mode:essayImporter.mode(),resubmitMode:resubmitImporter.mode(),resubmitVisible:document.getElementById("resubmitPanel").style.display!=="none"}),
  restore(state,api){
    api.apply(state.fields);
