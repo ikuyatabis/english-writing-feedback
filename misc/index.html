@@ -146,6 +146,7 @@ a{color:var(--teal-dark)}
 footer .footer-home-link, footer .footer-home-link:hover{color:inherit;text-decoration:none}
 footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:3px}
 </style>
+<script src="../draft-storage.js?v=1"></script>
 </head>
 <body>
 <div class="page">
@@ -457,5 +458,7 @@ el("go").addEventListener("click",async()=>{
  if(!tab){el("manualBox").style.display="block";f.textContent+="\n新しいタブが開かなかった場合は、下のリンクからChatGPTを開いてください。";}
 });
 refresh();
+
+if(typeof LabDraft!=="undefined")LabDraft.mount({id:"misc",anchor:"#go"});
 </script>
 </body></html>

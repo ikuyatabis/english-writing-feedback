@@ -357,6 +357,7 @@
 footer .footer-home-link, footer .footer-home-link:hover{color:inherit;text-decoration:none}
 footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:3px}
 </style>
+<script src="../draft-storage.js?v=1"></script>
 </head>
 <body>
 <div class="page">
@@ -494,24 +495,13 @@ const PROBLEMS = [{"id": "2017_文化構想", "year": "2017", "faculty": "文化
   let sampleReady = false;
 
   const STORAGE_KEY = "waseda-summary-dojo-draft";
-
-  function saveDraft() {
-    try {
-      if (!currentProblem) return;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        id: currentProblem.id,
-        answer: answerInput.value
-      }));
-    } catch (e) { /* storage unavailable: ignore */ }
+  let oldDraft=null;
+  try{oldDraft=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");}catch(_){}
+  let remembered=oldDraft;
+  function saveDraft(){
+    if(currentProblem)remembered={id:currentProblem.id,answer:answerInput.value};
   }
-
-  function loadDraft() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch (e) { return null; }
-  }
+  function loadDraft(){return remembered;}
 
   // ---------- mechanical checks ----------
 
@@ -1206,6 +1196,24 @@ async function handoffToChatGPT(basePrompt){
     modelAnswers.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
+  if(typeof LabDraft!=="undefined")LabDraft.mount({
+    id:"buncan",anchor:gradeBtn.parentElement,
+    captureExtra:()=>({remembered}),
+    migrate(api){
+      if(!oldDraft||!problemById[oldDraft.id]||typeof oldDraft.answer!=="string")return null;
+      const p=problemById[oldDraft.id],fields=api.capture();
+      fields.values.yearSelect=p.year;fields.values.facultySelect=p.faculty;fields.values.answerInput=oldDraft.answer;
+      return {fields,extra:{remembered:oldDraft}};
+    },
+    hasLegacy:()=>!!oldDraft,
+    afterSave(){try{localStorage.removeItem(STORAGE_KEY);oldDraft=null;}catch(_){}},
+    restore(state,api){
+      remembered=state.extra?.remembered||null;
+      api.apply(state.fields);loadProblem();api.apply(state.fields);
+      if(currentProblem)saveDraft();
+    },
+    clear(){remembered=null;resetProblemUI();if(currentProblem)saveDraft();}
+  });
 })();
 </script>
 </body>

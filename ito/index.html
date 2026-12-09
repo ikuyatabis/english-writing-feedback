@@ -214,6 +214,7 @@
 footer .footer-home-link, footer .footer-home-link:hover{color:inherit;text-decoration:none}
 footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:3px}
 </style>
+<script src="../draft-storage.js?v=1"></script>
 </head>
 <body>
 <div class="page">
@@ -682,7 +683,7 @@ async function handleFiles(fileList){
       const text = await pdfText(pdf);
       if(token !== fileToken) return;
       if((text.match(/[A-Za-z]/g) || []).length >= 40){
-        $("answer").value = text; source = "pdf_text"; lastPdf = pdf;
+        $("answer").value = text; source = "pdf_text"; lastPdf = pdf; document.dispatchEvent(new Event("lab-draft-text"));
         note("fileNote", extra + "このPDFには文字データが含まれていたため、読み取りをせずにそのまま下の欄に取り込みました。答案以外の文字（問題文や見出しなど）が入っていれば削除してから添削してください。単語のつながりや改行が崩れている場合は直してください。" + (imagesOK ? " スキャナーが自動で付けた文字データなどで内容が正しく取り込めていない場合は、「画像として読み取り直す」を押してください。" : ""));
         $("reloadAsImage").hidden = !imagesOK;
       } else {
@@ -766,7 +767,7 @@ $("ocrBtn").onclick = async () => {
     const r = await sample.json(prompt, { images: photos, modelTier: "default" });
     if(token !== fileToken) return;
     if(!r || typeof r.text !== "string" || !r.text.trim()) throw { code: "empty_completion" };
-    $("answer").value = r.text; source = r.lines_kept === true ? "ocr_lines" : "ocr_nolines";
+    $("answer").value = r.text; source = r.lines_kept === true ? "ocr_lines" : "ocr_nolines"; document.dispatchEvent(new Event("lab-draft-text"));
     const notes = ["読み取った英文を下の欄に表示しました。答案と見比べて，読み取りの誤りがあれば直してから添削してください。答案そのものの書き間違いは直さないでください。"];
     if(Number(r.unclear_count) > 0 || /\[\?/.test(r.text)) notes.push("読み取りが不確かな箇所を [? ] で示しています。");
     if(r.lines_kept !== true) notes.push("答案用紙の行の区切りが読み取れなかったため，行末の書式については採点しません。");
@@ -1035,6 +1036,24 @@ $("showAnswerBtn").onclick = () => {
   $("dropHint").textContent = "文字データを含むPDFは読み込めます。手書き写真・PDFはChatGPT側に直接添付してください。";
   refreshCount();
 })();
+
+if(typeof LabDraft!=="undefined"){
+ const draft=LabDraft.mount({
+   id:"ito",anchor:"#textActions",
+   captureExtra:()=>({mode,source}),
+   restore(state,api){
+     api.apply(state.fields);
+     current={year:$("year").value,qno:$("qno").value};
+     if(key()&&!RANGE[key()]){current={year:"",qno:""};}
+     applyProblem();api.apply(state.fields);
+     source=["text","pdf_text","ocr_lines","ocr_nolines"].includes(state.extra?.source)?state.extra.source:"text";
+     setMode(state.extra?.mode==="photo"?"photo":"text");refreshCount();
+   },
+   clear(){resetAnswerState();pending=null;$("changeConfirm").hidden=true;refreshCount();}
+ });
+ // Imported text can be assigned by an asynchronous extraction, without an input event.
+ document.addEventListener("lab-draft-text",()=>draft.save());
+}
 </script>
 </body>
 </html>
