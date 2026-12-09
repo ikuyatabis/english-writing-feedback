@@ -10,11 +10,15 @@ const [kind,sourceArg,targetArg]=process.argv.slice(2);
 if(!['eiken','hq'].includes(kind)||!sourceArg||!targetArg)throw new Error('Usage: sync-clones.mjs eiken|hq SOURCE TARGET');
 const source=resolve(sourceArg), target=resolve(targetArg);
 if(source===target)throw new Error('Source and target must differ');
+const draftPath='draft-storage.js';
+const draftCode=readFileSync(resolve(source,draftPath),'utf8');
+new vm.Script(draftCode);
 if(kind==='eiken'){
   const html=readFileSync(resolve(source,'eiken/index.html'),'utf8');
   assert.match(html,/<footer><a class="footer-home-link" href="\.\.\/">Shibata Writing Lab｜柴田答案ラボ<\/a><\/footer>/);
-  const clone=html.replaceAll('../assets/','./assets/');
-  assert.equal(clone.replaceAll('./assets/','../assets/'),html);
+  const clone=html.replaceAll('../assets/','./assets/').replace('src="../draft-storage.js','src="./draft-storage.js');
+  assert.match(clone,/<script src="\.\/draft-storage\.js(?:\?[^\"]*)?">/);
+  assert.equal(clone.replaceAll('./assets/','../assets/').replace('src="./draft-storage.js','src="../draft-storage.js'),html);
   for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)){
     if(match[1].trim())new vm.Script(match[1]);
   }
@@ -28,7 +32,7 @@ if(kind==='eiken'){
   }
   writeFileSync(resolve(target,'index.html'),clone);
   assert.equal(readFileSync(resolve(target,'index.html'),'utf8'),clone);
-  console.log('Eiken clone verified (only relative asset paths differ).');
+  console.log('Eiken clone verified (only relative asset and shared script paths differ).');
 }else{
   const {parseClinicSource,parseClinicSnapshot,buildPrompt,contentPenaltyDefaults}=await import(pathToFileURL(resolve(target,'grading-core.mjs')).href);
   const file=resolve(source,'misc/index.html');
@@ -49,3 +53,7 @@ if(kind==='eiken'){
   assert.deepEqual(parseClinicSnapshot(JSON.parse(readFileSync(resolve(target,'clinic-rules.json'),'utf8'))),c);
   console.log('Clinic snapshot verified against canonical source; 18 prompt variants passed: '+sourceBlob);
 }
+
+// Keep the exact same shared persistence implementation in both independent sites.
+copyFileSync(resolve(source,draftPath),resolve(target,draftPath));
+assert.equal(readFileSync(resolve(target,draftPath),'utf8'),draftCode);

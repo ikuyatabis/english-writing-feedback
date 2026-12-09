@@ -104,7 +104,8 @@ for (const [name, directory] of pages) {
       const prompt = getOutputInstruction(functionSource, mode);
       assert.equal(typeof prompt, "string");
       if (mode === "screen") {
-        assert.equal(prompt, "", "screen-only must not append file output instructions");
+        assert.equal(prompt, "【画面表示のみ：速度優先】進捗表示や作業経過の報告は自主的に行わず，必要な確認を除き，結果を直接画面に示す。Word・PDFファイルは作成しない。");
+        assert.doesNotMatch(prompt,/【ファイル出力|【Word書式|【PDF書式|【Word・PDF出力時の進捗表示/);
         return;
       }
 

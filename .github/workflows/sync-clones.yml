@@ -5,6 +5,7 @@ on:
     paths:
       - 'eiken/index.html'
       - 'assets/**'
+      - 'draft-storage.js'
       - 'misc/index.html'
       - 'scripts/sync-clones.mjs'
       - '.github/workflows/sync-clones.yml'
@@ -57,9 +58,9 @@ jobs:
           KIND: ${{ matrix.kind }}
         run: |
           if [ "$KIND" = eiken ]; then
-            git add -- index.html assets/
+            git add -- index.html assets/ draft-storage.js
           else
-            git add -- clinic-rules.json
+            git add -- clinic-rules.json draft-storage.js
           fi
           if git diff --cached --quiet; then
             echo "Already synchronized."
