@@ -35,9 +35,9 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       const parent=top.parentElement;
       const cards=[...parent.children].filter(e=>e.matches(".controls,.panel"));
       return {first:cards[0]===top,label:button.textContent,weight:getComputedStyle(button).fontWeight,
-        count:document.querySelectorAll("#clearDraftTop").length};
+        count:document.querySelectorAll("#clearDraftTop").length,hints:top.querySelectorAll(".lab-draft-hint").length,align:getComputedStyle(button.parentElement).justifyContent};
     });
-    assert.deepEqual(layout,{first:true,label:"入力内容をクリアする",weight:"700",count:1},name+" top clear card");
+    assert.deepEqual(layout,{first:true,label:"入力内容をクリアする",weight:"400",count:1,hints:0,align:"center"},name+" top clear card");
   };
   const checkDraftLayout=async(compact)=>{
     const layout=await page.evaluate(()=>{
