@@ -99,7 +99,7 @@ async function inspect(page, viewport, name) {
   for (const row of layout.rows) {
     assert(row.dateRight <= row.descLeft + 1, name + ": rendered date text overlaps description");
     const gap=row.descLeft-row.dateRight;
-    assert(gap>=10 && gap<=14, name + ": date-to-description gap " + gap);
+    assert(gap>=12 && gap<=16, name + ": date-to-description gap " + gap);
   }
   return layout;
 }

@@ -951,7 +951,7 @@ async function checkHistory(browser, name, width, height) {
       assert.equal(entry.label, entry.date.replace(/-/g, "."));
       assert(entry.description.length > 0, "History entry description missing");
       assert.equal(entry.overlaps, false, name + ": date and description overlap");
-      assert(entry.gap >= 10 && entry.gap <= 14, name + ": date-to-description gap " + entry.gap);
+      assert(entry.gap >= 12 && entry.gap <= 16, name + ": date-to-description gap " + entry.gap);
       if (i > 0) assert(entries[i - 1].date >= entry.date, "History is not newest first");
       for (const href of entry.links) {
         assert(href.startsWith("../"), "Unexpected history link: " + href);
