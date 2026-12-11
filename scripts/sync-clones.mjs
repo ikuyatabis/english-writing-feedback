@@ -1,5 +1,5 @@
 // The canonical repository is the sole source of shared content.
-import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync,rmSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -16,10 +16,17 @@ new vm.Script(draftCode);
 if(kind==='eiken'){
   const html=readFileSync(resolve(source,'eiken/index.html'),'utf8');
   assert.match(html,/<footer><a class="footer-home-link" href="\.\.\/">Shibata Writing Lab｜柴田答案ラボ<\/a><\/footer>/);
-  const clone=html.replaceAll('../assets/','./assets/').replace('src="../draft-storage.js','src="./draft-storage.js');
-  assert.match(clone,/<script src="\.\/draft-storage\.js(?:\?[^\"]*)?">/);
-  assert.equal(clone.replaceAll('./assets/','../assets/').replace('src="./draft-storage.js','src="../draft-storage.js'),html);
-  for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)){
+  // Standalone Eiken deliberately has no browser draft persistence.
+  // Never clear or migrate the shared origin's production draft.
+  const draftScript=/<script src="\.\.\/draft-storage\.js(?:\?[^"]*)?"><\/script>/g;
+  const draftMount=/^if\(typeof LabDraft!=="undefined"\)LabDraft\.mount\(\{id:"eiken",anchor:"#go"\}\);\r?\n/gm;
+  assert.equal([...html.matchAll(draftScript)].length,1,"Canonical draft script integration changed");
+  assert.equal([...html.matchAll(draftMount)].length,1,"Canonical draft mount integration changed");
+  const withoutDraft=html.replace(draftScript,'').replace(draftMount,'');
+  const clone=withoutDraft.replaceAll('../assets/','./assets/');
+  assert.equal(clone.replaceAll('./assets/','../assets/'),withoutDraft);
+  assert.doesNotMatch(clone,/LabDraft|draft-storage\.js|localStorage|sessionStorage/);
+  for(const match of clone.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)){
     if(match[1].trim())new vm.Script(match[1]);
   }
   const assets=new Set([...html.matchAll(/\.\.\/assets\/([A-Za-z0-9_./%-]+)/g)].map(m=>m[1]));
@@ -32,7 +39,8 @@ if(kind==='eiken'){
   }
   writeFileSync(resolve(target,'index.html'),clone);
   assert.equal(readFileSync(resolve(target,'index.html'),'utf8'),clone);
-  console.log('Eiken clone verified (only relative asset and shared script paths differ).');
+  rmSync(resolve(target,draftPath),{force:true});
+  console.log('Eiken clone verified (relative asset paths and no draft persistence).');
 }else{
   const {parseClinicSource,parseClinicSnapshot,buildPrompt,contentPenaltyDefaults}=await import(pathToFileURL(resolve(target,'grading-core.mjs')).href);
   const file=resolve(source,'misc/index.html');
@@ -54,6 +62,8 @@ if(kind==='eiken'){
   console.log('Clinic snapshot verified against canonical source; 18 prompt variants passed: '+sourceBlob);
 }
 
-// Keep the exact same shared persistence implementation in both independent sites.
-copyFileSync(resolve(source,draftPath),resolve(target,draftPath));
-assert.equal(readFileSync(resolve(target,draftPath),'utf8'),draftCode);
+// HQ retains the canonical shared persistence implementation.
+if(kind==='hq'){
+  copyFileSync(resolve(source,draftPath),resolve(target,draftPath));
+  assert.equal(readFileSync(resolve(target,draftPath),'utf8'),draftCode);
+}

@@ -58,7 +58,10 @@ jobs:
           KIND: ${{ matrix.kind }}
         run: |
           if [ "$KIND" = eiken ]; then
-            git add -- index.html assets/ draft-storage.js
+            git add -A -- index.html assets/
+            if git ls-files --error-unmatch -- draft-storage.js >/dev/null 2>&1; then
+              git add -u -- draft-storage.js
+            fi
           else
             git add -- clinic-rules.json draft-storage.js
           fi
