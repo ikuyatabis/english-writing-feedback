@@ -262,7 +262,7 @@ button.memo-remove.secondary{padding:5px 10px;font-size:.82rem}
 .output-format-picker label{display:block;padding:3px 0}
 .output-format-picker .note{font-size:.86em;line-height:1.55;margin:8px 0 0}
 </style>
-<script src="../draft-storage.js?v=6"></script>
+<script src="../draft-storage.js?v=7"></script>
 </head>
 <body>
 <div class="page">
@@ -390,9 +390,6 @@ if(typeof LabDraft!=="undefined")LabDraft.mount({
      if(bank[category]?.includes(q)&&difficultyOf(category,q)===difficulty)lastQuestion.set(key,q);
    }
    render(false);$("timerPanel").hidden=chosen("timer")==="off";reset();
- },
- clear(){
-   drafts={};render(false);clearCopyResult();reset();
  }
 });
 </script>

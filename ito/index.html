@@ -214,7 +214,7 @@
 footer .footer-home-link, footer .footer-home-link:hover{color:inherit;text-decoration:none}
 footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:3px}
 </style>
-<script src="../draft-storage.js?v=6"></script>
+<script src="../draft-storage.js?v=7"></script>
 </head>
 <body>
 <div class="page">
@@ -1048,8 +1048,7 @@ if(typeof LabDraft!=="undefined"){
      applyProblem();api.apply(state.fields);
      source=["text","pdf_text","ocr_lines","ocr_nolines"].includes(state.extra?.source)?state.extra.source:"text";
      setMode(state.extra?.mode==="photo"?"photo":"text");refreshCount();
-   },
-   clear(){resetAnswerState();pending=null;$("changeConfirm").hidden=true;refreshCount();}
+   }
  });
  // Imported text can be assigned by an asynchronous extraction, without an input event.
  document.addEventListener("lab-draft-text",()=>draft.save());

@@ -357,7 +357,7 @@
 footer .footer-home-link, footer .footer-home-link:hover{color:inherit;text-decoration:none}
 footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:3px}
 </style>
-<script src="../draft-storage.js?v=6"></script>
+<script src="../draft-storage.js?v=7"></script>
 </head>
 <body>
 <div class="page">
@@ -1207,12 +1207,12 @@ async function handoffToChatGPT(basePrompt){
     },
     hasLegacy:()=>!!oldDraft,
     afterSave(){try{localStorage.removeItem(STORAGE_KEY);oldDraft=null;}catch(_){}},
+    clearLegacy(){localStorage.removeItem(STORAGE_KEY);oldDraft=null;},
     restore(state,api){
       remembered=state.extra?.remembered||null;
       api.apply(state.fields);loadProblem();api.apply(state.fields);
       if(currentProblem)saveDraft();
-    },
-    clear(){remembered=null;resetProblemUI();if(currentProblem)saveDraft();}
+    }
   });
 })();
 </script>

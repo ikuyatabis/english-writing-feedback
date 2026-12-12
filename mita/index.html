@@ -339,7 +339,7 @@
 footer .footer-home-link, footer .footer-home-link:hover{color:inherit;text-decoration:none}
 footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:3px}
 </style>
-<script src="../draft-storage.js?v=6"></script>
+<script src="../draft-storage.js?v=7"></script>
 </head>
 <body>
 <div class="page">
@@ -1392,12 +1392,6 @@ if(typeof LabDraft!=="undefined")LabDraft.mount({
      document.getElementById("resultArea").classList.add("show");
      document.getElementById("resubmitPanel").style.display="block";
    }
- },
- clear(){
-   resetResult();essayImporter.reset();lastEssay="";
-   document.getElementById("errorBox").textContent="";
-   document.getElementById("resubmitErrorBox").textContent="";
-   for(const id of ["essayInput","resubmitInput"])document.getElementById(id).dispatchEvent(new Event("input",{bubbles:true}));
  }
 });
 </script>

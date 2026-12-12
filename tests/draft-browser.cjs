@@ -26,7 +26,17 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
   const fill=async(id,value)=>page.locator("#"+id).fill(value);
   const val=async(id,value)=>assert.equal(await page.locator("#"+id).inputValue(),value,id);
   const change=async(id,value)=>page.locator("#"+id).selectOption(value);
-  const clear=async(accept,top=false)=>{page.once("dialog",d=>accept?d.accept():d.dismiss());await page.locator(top?"#clearDraftTop":"#clearDraft").click();};
+  const clear=async(accept,top=false)=>{
+    page.once("dialog",d=>accept?d.accept():d.dismiss());
+    const button=page.locator(top?"#clearDraftTop":"#clearDraft");
+    if(accept){await Promise.all([page.waitForNavigation({waitUntil:"load"}),button.click()]);await page.locator("#clearDraft").waitFor();}
+    else await button.click();
+  };
+  const snapshot=()=>page.evaluate(()=>[...document.querySelectorAll("input,textarea,select")].filter(e=>!e.readOnly&&!["file","password","hidden","button","submit","reset"].includes(e.type)).map(e=>[e.id,e.name,e.type,e.value,["radio","checkbox"].includes(e.type)?e.checked:null]));
+  const initial=async(id,baseline)=>{
+    assert.deepEqual(await snapshot(),baseline,id+" all controls reset to initial state");
+    assert.equal(await page.evaluate(id=>localStorage.getItem("shibata-lab:draft:v1:"+id),id),null,id+" saved draft removed");
+  };
   const reload=async()=>{await page.reload();await page.locator("#clearDraft").waitFor();};
   const open=async(name)=>{
     await page.goto(base+"/"+name+"/");await page.locator("#clearDraftTop").waitFor();await page.locator("#clearDraft").waitFor();
@@ -60,26 +70,26 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     const cases=[
       {id:"misc",values:{problem:"設問 A",answer:"My answer A."},prepare:async()=>{await check("wordmode","range");await fill("minWords","71");await fill("maxWords","99");},verify:async()=>{await selected("wordmode","range");await val("minWords","71");await val("maxWords","99");}},
       {id:"trans",values:{problem:"和文 B",answer:"My answer B."},prepare:async()=>{await page.locator("#zeroScore").click();},verify:async()=>val("examPoints","0")},
-      {id:"sum",values:{problem:"原文 C",answer:"My summary C."},prepare:async()=>{await check("kind","en");await page.locator("#paraphrase").check();await check("wordmode","within");await fill("withinWords","57");},verify:async()=>{await selected("kind","en");assert(await page.locator("#paraphrase").isChecked());await selected("wordmode","within");await val("withinWords","57");}},
+      {id:"sum",values:{problem:"原文 C",answer:"My summary C."},prepare:async()=>{await page.locator("#zeroScore").click();await check("kind","en");await page.locator("#paraphrase").check();await check("wordmode","within");await fill("withinWords","57");},verify:async()=>{await val("examPoints","0");await selected("kind","en");assert(await page.locator("#paraphrase").isChecked());await selected("wordmode","within");await val("withinWords","57");}},
       {id:"eiken",values:{source:"Original passage D",instructions:"60 words",answer:"My summary D."},prepare:async()=>{await check("grade","g2");await check("kind","summary");},verify:async()=>{await selected("grade","g2");await selected("kind","summary");}},
       {id:"ito",values:{answer:"My answer E."},prepare:async()=>{await change("year","2026");await change("qno","4");},verify:async()=>{await val("year","2026");await val("qno","4");}},
       {id:"buncan",values:{answerInput:"made new desires possible"},prepare:async()=>{await change("yearSelect","2017");await change("facultySelect","文化構想");},verify:async()=>{await val("yearSelect","2017");await val("facultySelect","文化構想");}},
       {id:"mita",values:{essayInput:"My answer G."},prepare:async()=>change("problemSelect","2026-A"),verify:async()=>val("problemSelect","2026-A")}
     ];
     for(const c of cases){
-      await open(c.id);await c.prepare();await checkDraftLayout(!["ito","buncan","mita"].includes(c.id));await check("outputFormat","both");
+      await open(c.id);const baseline=await snapshot();await c.prepare();await checkDraftLayout(!["ito","buncan","mita"].includes(c.id));await check("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await fill(id,v);
       await reload();await c.verify();await selected("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await val(id,v);
       await clear(false,true);for(const [id,v] of Object.entries(c.values))await val(id,v);
-      await clear(true,true);await reload();await c.verify();await selected("outputFormat","both");
-      for(const id of Object.keys(c.values))await val(id,"");
+      await c.verify();await selected("outputFormat","both");
+      await clear(true,true);await initial(c.id,baseline);await reload();await initial(c.id,baseline);
+      await c.prepare();await check("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await fill(id,v);
-      await clear(true);await reload();await c.verify();await selected("outputFormat","both");
-      for(const id of Object.keys(c.values))await val(id,"");
+      await clear(true);await initial(c.id,baseline);await reload();await initial(c.id,baseline);
       console.log("Draft "+c.id+": PASS (reload, cancel clear, clear, settings)");
     }
-    await open("brain");await checkDraftLayout(true);await check("problemMode","text");await check("memoMode","text");
+    await open("brain");const brainBaseline=await snapshot();await checkDraftLayout(true);await check("problemMode","text");await check("memoMode","text");
     await fill("ownText","Original question H");await fill("memo-free","Free memo H");
     await check("guide","yes");await fill("memo-stance","Yes H");await fill("memo-r1","Reason H");
     await page.locator("#add").click();await fill("memo-r2","Second H");
@@ -96,15 +106,16 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(String(e)));
     await open("brain");assert.equal(await page.locator("#question").textContent(),question);await val("memo-free","Original memo H");
     await clear(false,true);await val("memo-free","Original memo H");
-    await clear(true,true);await reload();await val("memo-free","");
-    await check("source","own");await val("ownText","");await val("memo-free","");
-    await check("guide","yes");await val("memo-r1","");await val("memo-r2","");await val("memo-conclusion","");
-    await selected("output","both");await selected("timer","on");await val("minutes","3");
+    await clear(true,true);await initial("brain",brainBaseline);await reload();await initial("brain",brainBaseline);
+    assert.equal(await page.locator("#question").textContent(),"");
+    await check("problemMode","text");await check("memoMode","text");await check("guide","yes");await val("memo-r1","");
+    await check("guide","no");await fill("memo-free","New memo");await check("timer","on");await fill("minutes","2");
+    await clear(true);await initial("brain",brainBaseline);await reload();await initial("brain",brainBaseline);
     console.log("Draft brain: PASS (guided/free drafts, original question, timer settings, reopen, clear)");
     // A legacy Waseda draft is migrated rather than silently lost.
     await page.evaluate(()=>{localStorage.removeItem("shibata-lab:draft:v1:buncan");localStorage.setItem("waseda-summary-dojo-draft",JSON.stringify({id:"2017_文化構想",answer:"legacy answer"}));});
     await open("buncan");await val("answerInput","legacy answer");await val("yearSelect","2017");assert.equal(await page.evaluate(()=>localStorage.getItem("waseda-summary-dojo-draft")),null);
-    await clear(true);await reload();await val("answerInput","");
+    await clear(true);await reload();await val("answerInput","");assert.equal(await page.evaluate(()=>localStorage.getItem("waseda-summary-dojo-draft")),null);
     // Stale tabs must not bring back cleared or changed data.
     await open("trans");await fill("answer","old draft");
     const other=await context.newPage();await other.goto(base+"/trans/");
@@ -112,7 +123,9 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     await other.locator("#clearDraft").waitFor();
     await fill("answer","stale edit");
     assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem("shibata-lab:draft:v1:trans")).fields.values.answer),"new draft");
-    other.once("dialog",d=>d.accept());await other.locator("#clearDraft").click();
+    other.once("dialog",d=>d.accept());await Promise.all([other.waitForNavigation({waitUntil:"load"}),other.locator("#clearDraft").click()]);
+    assert.equal(await other.evaluate(()=>localStorage.getItem("shibata-lab:draft:v1:trans")),null);
+    await fill("answer","stale after clear");assert.equal(await other.evaluate(()=>localStorage.getItem("shibata-lab:draft:v1:trans")),null);
     await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(String(e)));await open("trans");await val("answer","");
     await other.close();
     assert.deepEqual(errors,[]);
