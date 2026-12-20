@@ -32,9 +32,15 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     if(accept){await Promise.all([page.waitForNavigation({waitUntil:"load"}),button.click()]);await page.locator("#clearDraft").waitFor();}
     else await button.click();
   };
+  const savedState=async(present)=>{
+    const labels=page.locator(".lab-draft-saved");
+    assert.equal(await labels.count(),2);
+    for(let i=0;i<2;i++){assert.equal(await labels.nth(i).textContent(),"保存済みの入力内容があります");assert.equal(await labels.nth(i).isVisible(),present);}
+    for(const id of ["clearDraft","clearDraftTop"]){const b=page.locator("#"+id);assert(await b.isEnabled());assert.equal(await b.evaluate(e=>getComputedStyle(e).opacity),present?"1":"0.45");}
+  };
   const snapshot=()=>page.evaluate(()=>[...document.querySelectorAll("input,textarea,select")].filter(e=>!e.readOnly&&!["file","password","hidden","button","submit","reset"].includes(e.type)).map(e=>[e.id,e.name,e.type,e.value,["radio","checkbox"].includes(e.type)?e.checked:null]));
   const initial=async(id,baseline)=>{
-    assert.deepEqual(await snapshot(),baseline,id+" all controls reset to initial state");
+    await savedState(false);assert.deepEqual(await snapshot(),baseline,id+" all controls reset to initial state");
     assert.equal(await page.evaluate(id=>localStorage.getItem("shibata-lab:draft:v1:"+id),id),null,id+" saved draft removed");
   };
   const reload=async()=>{await page.reload();await page.locator("#clearDraft").waitFor();};
@@ -77,9 +83,9 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       {id:"mita",values:{essayInput:"My answer G."},prepare:async()=>change("problemSelect","2026-A"),verify:async()=>val("problemSelect","2026-A")}
     ];
     for(const c of cases){
-      await open(c.id);const baseline=await snapshot();await c.prepare();await checkDraftLayout(!["ito","buncan","mita"].includes(c.id));await check("outputFormat","both");
+      await open(c.id);await savedState(false);await clear(false,true);await savedState(false);const baseline=await snapshot();await c.prepare();await checkDraftLayout(!["ito","buncan","mita"].includes(c.id));await check("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await fill(id,v);
-      await reload();await c.verify();await selected("outputFormat","both");
+      await savedState(true);await reload();await savedState(true);await c.verify();await selected("outputFormat","both");
       for(const [id,v] of Object.entries(c.values))await val(id,v);
       await clear(false,true);for(const [id,v] of Object.entries(c.values))await val(id,v);
       await c.verify();await selected("outputFormat","both");
@@ -89,14 +95,14 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       await clear(true);await initial(c.id,baseline);await reload();await initial(c.id,baseline);
       console.log("Draft "+c.id+": PASS (reload, cancel clear, clear, settings)");
     }
-    await open("brain");const brainBaseline=await snapshot();await checkDraftLayout(true);await check("problemMode","text");await check("memoMode","text");
+    await open("brain");await savedState(false);const brainBaseline=await snapshot();await checkDraftLayout(true);await check("problemMode","text");await check("memoMode","text");
     await fill("ownText","Original question H");await fill("memo-free","Free memo H");
     await check("guide","yes");await fill("memo-stance","Yes H");await fill("memo-r1","Reason H");
     await page.locator("#add").click();await fill("memo-r2","Second H");
     await page.locator("#addConclusion").click();await fill("memo-conclusion","Conclusion H");
     await check("output","both");await check("timer","on");await fill("minutes","3");
     await page.locator("#minutes").blur();await page.locator("#start").click();
-    await reload();await val("ownText","Original question H");await val("memo-stance","Yes H");await val("memo-r1","Reason H");await val("memo-r2","Second H");await val("memo-conclusion","Conclusion H");await selected("timer","on");await val("minutes","3");assert.equal(await page.locator("#clock").textContent(),"03:00");await selected("output","both");
+    await savedState(true);await reload();await savedState(true);await val("ownText","Original question H");await val("memo-stance","Yes H");await val("memo-r1","Reason H");await val("memo-r2","Second H");await val("memo-conclusion","Conclusion H");await selected("timer","on");await val("minutes","3");assert.equal(await page.locator("#clock").textContent(),"03:00");await selected("output","both");
     await check("guide","no");await val("memo-free","Free memo H");
     await check("source","original");await page.locator("#next").click();
     const question=await page.locator("#question").textContent();assert(question);
