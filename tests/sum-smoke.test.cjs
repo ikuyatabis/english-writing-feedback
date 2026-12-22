@@ -374,9 +374,9 @@ test("Free-plan thinking guidance is identical across the homepage and all eight
     const matches = source.match(pattern) || [];
     assert.equal(matches.length, 1, file);
     const guide = matches[0];
-    assert.equal((guide.match(/<svg\b/g) || []).length, 2, file);
-    assert(guide.includes("「思考／Think」、あるいは「＋」から"), file);
-    assert(guide.includes("「考えて／より深く思考する／Think」などを選んでください。表示名称は利用環境によって異なります）"), file);
+    assert.equal((guide.match(/<svg\b/g) || []).length, 1, file);
+    assert(guide.includes("（入力欄左の「＋」または入力欄右のメニューから、<svg"), file);
+    assert(guide.includes("「考えて／より深く思考する／思考／Think」などを選んでください。表示名称は利用環境によって異なります）"), file);
     if (expected === undefined) expected = guide;
     else assert.equal(guide, expected, file);
   }
