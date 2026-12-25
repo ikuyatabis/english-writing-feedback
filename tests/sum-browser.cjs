@@ -171,7 +171,7 @@ async function checkHome(browser, name, width, height) {
   }));
   assert.equal(bounds.length, 9, "Homepage must show nine content cards");
   assert.equal(await page.locator(".card.outpost").getAttribute("href"), "./outpost/");
-  assert.equal(await page.locator(".card.outpost p").innerText(), "京大英語｜慶大英語");
+  assert.equal(await page.locator(".card.outpost p").innerText(), "京大英語／慶大英語");
   assert.equal(await page.locator(".card.outpost").evaluate(n => getComputedStyle(n).borderTopColor), "rgb(212, 119, 50)");
   for (const tag of ["h2", "p"]) {
     const outpostAlign = await page.locator(`.card.outpost ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
