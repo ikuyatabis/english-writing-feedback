@@ -243,7 +243,7 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator(".control-dock .tool-howto").count(), 0);
     assert.equal(await page.locator(".login-guide").evaluate(e=>getComputedStyle(e).position),"static");
     assert.equal(await page.locator(".control-dock").evaluate(e => getComputedStyle(e).position), "sticky");
-    assert.equal(await page.locator(".tool-howto summary").innerText(), "事前にChatGPTへログインしてから使ってください（詳しい使い方はこちら）");
+    assert.equal(await page.locator(".tool-howto summary").innerText(), "ChatGPTへの事前ログイン推奨（詳しい使い方はこちら）");
     assert.equal(await page.locator(".tool-howto").evaluate(e => e.open), false);
     await page.locator(".tool-howto summary").click();
     assert.equal(await page.locator(".tool-howto").evaluate(e => e.open), true);
