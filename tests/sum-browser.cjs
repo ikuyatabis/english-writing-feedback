@@ -138,7 +138,7 @@ async function checkHome(browser, name, width, height) {
   assert.equal(await page.locator(".card.ito .new-mark").count(), 0);
   assert.equal(await page.locator(".card.sum .new-mark").count(), 0);
   assert.equal(await page.locator(".card.dojo .new-mark").count(), 0);
-  for (const [card, label] of [["eiken", "試験運用中"], ["outpost", "冬期講習受講者用"]]) {
+  for (const [card, label] of [["eiken", "試験運用中"], ["outpost", "冬期講習"]]) {
     const badge = page.locator(".card." + card + " .new-mark");
     assert.equal(await badge.innerText(), label);
     assert.equal(await badge.isVisible(), true);
