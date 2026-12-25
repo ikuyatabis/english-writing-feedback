@@ -29,7 +29,9 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
     if(id.startsWith('kyoto/')){
       assert.equal(data.id,'kyoto-'+Number(id.slice(-2)));
       assert.equal(Object.hasOwn(data,"question"),false);
-      assert.doesNotMatch(html, /class="question-text"/);
+      assert.match(html, /<h2>問題<\/h2>/);
+      const excerpt=html.match(/<p class="question-text">([^<]+)<\/p>/);
+      assert.ok(excerpt&&excerpt[1].endsWith("…")&&excerpt[1].length<=40,id+" must expose only a short opening extract");
       assert.ok(data.segments?.length||data.conditions?.length);
       assert.equal(data.kind,id==='kyoto/03'?'opinion':id==='kyoto/05'?'task':'translation');
     } else {
@@ -37,10 +39,11 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
       assert.deepEqual(data.winter2026.passages,{});
       assert.deepEqual(data.winter2026.notes,[]);
       assert.match(data.winter2026.qA,/問題文非掲載/);
+      assert.match(html, /<h3>問題<\/h3><div class="q-text">⑸ [^<]{1,40}…<\/div>/);
       assert.match(html,/id="essayInput"/);
     }
     assert.match(html,/ChatGPTを開く/);
-    assert.match(html,/問題文は掲載していません/);
+    assert.match(html,/講習テキストで確認し/);
   }
   assert(menu.includes('href="../index.html"'));
 });
