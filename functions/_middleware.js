@@ -160,12 +160,6 @@ export async function onRequest(context) {
     return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
   }
 
-  // Outpost lessons are stored separately from the public source repository.
-  // This branch runs only AFTER the existing password/session check.
-  if (/^\/outpost\/(?:kyoto|keio)(?:\/|$)/i.test(path)) {
-    return await servePrivateOutpost(request, env, path);
-  }
-
   // Do not serve authenticated content from the browser's cache after logout.
   const original = await context.next();
   const response = new Response(original.body, original);
@@ -173,51 +167,4 @@ export async function onRequest(context) {
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   response.headers.set('Vary', 'Cookie');
   return response;
-}
-
-// No arbitrary KV lookup: only the six authorized course paths are supported.
-// The public repository contains placeholders, never the private lesson HTML.
-async function servePrivateOutpost(request, env, path) {
-  const headers = new Headers({
-    'Cache-Control': 'private, no-store',
-    'X-Robots-Tag': 'noindex, nofollow',
-    'Vary': 'Cookie',
-    'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'DENY',
-    'Referrer-Policy': 'no-referrer',
-  });
-  const respond = (body, status = 200, type = 'text/plain; charset=utf-8') => {
-    const h = new Headers(headers);
-    h.set('Content-Type', type);
-    return new Response(request.method === 'HEAD' ? null : body, { status, headers: h });
-  };
-  if (request.method !== 'GET' && request.method !== 'HEAD') {
-    const result = respond('Method not allowed', 405);
-    result.headers.set('Allow', 'GET, HEAD');
-    return result;
-  }
-  const matched = /^\/outpost\/(kyoto\/0[1-5]|keio\/02)(?:\/index\.html|\/)?$/.exec(path);
-  if (!matched) return respond('Not found', 404);
-
-  // Relative resources in each private page require the directory trailing slash.
-  // Normalize /outpost/.../index.html and the no-slash URL to that address.
-  const canonical = '/outpost/' + matched[1] + '/';
-  if (new URL(request.url).pathname !== canonical) {
-    const h = new Headers(headers);
-    h.set('Location', canonical);
-    return new Response(null, { status: 308, headers: h });
-  }
-  let lesson;
-  try {
-    if (!env.OUTPOST_LESSONS || typeof env.OUTPOST_LESSONS.get !== 'function') {
-      return respond('講座の準備中です。時間をおいてご確認ください。', 503);
-    }
-    lesson = await env.OUTPOST_LESSONS.get('winter-2026:' + matched[1], 'text');
-  } catch (_) {
-    return respond('講座の準備中です。時間をおいてご確認ください。', 503);
-  }
-  if (typeof lesson !== 'string' || !lesson.trim()) {
-    return respond('講座の準備中です。時間をおいてご確認ください。', 503);
-  }
-  return respond(lesson, 200, 'text/html; charset=utf-8');
 }
