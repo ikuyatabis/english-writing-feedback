@@ -149,7 +149,7 @@ async function checkHome(browser, name, width, height) {
   assert.deepEqual(titles, [
     "ブレスト道場", "持ち込み診療所", "伊都への恋文",
     "ことのは研究室", "よりぬき図書館", "英検の庵",
-    "待ってろ文キャン", "三田キャンへの道", "出張所"
+    "待ってろ文キャン", "三田キャンへの道", "期間限定出張所"
   ]);
   assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして｜要約問題');
   assert.equal(await page.locator(".card.buncan p").innerText(), "早大 文／文構｜英文要約");
