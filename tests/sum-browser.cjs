@@ -149,7 +149,7 @@ async function checkHome(browser, name, width, height) {
   assert.deepEqual(titles, [
     "ブレスト道場", "持ち込み診療所", "伊都への恋文",
     "ことのは研究室", "よりぬき図書館", "英検の庵",
-    "待ってろ文キャン", "三田キャンへの道"
+    "待ってろ文キャン", "三田キャンへの道", "出張所"
   ]);
   assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして｜要約問題');
   assert.match(await page.locator(".lead").innerText(), /入試英語の支援ツール\s*でつ/);
@@ -167,7 +167,12 @@ async function checkHome(browser, name, width, height) {
     const b = n.getBoundingClientRect();
     return { x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.width) };
   }));
-  assert.equal(bounds.length, 8, "Homepage must show eight content cards");
+  assert.equal(bounds.length, 9, "Homepage must show nine content cards");
+  assert.equal(await page.locator(".card.outpost").getAttribute("href"), "./outpost/");
+  assert.equal(await page.locator(".card.outpost p").innerText(), "冬期講習｜講座別添削");
+  assert(bounds[8].y > bounds[7].y, "Outpost must appear on a separate final row");
+  const cardSpan = await page.locator(".card.outpost").evaluate(n => ({width: n.getBoundingClientRect().width, gridWidth: n.parentElement.getBoundingClientRect().width}));
+  assert(Math.abs(cardSpan.width - cardSpan.gridWidth) <= 1, "Outpost must span its full row");
   assert.equal(await page.locator(".card.dojo").getAttribute("href"), "./brain/");
   assert.equal(await page.locator(".card.dojo p").innerText(), "手始め｜自由英作文入門");
   assert.equal(await page.locator(".card.eiken p").innerText(), "準1～準2p｜ライティング");
@@ -200,7 +205,7 @@ async function checkHome(browser, name, width, height) {
   assert(maxWidth <= width + 1, "Homepage overflow: " + maxWidth + " > " + width);
   assert.equal(errors.length, 0, errors.join("; "));
   await page.screenshot({ path: path.join(artifacts, "home-" + name + ".png"), fullPage: true });
-  console.log("Homepage " + name + ": PASS; eight cards in correct order");
+  console.log("Homepage " + name + ": PASS; nine cards in correct order");
   await context.close();
 }
 
@@ -238,7 +243,7 @@ async function checkDojo(browser, name, width, height) {
     assert.equal(await page.locator(".control-dock .tool-howto").count(), 0);
     assert.equal(await page.locator(".login-guide").evaluate(e=>getComputedStyle(e).position),"static");
     assert.equal(await page.locator(".control-dock").evaluate(e => getComputedStyle(e).position), "sticky");
-    assert.equal(await page.locator(".tool-howto summary").innerText(), "事前にChatGPTへログインしてから使ってください（詳しい使い方はこちら）");
+    assert.equal(await page.locator(".tool-howto summary").innerText(), "ChatGPTへの事前ログイン推奨（詳しい使い方はこちら）");
     assert.equal(await page.locator(".tool-howto").evaluate(e => e.open), false);
     await page.locator(".tool-howto summary").click();
     assert.equal(await page.locator(".tool-howto").evaluate(e => e.open), true);

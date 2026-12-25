@@ -39,7 +39,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     const labels=page.locator(".lab-draft-saved");
     assert.equal(await labels.count(),2);
     for(let i=0;i<2;i++){assert.equal(await labels.nth(i).textContent(),"保存済みの入力内容があります");assert.equal(await labels.nth(i).isVisible(),present);}
-    for(const id of ["clearDraft","clearDraftTop"]){const b=page.locator("#"+id);assert(await b.isEnabled());assert.equal(await b.evaluate(e=>getComputedStyle(e).opacity),present?"1":"0.45");}
+    for(const id of ["clearDraft","clearDraftTop"]){const b=page.locator("#"+id);assert(await b.isEnabled());assert.equal(await b.evaluate(e=>getComputedStyle(e).opacity),present?"1":"0.45");assert.equal(await b.textContent(),present?"→クリアする":"入力内容をクリアする");}
   };
   const snapshot=()=>page.evaluate(()=>[...document.querySelectorAll("input,textarea,select")].filter(e=>!e.readOnly&&!["file","password","hidden","button","submit","reset"].includes(e.type)).map(e=>[e.id,e.name,e.type,e.value,["radio","checkbox"].includes(e.type)?e.checked:null]));
   const initial=async(id,baseline)=>{
@@ -47,7 +47,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     assert.equal(await page.evaluate(id=>localStorage.getItem("shibata-lab:draft:v1:"+id),id),null,id+" saved draft removed");
   };
   const reload=async()=>{await page.reload();await page.locator("#clearDraft").waitFor();};
-  const open=async(name)=>{
+  const open=async(name,present=false)=>{
     await page.goto(base+"/"+name+"/");await page.locator("#clearDraftTop").waitFor();await page.locator("#clearDraft").waitFor();
     const layout=await page.evaluate(()=>{
       const top=document.querySelector(".lab-draft-top-card"),button=document.getElementById("clearDraftTop");
@@ -56,7 +56,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
       return {first:cards[0]===top,label:button.textContent,weight:getComputedStyle(button).fontWeight,
         count:document.querySelectorAll("#clearDraftTop").length,hints:top.querySelectorAll(".lab-draft-hint").length,align:getComputedStyle(button.parentElement).justifyContent};
     });
-    assert.deepEqual(layout,{first:true,label:"入力内容をクリアする",weight:"400",count:1,hints:0,align:"center"},name+" top clear card");
+    assert.deepEqual(layout,{first:true,label:present?"→クリアする":"入力内容をクリアする",weight:"400",count:1,hints:0,align:"center"},name+" top clear card");
   };
   const checkDraftLayout=async(compact)=>{
     const layout=await page.evaluate(()=>{
@@ -69,7 +69,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
         margin:message&&message.textContent===""?[getComputedStyle(message).marginTop,getComputedStyle(message).marginBottom]:null};
     });
     assert.deepEqual(layout.button.filter((_,i)=>i!==2),layout.hint.filter((_,i)=>i!==2),"Clear button and save hint typography except weight");
-    assert.equal(layout.button[2],"700","Bold clear button");
+    assert.equal(layout.button[2],"400","Clear button uses normal weight, matching top clear action");
     assert.equal(layout.padding,compact?"4px":"8px","Clear button padding");
     if(!compact)assert.equal(layout.disclaimerMargin,"24px","Reduced space below clear row");
     if(compact)assert.equal(layout.panelPadding,"14px","Compact panel bottom padding");
@@ -113,7 +113,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     await reload();assert.equal(await page.locator("#question").textContent(),question);await val("memo-free","Original memo H");
     // Same-origin tab close/reopen, not merely reload.
     await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(String(e)));
-    await open("brain");assert.equal(await page.locator("#question").textContent(),question);await val("memo-free","Original memo H");
+    await open("brain",true);assert.equal(await page.locator("#question").textContent(),question);await val("memo-free","Original memo H");
     await clear(false,true);await val("memo-free","Original memo H");
     await clear(true,true);await initial("brain",brainBaseline);await reload();await initial("brain",brainBaseline);
     assert.equal(await page.locator("#question").textContent(),"");
@@ -123,7 +123,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
     console.log("Draft brain: PASS (guided/free drafts, original question, timer settings, reopen, clear)");
     // A legacy Waseda draft is migrated rather than silently lost.
     await page.evaluate(()=>{localStorage.removeItem("shibata-lab:draft:v1:buncan");localStorage.setItem("waseda-summary-dojo-draft",JSON.stringify({id:"2017_文化構想",answer:"legacy answer"}));});
-    await open("buncan");await val("answerInput","legacy answer");await val("yearSelect","2017");assert.equal(await page.evaluate(()=>localStorage.getItem("waseda-summary-dojo-draft")),null);
+    await open("buncan",true);await val("answerInput","legacy answer");await val("yearSelect","2017");assert.equal(await page.evaluate(()=>localStorage.getItem("waseda-summary-dojo-draft")),null);
     await clear(true);await reload();await val("answerInput","");assert.equal(await page.evaluate(()=>localStorage.getItem("waseda-summary-dojo-draft")),null);
     // Stale tabs must not bring back cleared or changed data.
     await open("trans");await fill("answer","old draft");

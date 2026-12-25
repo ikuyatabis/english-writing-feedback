@@ -49,7 +49,7 @@ function createHarness() {
   };
 }
 
-test("HTML includes the official label and all eight menus in the required order", () => {
+test("HTML includes the official label and all nine menus in the required order", () => {
   assert.match(html, /より抜き図書館/);
   assert.match(html, /<div class="seal" aria-hidden="true">図<\/div>/);
   assert.match(html, /<p class="kicker">Too many cooks spoil the broth\. - 船頭多くして船山へ上る<\/p>/);
@@ -63,7 +63,7 @@ test("HTML includes the official label and all eight menus in the required order
   assert.match(homepage, /<h2>よりぬき図書館<\/h2>/);
   assert.match(homepage, /<p>船頭多くして｜要約問題<\/p>/);
   const order = [...homepage.matchAll(/class="card [^"]+" href="\.\/([^/]+)\//g)].map(m => m[1]);
-  assert.deepEqual(order, ["brain", "misc", "ito", "trans", "sum", "eiken", "buncan", "mita"]);
+  assert.deepEqual(order, ["brain", "misc", "ito", "trans", "sum", "eiken", "buncan", "mita", "outpost"]);
   assert.match(homepage, /入試英語の支援ツール<span class="lead-detsu">でつ<\/span>/);
 });
 
