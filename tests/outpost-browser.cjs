@@ -51,6 +51,7 @@ const server=http.createServer((req,res)=>{
       const errors=[]; const onError=error=>errors.push(error.message);page.on('pageerror',onError);
       const keio=id.startsWith('keio');
       const go=page.locator(keio?'#submitBtn':'#go');
+      await go.waitFor({state:'visible',timeout:10000});
       assert(await go.isVisible(),id+' editor missing');
       const dataId=keio?'#kb-data':'#lesson-data';
       assert.equal(await page.locator(dataId).count(),1);
