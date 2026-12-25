@@ -69,7 +69,7 @@ async function checkDraftPersistence(browser, viewport={width:820,height:1180}){
         margin:message&&message.textContent===""?[getComputedStyle(message).marginTop,getComputedStyle(message).marginBottom]:null};
     });
     assert.deepEqual(layout.button.filter((_,i)=>i!==2),layout.hint.filter((_,i)=>i!==2),"Clear button and save hint typography except weight");
-    assert.equal(layout.button[2],"700","Bold clear button");
+    assert.equal(layout.button[2],"400","Clear button uses normal weight, matching top clear action");
     assert.equal(layout.padding,compact?"4px":"8px","Clear button padding");
     if(!compact)assert.equal(layout.disclaimerMargin,"24px","Reduced space below clear row");
     if(compact)assert.equal(layout.panelPadding,"14px","Compact panel bottom padding");
