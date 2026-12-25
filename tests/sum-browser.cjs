@@ -182,14 +182,14 @@ async function checkHome(browser, name, width, height) {
   assert(await page.locator(".grid .card").evaluateAll(nodes => nodes.every(n => n.parentElement === nodes[0].parentElement)), "All nine cards must share one grid");
   assert.equal(await page.locator(".card.dojo").getAttribute("href"), "./brain/");
   assert.equal(await page.locator(".card.dojo p").innerText(), "手始め｜自由英作文入門");
-  assert.equal(await page.locator(".card.eiken p").innerText(), "準1~準2p｜ライティング");
+  assert.equal(await page.locator(".card.eiken p").innerText(), "ライティング");
   if(name==="mobile"){
     await page.setViewportSize({width:852,height:393});
-    assert.equal(await page.locator(".card.eiken p").innerText(), "準1~準2p｜ライティング");
+    assert.equal(await page.locator(".card.eiken p").innerText(), "ライティング");
     const lastRow=await page.locator(".card.buncan, .card.mita, .card.outpost").evaluateAll(nodes=>nodes.map(n=>Math.round(n.getBoundingClientRect().y)));
     assert.equal(new Set(lastRow).size,1,"Final three cards must share a row in landscape");
     await page.setViewportSize({width,height});
-    assert.equal(await page.locator(".card.eiken p").innerText(), "準1~準2p｜ライティング");
+    assert.equal(await page.locator(".card.eiken p").innerText(), "ライティング");
   }
   if (width > 830 || (width > 650 && width >= height)) {
     // Three equally wide cards per row, including the final row.
