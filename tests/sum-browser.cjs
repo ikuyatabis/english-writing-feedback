@@ -152,7 +152,7 @@ async function checkHome(browser, name, width, height) {
     "待ってろ文キャン", "三田キャンへの道", "出張所"
   ]);
   assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして｜要約問題');
-  assert.equal(await page.locator(".card.buncan p").innerText(), "早大 文/文構｜英文要約");
+  assert.equal(await page.locator(".card.buncan p").innerText(), "早大 文･文講｜英文要約");
   assert.equal(await page.locator(".card.mita p").innerText(), "慶大 経済｜自由英作文");
   assert.match(await page.locator(".lead").innerText(), /入試英語の支援ツール\s*でつ/);
   assert.equal(await page.locator(".lead-detsu").innerText(), "でつ");
@@ -172,7 +172,7 @@ async function checkHome(browser, name, width, height) {
   assert.equal(bounds.length, 9, "Homepage must show nine content cards");
   assert.equal(await page.locator(".card.outpost").getAttribute("href"), "./outpost/");
   assert.equal(await page.locator(".card.outpost p").innerText(), "冬期講習｜講座別添削");
-  assert.equal(await page.locator(".card.outpost").evaluate(n => getComputedStyle(n).borderTopColor), "rgb(213, 160, 33)");
+  assert.equal(await page.locator(".card.outpost").evaluate(n => getComputedStyle(n).borderTopColor), "rgb(212, 119, 50)");
   for (const tag of ["h2", "p"]) {
     const outpostAlign = await page.locator(`.card.outpost ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
     const mitaAlign = await page.locator(`.card.mita ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
