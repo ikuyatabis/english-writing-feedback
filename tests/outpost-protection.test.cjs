@@ -18,7 +18,7 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
     ['brain','misc','ito','trans','sum','eiken','buncan','mita','outpost']);
   const menu=fs.readFileSync(path.join(base,'outpost/index.html'),'utf8');
   for (const id of lessons) {
-    assert(menu.includes('./'+id+'/index.html'));
+    assert(menu.includes('href="./'+id+'/"'));
     const html=readLesson('/outpost/'+id+'/index.html');
     assert.match(html, /<meta[^>]+name="robots"[^>]+noindex/);
     assert.match(html, /href="\.\.\/\.\.\/index\.html"/);

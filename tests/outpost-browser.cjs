@@ -37,8 +37,8 @@ const server=http.createServer((req,res)=>{
     assert.equal(page.url(),base+'outpost/');
     for(const id of ids){
       await page.goto(base+'outpost/');
-      await page.locator('a[href="./'+id+'/index.html"]').click();
-      assert.equal(page.url(),base+'outpost/'+id+'/index.html');
+      await page.locator('a[href="./'+id+'/"]').click();
+      assert.equal(page.url(),base+'outpost/'+id+'/');
       const errors=[]; const onError=error=>errors.push(error.message);page.on('pageerror',onError);
       const keio=id.startsWith('keio');
       const go=page.locator(keio?'#submitBtn':'#go');

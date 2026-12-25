@@ -15,7 +15,7 @@ for(let i=1;i<=5;i++){
  lessons.push(d);
  assert.equal(d.id,'kyoto-'+i);
  assert.ok(!('model' in d));
- assert.ok(entry.includes('./kyoto/'+String(i).padStart(2,'0')+'/index.html'));
+ assert.ok(entry.includes('href="./kyoto/'+String(i).padStart(2,'0')+'/"'));
  const arr=d.kind==='task'?['Would you join us?','I have to work.','How long will it take?','']:answer;
  assert.throws(()=>core.buildPrompt(d,{answer:d.kind==='task'?['','','','']:''}),/答案を入力/);
  for(const mode of modes){
