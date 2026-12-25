@@ -170,6 +170,12 @@ async function checkHome(browser, name, width, height) {
   assert.equal(bounds.length, 9, "Homepage must show nine content cards");
   assert.equal(await page.locator(".card.outpost").getAttribute("href"), "./outpost/");
   assert.equal(await page.locator(".card.outpost p").innerText(), "冬期講習｜講座別添削");
+  for (const tag of ["h2", "p"]) {
+    const outpostAlign = await page.locator(`.card.outpost ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
+    const mitaAlign = await page.locator(`.card.mita ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
+    assert.equal(outpostAlign, mitaAlign, `Outpost ${tag} must align like existing cards`);
+    assert(["left", "start"].includes(outpostAlign), `Outpost ${tag} must be left-aligned`);
+  }
   assert(bounds[8].y > bounds[7].y, "Outpost must appear on a separate final row");
   const cardSpan = await page.locator(".card.outpost").evaluate(n => ({width: n.getBoundingClientRect().width, gridWidth: n.parentElement.getBoundingClientRect().width}));
   assert(Math.abs(cardSpan.width - cardSpan.gridWidth) <= 1, "Outpost must span its full row");
