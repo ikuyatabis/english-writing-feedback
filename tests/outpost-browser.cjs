@@ -33,8 +33,17 @@ const server=http.createServer((req,res)=>{
     });
     let page=await context.newPage();
     await page.goto(base);
+    assert.equal(await page.locator('.card.outpost').evaluate(n=>getComputedStyle(n).borderTopColor),'rgb(0, 0, 0)');
     await page.locator('.card.outpost').click();
     assert.equal(page.url(),base+'outpost/');
+    for(const viewport of [{width:393,height:852},{width:852,height:393},{width:1280,height:800}]){
+      await page.setViewportSize(viewport);
+      const colors=await page.locator('.grid .card').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).borderTopColor));
+      assert.deepEqual(colors,Array(6).fill('rgb(0, 0, 0)'),'All six lesson cards must have black accents');
+      const alignments=await page.locator('.grid .card h2, .grid .card p').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).textAlign));
+      assert.deepEqual(alignments,Array(12).fill('center'),'Lesson cards must remain centered');
+    }
+    await page.setViewportSize({width:393,height:852});
     for(const id of ids){
       await page.goto(base+'outpost/');
       await page.locator('a[href="./'+id+'/"]').click();
