@@ -24,17 +24,23 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
     assert.match(html, /href="\.\.\/\.\.\/index\.html"/);
     assert.doesNotMatch(html, /english-writing-feedback\.pages\.dev|ikuyatabis\.github\.io|__lab\/login|OUTPOST_LESSONS|LAB_ACCESS_PASSWORD|アクセス制限のある柴田答案ラボ/);
     const match=html.match(/<script id="(?:lesson-data|kb-data)" type="application\/json">([\s\S]*?)<\/script>/);
-    assert.ok(match, id+' must contain its actual problem and criteria');
+    assert.ok(match, id+' must contain lesson-specific criteria');
     const data=JSON.parse(match[1]);
     if(id.startsWith('kyoto/')){
       assert.equal(data.id,'kyoto-'+Number(id.slice(-2)));
-      assert.ok(data.question.length>20);
+      assert.equal(Object.hasOwn(data,"question"),false);
+      assert.doesNotMatch(html, /class="question-text"/);
+      assert.ok(data.segments?.length||data.conditions?.length);
       assert.equal(data.kind,id==='kyoto/03'?'opinion':id==='kyoto/05'?'task':'translation');
     } else {
       assert.deepEqual(Object.keys(data),['winter2026']);
+      assert.deepEqual(data.winter2026.passages,{});
+      assert.deepEqual(data.winter2026.notes,[]);
+      assert.match(data.winter2026.qA,/問題文非掲載/);
       assert.match(html,/id="essayInput"/);
     }
     assert.match(html,/ChatGPTを開く/);
+    assert.match(html,/問題文は掲載していません/);
   }
   assert(menu.includes('href="../index.html"'));
 });

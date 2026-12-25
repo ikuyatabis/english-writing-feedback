@@ -21,7 +21,7 @@ for(let i=1;i<=5;i++){
  for(const mode of modes){
   for(const photo of [false,true]){
    const p=core.buildPrompt(d,{mode,photo,answer:arr});
-   assert.ok(p.includes(d.question));assert.ok(p.includes('公開解答例は検索せず'));
+   assert.ok(!('question' in d));assert.ok(p.includes('問題文の提示または確認を求める'));assert.ok(p.includes('問題文を推測・再現したり検索したりしない'));assert.ok(p.includes('公開解答例は検索せず'));
    assert.ok(p.includes('同じ会話で書き直した答案'));
    assert.ok(mode==='screen'?p.includes('Word・PDFファイルは作成しない'):p.includes('JIS B5（182×257mm）縦'));
    if(mode==='pdf'||mode==='both')assert.ok(p.includes('PDF書式：Wordから変換'));
