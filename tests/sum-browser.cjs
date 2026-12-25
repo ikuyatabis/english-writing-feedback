@@ -138,7 +138,7 @@ async function checkHome(browser, name, width, height) {
   assert.equal(await page.locator(".card.ito .new-mark").count(), 0);
   assert.equal(await page.locator(".card.sum .new-mark").count(), 0);
   assert.equal(await page.locator(".card.dojo .new-mark").count(), 0);
-  for (const [card, label] of [["eiken", "試験運用中"], ["outpost", "受講生向け"]]) {
+  for (const [card, label] of [["eiken", "試験運用中"], ["outpost", "冬期講習受講者用"]]) {
     const badge = page.locator(".card." + card + " .new-mark");
     assert.equal(await badge.innerText(), label);
     assert.equal(await badge.isVisible(), true);
@@ -149,11 +149,11 @@ async function checkHome(browser, name, width, height) {
   assert.deepEqual(titles, [
     "ブレスト道場", "持ち込み診療所", "伊都への恋文",
     "ことのは研究室", "よりぬき図書館", "英検の庵",
-    "待ってろ文キャン", "三田キャンへの道", "期間限定出張所"
+    "待ってろ文キャン", "三田キャンへの道", "出張所"
   ]);
   assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして｜要約問題');
-  assert.equal(await page.locator(".card.buncan p").innerText(), "早大 文／文構｜英文要約");
-  assert.equal(await page.locator(".card.mita p").innerText(), "慶應大 経済｜自由英作文");
+  assert.equal(await page.locator(".card.buncan p").innerText(), "早大 文/文構｜英文要約");
+  assert.equal(await page.locator(".card.mita p").innerText(), "慶大 経済｜自由英作文");
   assert.match(await page.locator(".lead").innerText(), /入試英語の支援ツール\s*でつ/);
   assert.equal(await page.locator(".lead-detsu").innerText(), "でつ");
   assert.equal(await page.locator(".lead-detsu").evaluate(e => getComputedStyle(e).display), "block");
@@ -172,6 +172,7 @@ async function checkHome(browser, name, width, height) {
   assert.equal(bounds.length, 9, "Homepage must show nine content cards");
   assert.equal(await page.locator(".card.outpost").getAttribute("href"), "./outpost/");
   assert.equal(await page.locator(".card.outpost p").innerText(), "冬期講習｜講座別添削");
+  assert.equal(await page.locator(".card.outpost").evaluate(n => getComputedStyle(n).borderTopColor), "rgb(213, 160, 33)");
   for (const tag of ["h2", "p"]) {
     const outpostAlign = await page.locator(`.card.outpost ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
     const mitaAlign = await page.locator(`.card.mita ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
