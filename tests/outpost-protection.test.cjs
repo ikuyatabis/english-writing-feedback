@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const {pathToFileURL} = require('node:url');
 
 const base = path.resolve(__dirname, '..');
@@ -49,7 +50,15 @@ test('all six menu links exist and public HTML contains no material', () => {
   for (const id of lessons) {
     assert(menu.includes('./'+id+'/index.html'));
     const html=fs.readFileSync(path.join(base,'outpost',id,'index.html'),'utf8');
-    assert.match(html,/アクセス制限のある柴田答案ラボ/);
+    const destination='https://english-writing-feedback.pages.dev/outpost/'+id+'/';
+    assert(html.includes('href="'+destination+'">添削ページを開く'));
+    const script=html.match(/<script>([^<]+)<\/script>/)[1];
+    const destinations=[];
+    vm.runInNewContext(script,{location:{origin:'https://ikuyatabis.github.io',replace:url=>destinations.push(url)}});
+    assert.deepEqual(destinations,[destination]);
+    for(const origin of ['https://english-writing-feedback.pages.dev','http://127.0.0.1']) {
+      vm.runInNewContext(script,{location:{origin,replace:()=>assert.fail('redirected non-GitHub origin')}});
+    }
     assert(!html.includes('id="lesson-data"')&&!html.includes('id="kb-data"'));
   }
   assert(menu.includes('href="../index.html"'));
