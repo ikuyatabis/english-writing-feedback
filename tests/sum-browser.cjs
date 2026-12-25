@@ -966,6 +966,7 @@ async function checkHistory(browser, name, width, height) {
     }));
     assert(entries.length > 0, "History must have dated entries");
     assert(entries.some(entry => entry.date === "2026-12-09" && entry.description === "入力内容の自動保存・復元機能を追加"), "Missing autosave history entry");
+    assert(entries.some(entry => entry.date === "2026-12-25" && entry.description === "出張所を公開（冬期講習向けコンテンツ）" && entry.links.includes("../outpost/")), "Missing outpost history entry");
     assert(entries.some(entry => entry.date === "2026-11-30" && entry.description === "ブレスト道場を更新（入力方法を刷新）" && entry.links.includes("../brain/")), "Missing 2026-11-30 brainstorm input update");
     for (let i = 0; i < entries.length; i++) {
       const entry = entries[i];

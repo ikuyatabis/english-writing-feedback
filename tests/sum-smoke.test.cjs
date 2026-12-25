@@ -72,6 +72,7 @@ test("History page has noindex, ordered dates, and consistent date labels", () =
   assert.match(historyPage, /<h1>更新履歴<\/h1>/);
   assert.match(historyPage, /<li><time datetime="2026-11-30">2026\.11\.30<\/time><p><a href="\.\.\/brain\/">ブレスト道場<\/a>を更新（入力方法を刷新）<\/p><\/li>/);
   assert.match(historyPage, /<li><time datetime="2026-12-09">2026\.12\.09<\/time><p>入力内容の自動保存・復元機能を追加<\/p><\/li>/);
+  assert.ok(historyPage.includes("<li><time datetime=\"2026-12-25\">2026.12.25</time><p><a href=\"../outpost/\">出張所</a>を公開（冬期講習向けコンテンツ）</p></li>"));
   const dates = [...historyPage.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})">(\d{4}\.\d{2}\.\d{2})<\/time>/g)];
   assert(dates.length > 0, "History entries must include valid date labels");
   for (let i = 0; i < dates.length; i++) {
