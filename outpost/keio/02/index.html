@@ -1,529 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta name="robots" content="noindex">
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>冬期講習／慶大英語 第２講｜柴田答案ラボ 出張所</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{-webkit-text-size-adjust:100%;text-size-adjust:100%;
-    color-scheme: only light;
-    --paper:#f7f1e4;
-    --panel:#fffdf7;
-    --ink:#241f18;
-    --sub:#736a5a;
-    --line:#ddccac;
-    --navy:#1b2a52;
-    --navy-deep:#0b1530;
-    --navy-soft:#e2e5ee;
-    --red:#c81f34;
-    --red-soft:#f5e0e1;
-    --ok:#3f6b4c;
-    --ok-soft:#e6efe4;
-    --warn:#93641c;
-    --warn-soft:#f4e9d0;
-    --bad:#c81f34;
-    --bad-soft:#f3e2e0;
-    --unknown:#7a7368;
-    --unknown-soft:#eee8db;
-    --radius:4px;
-    --font-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
-    --font-sans:"Zen Kaku Gothic New","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-    font-family:var(--font-sans);
-  }
-  
-  
-  *{box-sizing:border-box;}
-  html{ scroll-padding-top: env(safe-area-inset-top, 0px); }
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.8;
-    padding-bottom:60px;
-    padding-top:env(safe-area-inset-top, 0px);
-    padding-bottom:env(safe-area-inset-bottom, 0px);
-  }
-  .page{
-    max-width:760px;
-    margin:0 auto;
-    padding:0 20px 64px;
-  }
-  .masthead{
-    position:sticky; top:0; z-index:5;
-    padding-top:calc(env(safe-area-inset-top, 0px) + 22px);
-    background:linear-gradient(180deg, var(--paper) 82%, transparent);
-  }
-  .masthead-inner{
-    max-width:760px; margin:0 auto; padding:0 20px 20px;
-    text-align:center;
-  }
-  .tricolor{
-    display:flex; height:4px; width:120px; margin:4px auto 16px; border-radius:2px; overflow:hidden;
-  }
-  .tricolor span{ flex:1; }
-  .tricolor span:nth-child(1), .tricolor span:nth-child(3){ background:var(--navy); }
-  .tricolor span:nth-child(2){ background:var(--red); }
-  .seal{
-    width:56px; height:56px;
-    margin:0 auto 14px;
-    border-radius:50%;
-    border:1px solid var(--red);
-    box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--red-soft);
-    background:var(--navy);
-    color:#f6ead7;
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-serif);
-    font-size:1.5rem;
-    font-weight:700;
-  }
-  .kicker{
-    margin:0 0 6px;
-    font-size:.82rem;
-    letter-spacing:.04em;
-    color:var(--navy);
-    font-weight:500;
-  }
-  h1{
-    font-family:var(--font-serif);
-    font-weight:800;
-    font-size:clamp(1.5rem, 5vw, 2rem);
-    margin:0 0 4px;
-    letter-spacing:.03em;
-    color:var(--ink);
-  }
-  .lede{ margin:0 auto; color:var(--sub); font-size:.9rem; max-width:42em; }
-  .tool-howto { max-width: 680px; margin: 10px auto 0; padding: 7px 12px; text-align: left; background: var(--card, var(--panel)); border: 1px solid var(--paper-line, var(--line)); border-left: 4px solid var(--navy); border-radius: 4px; }
-  .tool-howto-title { margin: 0; font-family: var(--font-serif); font-size: .88rem; font-weight: 700; color: var(--navy-deep); cursor: pointer; line-height: 1.45; }
-  /* fixed how-to disclosure marker */
-  .tool-howto > summary.tool-howto-title { list-style: none; }
-  .tool-howto > summary.tool-howto-title::-webkit-details-marker { display: none; }
-  .tool-howto > summary.tool-howto-title::before {
-    content: "";
-    display: inline-block;
-    width: 0;
-    height: 0;
-    border-top: 4.5px solid transparent;
-    border-bottom: 4.5px solid transparent;
-    border-left: 7px solid currentColor;
-    margin-right: 8px;
-    vertical-align: 1px;
-  }
-  .tool-howto[open] > summary.tool-howto-title::before {
-    transform: rotate(90deg);
-    transform-origin: 3px 4.5px;
-  }
-  /* end fixed how-to disclosure marker */
-  .tool-howto[open] .tool-howto-title { margin-bottom: 7px; }
-  .tool-howto ol { margin: 0; padding-left: 0; list-style: none; font-size: .81rem; line-height: 1.55; }
-  .tool-howto li { margin: 1px 0; }
-  .tool-howto .hand-title { margin: 7px 0 0; font-family: var(--font-serif); font-size: .84rem; font-weight: 700; color: var(--navy-deep); }
-  .tool-howto .hand-line { margin: 0; font-size: .81rem; line-height: 1.55; }
-  .tool-howto .share-note { margin: 9px 0 0; font-size: .74rem; line-height: 1.55; font-weight: 400; opacity: .72; }
-
-  .sheet-wrap{ padding-top:18px; }
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-top:3px solid var(--navy);
-    border-radius:var(--radius);
-    padding:24px;
-    margin-bottom:20px;
-    overflow-x:auto;
-    box-shadow:0 1px 2px rgba(36,31,24,.05);
-  }
-  label.field-label{
-    display:block; font-weight:700; margin-bottom:10px; font-size:.92rem;
-    font-family:var(--font-serif);
-    letter-spacing:.02em;
-  }
-  select, textarea{
-    width:100%;
-    font-size:1rem;
-    font-family:var(--font-sans);
-    border:1px solid var(--line);
-    border-radius:2px;
-    padding:11px 13px;
-    background:var(--panel);
-    color:var(--ink);
-  }
-  select{ cursor:pointer; }
-  select:focus, textarea:focus{ outline:2px solid var(--red); outline-offset:1px; }
-  textarea{
-    min-height:230px; resize:vertical; line-height:1.7;
-    background-image:repeating-linear-gradient(
-      var(--panel) 0, var(--panel) calc(1.7em - 1px), var(--line) calc(1.7em - 1px), var(--line) 1.7em
-    );
-    background-attachment:local;
-  }
-  .hint{ color:var(--sub); font-size:.85rem; margin-top:6px; }
-  .problem-info{
-    margin-top:18px; padding-top:18px; border-top:1px dashed var(--line); display:none;
-  }
-  .problem-info.show{ display:block; }
-  .problem-info h3{
-    font-size:.82rem; margin:0 0 8px; color:var(--navy);
-    font-weight:700; letter-spacing:.03em;
-  }
-  .problem-info .q-text{
-    background:var(--navy-soft); border-left:3px solid var(--navy);
-    border-radius:2px; padding:13px 15px;
-    font-size:.98rem; margin-bottom:14px;
-  }
-  .problem-info ul{ margin:6px 0 14px; padding-left:1.2em; font-size:.92rem; }
-  .problem-info li{ margin-bottom:7px; }
-  .iv-note{
-    font-size:.85rem; color:var(--warn); background:var(--warn-soft);
-    border-radius:2px; padding:9px 13px; margin-bottom:10px;
-  }
-  .wordcount{ text-align:right; font-size:.82rem; color:var(--sub); margin-top:8px; font-variant-numeric:tabular-nums; }
-  button.primary{
-    display:block; width:100%; margin-top:16px;
-    background:var(--navy); color:#f8efe2; border:none; border-radius:2px;
-    padding:14px 16px; font-size:1rem; font-weight:700; cursor:pointer;
-    font-family:var(--font-serif); letter-spacing:.06em;
-    transition:background-color .15s ease;
-  }
-  button.primary:hover:not(:disabled){ background:var(--navy-deep); }
-  button.primary:disabled{ opacity:.5; cursor:default; }
-  button.secondary{
-    display:inline-block; background:var(--panel); color:var(--navy);
-    border:1px solid var(--navy); border-radius:2px; padding:10px 18px;
-    font-size:.9rem; font-weight:700; cursor:pointer; margin-top:12px;
-    font-family:var(--font-serif); letter-spacing:.04em;
-  }
-  button.secondary:disabled{ opacity:.5; cursor:default; }
-  .loading{ text-align:center; color:var(--sub); padding:20px 0; display:none; font-size:.9rem; }
-  .loading.show{ display:block; }
-  .loading::before{
-    content:""; display:block; width:18px; height:18px; margin:0 auto 10px;
-    border-radius:50%; border:2px solid var(--line); border-top-color:var(--navy);
-    animation:spin 0.9s linear infinite;
-  }
-  @media (prefers-reduced-motion: reduce){ .loading::before{ animation:none; } }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
-  .error-box{
-    display:none; background:var(--bad-soft); color:var(--bad);
-    border-radius:2px; padding:13px 15px; font-size:.9rem; margin-top:12px;
-    border-left:3px solid var(--bad);
-  }
-  .error-box.show{ display:block; }
-  .notice-box{
-    display:none; background:var(--unknown-soft); color:var(--sub);
-    border-radius:2px; padding:13px 15px; font-size:.85rem; margin-top:12px;
-  }
-  .notice-box.show{ display:block; }
-  #resultArea{ display:none; }
-  #resultArea.show{ display:block; }
-  .section-title{
-    font-family:var(--font-serif);
-    font-size:1.08rem; font-weight:700; margin:26px 0 14px;
-    display:flex; align-items:center; gap:12px;
-    color:var(--ink);
-    padding-bottom:8px;
-    border-bottom:1px solid var(--line);
-  }
-  .section-title:first-child{ margin-top:0; }
-  .section-num{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:28px;height:28px; border-radius:50%;
-    border:1px solid var(--red);
-    background:var(--red-soft); color:var(--navy-deep);
-    font-family:var(--font-serif);
-    font-size:.9rem; font-weight:700; flex:none;
-  }
-  .cond-row{
-    display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--line);
-    font-size:.92rem; align-items:flex-start;
-  }
-  .cond-row:last-child{ border-bottom:none; }
-  .badge{
-    flex:none; width:28px;height:28px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-size:.9rem; font-weight:700; border:1px solid transparent;
-  }
-  .badge.met{ background:var(--ok-soft); color:var(--ok); border-color:var(--ok); }
-  .badge.partial{ background:var(--warn-soft); color:var(--warn); border-color:var(--warn); }
-  .badge.unmet{ background:var(--bad-soft); color:var(--bad); border-color:var(--bad); }
-  .badge.unknown{ background:var(--unknown-soft); color:var(--unknown); border-color:var(--unknown); }
-  .design-item{ margin-bottom:12px; font-size:.92rem; }
-  .design-item .k{
-    font-weight:700; color:var(--navy); display:block; margin-bottom:3px;
-    font-size:.78rem; letter-spacing:.04em;
-  }
-  .textuse-card, .correction-card{
-    border:1px solid var(--line); border-radius:2px; padding:13px 15px;
-    margin-bottom:11px; font-size:.9rem; background:var(--paper);
-  }
-  .textuse-card .tag{
-    display:inline-block; font-size:.72rem; padding:2px 9px; border-radius:20px;
-    background:var(--navy-soft); color:var(--navy-deep); margin-right:6px; margin-bottom:6px;
-    border:1px solid var(--line);
-  }
-  .correction-card .cl{
-    font-weight:700; font-size:.74rem; color:var(--sub); display:block; margin-top:7px;
-    letter-spacing:.03em;
-  }
-  .correction-card .cl:first-child{ margin-top:0; }
-  .note-flag{ font-size:.8rem; color:var(--warn); font-weight:700; }
-  .tips-list{ padding-left:1.3em; font-size:.93rem; }
-  .tips-list li{ margin-bottom:9px; }
-  #improvedBox{
-    display:none; background:var(--navy-soft); border-left:3px solid var(--navy);
-    border-radius:2px; padding:16px; margin-top:12px; font-size:.93rem; white-space:pre-wrap;
-    font-family:Georgia,"EB Garamond",serif;
-  }
-  #improvedBox.show{ display:block; }
-  .resubmit-panel{ margin-top:30px; padding-top:22px; border-top:1px dashed var(--line); }
-  .disclaimer{ font-size:.76rem; color:var(--sub); text-align:center; margin-top:24px; }
-  footer{ font-size:.78rem; color:var(--sub); text-align:center; margin-top:15px; }
-  .unavailable-msg{
-    background:var(--bad-soft); color:var(--bad); border-radius:2px; padding:15px;
-    font-size:.92rem; border-left:3px solid var(--bad);
-  }
-  /* ---------- 写真・PDFからの答案取り込み ---------- */
-  [hidden]{ display:none !important; }
-  .tabs{ display:flex; border-bottom:1px solid var(--line); margin-bottom:12px; }
-  .tab{
-    font:inherit; font-family:var(--font-sans); font-size:.9rem; background:none; border:none;
-    border-bottom:2px solid transparent; padding:7px 14px; color:var(--sub); cursor:pointer;
-  }
-  .tab[aria-selected="true"]{ color:var(--navy-deep); border-bottom-color:var(--navy); font-weight:700; }
-  .tab:disabled{ opacity:.5; cursor:not-allowed; }
-  .photo-pane{ margin-bottom:14px; }
-  .photo-chatgpt-guide{ background:var(--navy-soft); border:1px solid var(--line); border-left:3px solid var(--navy); border-radius:3px; padding:15px; margin-bottom:14px; }
-  .photo-guide-title{ margin:0 0 8px; font-family:var(--font-serif); font-weight:700; color:var(--navy-deep); }
-  .photo-chatgpt-guide ol{ margin:8px 0 12px; padding-left:1.4em; }
-  .photo-chatgpt-guide li{ margin-bottom:5px; }
-  .pdf-import-details{ margin-top:14px; border-top:1px solid var(--line); padding-top:8px; }
-  .pdf-import-details > summary{ cursor:pointer; color:var(--sub); font-size:.86rem; padding:7px 0; }
-  .privacy-note{
-    font-size:.85rem; font-weight:700; color:var(--warn); background:var(--warn-soft);
-    border-left:3px solid var(--warn); border-radius:2px; padding:9px 13px; margin:0 0 10px;
-  }
-  .dropzone{
-    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-    text-align:center; border:2px dashed var(--line); border-radius:var(--radius); background:var(--paper);
-    padding:22px 16px; margin-top:10px; cursor:pointer; color:var(--sub); font-size:.9rem;
-  }
-  .dropzone b{ color:var(--navy-deep); font-family:var(--font-serif); font-size:1rem; }
-  .dropzone:hover, .dropzone.over{ border-color:var(--navy); background:var(--navy-soft); }
-  .dropzone:focus-within{ outline:2px solid var(--red); outline-offset:2px; }
-  .dropzone input[type=file]{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
-  .dropzone.disabled{ opacity:.55; cursor:not-allowed; pointer-events:none; }
-  .dropzone .file-name{ font-size:.8rem; word-break:break-all; color:var(--ink); }
-  .drag-target.drag-over{ outline:2px dashed var(--navy); outline-offset:4px; }
-  .thumbs{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  .thumbs img{ max-width:140px; max-height:180px; border:1px solid var(--line); border-radius:2px; }
-  .import-actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-  .notice-box.warn{ background:var(--warn-soft); color:var(--warn); }
-  textarea[readonly]{ opacity:.7; cursor:not-allowed; }
-
-/* Keep full form area accessible on phones and short viewports. */
-@media (max-width: 560px) {
-  .masthead-inner h1 {
-    font-size: min(clamp(1.5rem, 5vw, 2rem), calc(6.85vw - 5.5px));
-    white-space: nowrap;
-  }
+:root {-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  color-scheme: only light;
+  --paper:#f7f1e4; --card:#fffdf7; --ink:#241f18; --sub:#736a5a; --line:#dfd3ba;
+  --teal:#1b2a52; --teal-dark:#0b1530; --teal-soft:#aab4ce; --tint:#e2e5ee; --seal:#1b2a52;
+  --alert:#a34526; --focus:#197fbc;
+  --font-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
 }
-@media (max-width: 560px), (max-height: 700px) {
-  .masthead { position: static; }
+
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top, 0px)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--teal-soft);color:#1C382F}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.page{max-width:760px;margin:0 auto;padding:0 20px 64px}
+.masthead{
+  position:sticky;top:0;z-index:5;
+  padding-top:calc(env(safe-area-inset-top, 0px) + 22px);
+  background:linear-gradient(180deg,var(--paper) 82%,transparent);
+}
+.masthead-inner{max-width:760px;margin:0 auto;padding:0 20px 20px;text-align:center}
+.seal{
+  width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
+  border:1px solid var(--teal-soft);
+  box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--tint);
+  background:var(--seal);color:#f7f2df;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-size:1.5rem;font-weight:700;
+}
+.kicker{margin:0 0 6px;font-size:.82rem;letter-spacing:.04em;color:var(--teal);font-weight:500}
+h1{
+  margin:0 0 4px;font-family:var(--font-serif);font-weight:800;
+  font-size:clamp(1.5rem,5vw,2rem);letter-spacing:.03em;color:var(--ink)
+}
+.tricolor{display:flex;height:4px;width:120px;margin:4px auto 16px;border-radius:2px;overflow:hidden}
+.tricolor span{flex:1}
+.tricolor span:nth-child(1),.tricolor span:nth-child(3){background:var(--teal)}
+.tricolor span:nth-child(2){background:var(--teal-soft)}
+.lede{margin:0 auto;color:var(--sub);font-size:.9rem;max-width:42em}
+.tool-howto{
+  max-width:680px;margin:10px auto 0;padding:7px 12px;text-align:left;
+  background:var(--card);border:1px solid var(--line);
+  border-left:4px solid var(--teal);border-radius:4px
+}
+.tool-howto-title{
+  margin:0;font-family:var(--font-serif);font-size:.88rem;
+  font-weight:700;color:var(--teal-dark);cursor:pointer;line-height:1.45
+}
+.tool-howto > summary.tool-howto-title{list-style:none}
+.tool-howto > summary.tool-howto-title::-webkit-details-marker{display:none}
+.tool-howto > summary.tool-howto-title::before{
+  content:"";display:inline-block;width:0;height:0;
+  border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;
+  border-left:7px solid currentColor;margin-right:8px;vertical-align:1px
+}
+.tool-howto[open] > summary.tool-howto-title::before{transform:rotate(90deg);transform-origin:3px 4.5px}
+.tool-howto[open] .tool-howto-title{margin-bottom:7px}
+.tool-howto ol{margin:0;padding-left:0;list-style:none;font-size:.81rem;line-height:1.55}
+.tool-howto li{margin:1px 0}
+.tool-howto .hand-title{
+  margin:7px 0 0;font-family:var(--font-serif);
+  font-size:.84rem;font-weight:700;color:var(--teal-dark)
+}
+.tool-howto .hand-line{margin:0;font-size:.81rem;line-height:1.55}
+.tool-howto .share-note{margin:9px 0 0;font-size:.74rem;line-height:1.55;opacity:.72}
+.sheet-wrap{padding-top:18px}
+.panel{
+  padding:22px 24px;margin-bottom:20px;
+  background:var(--card);border:1px solid var(--line);
+  border-top:3px solid var(--teal);border-radius:4px;
+  box-shadow:0 1px 2px rgba(36,31,24,.05)
+}
+.panel h2{margin:0 0 13px;font-family:var(--font-serif);font-size:1.16rem;font-weight:700;color:var(--teal-dark)}
+.field{margin:0 0 19px}
+.field:last-child{margin-bottom:0}
+legend,.lbl{font-family:var(--font-serif);font-weight:700;display:block;margin:0 0 8px;font-size:.94rem}
+fieldset{padding:0;margin:0;border:0}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;
+  font-size:.94rem
+}
+.choice:has(input:checked){background:var(--tint);border-color:var(--teal)}
+input[type=radio],input[type=checkbox]{accent-color:var(--teal)}
+textarea,input[type=number],input[type=text]{
+  font:inherit;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:3px;padding:10px 12px;max-width:100%
+}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+.meta-field{min-width:0}
+.meta-field .lbl{margin-bottom:4px}
+.meta-field input{display:block;width:100%;min-height:42px;font-size:.95rem}
+.meta-description{font-size:.84rem;color:var(--sub);margin:0 0 12px}
+textarea{width:100%;min-height:150px;resize:vertical}
+textarea:focus,input[type=number]:focus,input[type=text]:focus{outline:2px solid var(--teal);outline-offset:1px}
+input[type=number]{width:100px}
+.word-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.note{font-size:.84rem;color:var(--sub);margin:8px 0}
+.check{display:flex;gap:8px;align-items:flex-start;margin:10px 0;cursor:pointer;font-size:.92rem}
+.check input{margin-top:6px}
+button{
+  border:0;background:var(--seal);color:#fff9e9;font:inherit;
+  font-family:var(--font-serif);font-weight:700;
+  border-radius:3px;padding:14px 20px;width:100%;cursor:pointer
+}
+button:hover{filter:brightness(1.08)}
+#feedback{white-space:pre-wrap;font-weight:700;margin:13px 0}
+#feedback:empty{margin:0}
+#feedback.error{color:var(--alert)}
+#manualBox{display:none}
+#manual{min-height:110px;font-size:.81rem}
+.disclaimer{font-size:.83rem;line-height:1.7;text-align:center;color:var(--sub);margin:20px 0 0}
+footer{font-size:.78rem;color:var(--sub);text-align:center;margin-top:15px}
+a{color:var(--teal-dark)}
+[hidden]{display:none!important}
+@media(max-width:560px), (max-height:700px){
+  .masthead{position:static}
+}
+@media(max-width:560px){
+  .page{padding:0 14px 44px}
+  .masthead-inner{padding:0 0 18px}
+  .tool-howto{margin-left:26px;margin-right:26px}
+  .panel{padding:18px 16px}
+  .choices{flex-direction:column}
+  .choice{width:100%}
+  .meta-grid{grid-template-columns:1fr}
 }
 
 footer .footer-home-link, footer .footer-home-link:hover{color:inherit;text-decoration:none}
 footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:3px}
 </style>
-<script>
-/* Common, origin-local draft persistence. No network I/O or attachment storage. */
-(function(global){
-  "use strict";
-  const prefix="shibata-lab:draft:v1:";
-  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-  const record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
-  const event=(el,type)=>el.dispatchEvent(new Event(type,{bubbles:true}));
-  function fieldsApi(exclude){
-    const controls=[...document.querySelectorAll("input,textarea,select")].filter(el=>{
-      if(exclude(el)||el.readOnly||["file","password","hidden","button","submit","reset"].includes(el.type))return false;
-      return el.type==="radio"?!!el.name:!!el.id;
-    });
-    const radios=controls.filter(e=>e.type==="radio"), others=controls.filter(e=>e.type!=="radio");
-    function capture(){
-      const values={},choices={};
-      for(const el of others)values[el.id]=el.type==="checkbox"?el.checked:el.value;
-      for(const el of radios)if(el.checked)choices[el.name]=el.value;
-      return {values,choices};
-    }
-    function apply(state){
-      if(!record(state))return;
-      const values=record(state.values)?state.values:{},choices=record(state.choices)?state.choices:{};
-      for(const el of radios)if(own(choices,el.name)&&radios.some(e=>e.name===el.name&&e.value===choices[el.name]))el.checked=el.value===choices[el.name];
-      for(const el of others){
-        if(!own(values,el.id))continue;
-        const v=values[el.id];
-        if(el.type==="checkbox"){if(typeof v==="boolean")el.checked=v;}
-        else if(typeof v==="string"&&(el.tagName!=="SELECT"||[...el.options].some(o=>o.value===v&&!o.disabled)))el.value=v;
-      }
-    }
-    function notify(){
-      for(const el of [...radios.filter(e=>e.checked),...others.filter(e=>e.tagName==="SELECT"||e.type==="checkbox")])event(el,"change");
-      for(const el of others.filter(e=>e.tagName==="TEXTAREA"||["text","number","search","tel","url","email"].includes(e.type)))event(el,"input");
-    }
-    return {capture,apply,notify,event};
-  }
-  function mount(options){
-    const key=prefix+options.id,api=fieldsApi(options.exclude||(()=>false));
-    const initialFields=api.capture();
-    const anchor=typeof options.anchor==="string"?document.querySelector(options.anchor):options.anchor;
-    if(!anchor)throw Error("Draft clear anchor missing: "+options.id);
-    const row=document.createElement("div");row.className="lab-draft-actions";
-    row.style.cssText="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0";
-    const status=document.createElement("span");status.setAttribute("role","status");status.style.cssText="font-size:.78rem;color:#a34526;overflow-wrap:anywhere;max-width:100%";status.hidden=true;
-    const button=document.createElement("button");button.id="clearDraft";button.type="button";button.textContent="入力内容をクリアする";
-    button.title="入力内容と設定を初期状態に戻し、このブラウザに保存した内容も消去します。";
-    button.style.cssText="appearance:none;background:transparent;color:inherit;border:0;box-shadow:none;padding:8px 0;min-height:32px;min-width:0;width:auto;font-family:inherit;font-size:.78rem;font-weight:400;text-decoration:underline;cursor:pointer;line-height:inherit";
-    const hint=document.createElement("span");hint.className="lab-draft-hint";hint.textContent="入力内容はこのブラウザに自動保存されます。共用端末では利用後にクリアしてください。";hint.style.cssText="font-size:.78rem;color:inherit;opacity:.8;flex:0 0 100%;min-width:0;overflow-wrap:anywhere;text-align:center";
-    if(!["ito","buncan","mita","mita-winter-2026-lesson2"].includes(options.id)){
-      button.style.padding="4px 0";
-      const panel=anchor.closest(".panel");
-      if(panel)panel.style.paddingBottom="14px";
-    }
-    const saved=document.createElement("span");saved.className="lab-draft-saved";saved.textContent="保存済みの入力内容があります";saved.style.cssText="font-size:.78rem;color:#B33A3A;opacity:1;min-width:0;max-width:100%;overflow-wrap:anywhere";saved.hidden=true;
-    row.append(hint,status,saved,button);anchor.insertAdjacentElement("afterend",row);
-    // Provide the same clear action before the first input card, even with no problem selected.
-    const first=document.querySelector(["ito","buncan"].includes(options.id)?".sheet-wrap .controls":".sheet-wrap .panel");
-    let topButton=null,topStatus=null,topSaved=null;
-    if(first){
-      const card=document.createElement("section");
-      card.className=(first.classList.contains("controls")?"controls":"panel")+" lab-draft-top-card";
-      card.setAttribute("aria-label","入力内容のクリア");
-      card.style.cssText="display:block;padding-top:8px;padding-bottom:8px";
-      const topRow=row.cloneNode(true);
-      topRow.style.margin="0";
-      topRow.style.justifyContent="center";
-      topRow.querySelector(".lab-draft-hint").remove();
-      topButton=topRow.querySelector("button");topButton.id="clearDraftTop";topButton.style.padding="4px 0";topButton.style.fontWeight="400";
-      topSaved=topRow.querySelector(".lab-draft-saved");
-      topStatus=topRow.querySelector('[role="status"]');
-      topStatus.style.textAlign="center";
-      card.append(topRow,topStatus);first.insertAdjacentElement("beforebegin",card);
-    }
-    function notice(message){
-      for(const el of [status,topStatus])if(el){el.textContent=message;el.hidden=!message;}
-    }
-    let storage=null,lastRaw=null,lastState=null,restoring=true,blocked=false;
-    try{storage=global.localStorage;lastRaw=storage.getItem(key);}
-    catch(_){storage=null;notice("この環境では入力内容を自動保存できません。");}
-    function updateSaved(){
-      let present=false;
-      try{const raw=storage?.getItem(key);const state=raw?JSON.parse(raw):null;present=record(state)&&record(state.fields);}catch(_){}
-      for(const el of [saved,topSaved])if(el)el.hidden=!present;
-      for(const el of [button,topButton])if(el){el.style.opacity=present?"1":".45";el.textContent=present?"→クリアする":"入力内容をクリアする";}
-    }
-    function snapshot(){return {fields:api.capture(),extra:options.captureExtra?options.captureExtra():null};}
-    const initialState=JSON.stringify(snapshot());
-    function conflict(){blocked=true;notice("別のタブで保存内容が変更されました。この画面の変更は自動保存されません。必要な内容を控えてから再読み込みしてください。");}
-    function persist(force=false){
-      if(restoring||blocked||!storage)return false;
-      try{
-        const next=JSON.stringify(snapshot());
-        if(!force&&next===lastState)return true;
-        if(storage.getItem(key)!==lastRaw){conflict();return false;}
-        if(next===initialState){storage.removeItem(key);lastRaw=null;}else{storage.setItem(key,next);lastRaw=next;}
-        lastState=next;
-        if(options.afterSave)options.afterSave();
-        notice("");updateSaved();return true;
-      }catch(_){notice("入力内容を自動保存できません。必要な内容をコピーしておいてください。");return false;}
-    }
-    try{
-      let state=lastRaw===null?null:JSON.parse(lastRaw);
-      if(!state&&options.migrate)state=options.migrate(api);
-      if(record(state)&&record(state.fields)){
-        if(options.restore)options.restore(state,api);
-        else{api.apply(state.fields);api.notify();}
-      }
-      lastState=JSON.stringify(snapshot());
-    }catch(_){notice("保存内容を復元できませんでした。");}
-    restoring=false;
-    updateSaved();
-    // Migrate an older draft only after the replacement is safely saved.
-    if(lastRaw!==null&&lastState===initialState)persist(true);
-    else if(lastRaw===null&&options.migrate&&options.hasLegacy?.())persist(true);
-    // Input/change run after the page's own handlers; click also covers generated rows,
-    // mode switches, zero-score shortcuts and confirmed problem changes.
-    document.addEventListener("input",()=>persist());
-    document.addEventListener("change",()=>persist());
-    document.addEventListener("click",()=>persist());
-    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist();});
-    global.addEventListener("pagehide",()=>persist());
-    global.addEventListener("storage",e=>{try{if(storage&&(e.key===key||e.key===null)&&storage.getItem(key)!==lastRaw){conflict();updateSaved();}}catch(_){notice("保存内容を確認できません。");}});
-    function clearDraft(){
-      if(blocked){notice("別のタブで保存内容が変更されています。再読み込みしてから消去してください。");return;}
-      if(!global.confirm("入力内容と設定を初期状態に戻しますか？\n消去した内容は復元できません。"))return;
-      // Delete only this content's draft; a stale tab must not overwrite a newer one.
-      if(storage){
-        try{
-          if(storage.getItem(key)!==lastRaw){conflict();return;}
-          options.clearLegacy?.();
-          storage.removeItem(key);
-          if(storage.getItem(key)!==null)throw Error("Draft removal failed");
-        }catch(_){notice("保存内容を消去できませんでした。ブラウザのサイトデータを確認してください。");return;}
-      }
-      // Prevent click/pagehide and late asynchronous input from restoring the old draft.
-      restoring=true;
-      lastRaw=null;lastState=null;updateSaved();
-      api.apply(initialFields);
-      global.scrollTo(0,0);
-      global.location.reload();
-    }
-    button.addEventListener("click",clearDraft);
-    topButton?.addEventListener("click",clearDraft);
-    return {save:()=>persist(),key};
-  }
-  global.LabDraft={mount};
-})(window);
 
-</script>
+
+<style>
+.question-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.9;font-size:1rem}
+.course-link{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+#textAnswers .field+.field{margin-top:14px}
+#textAnswers textarea{min-height:110px}
+#textAnswers.dialogue textarea{min-height:62px}
+#wordCount{font-variant-numeric:tabular-nums;text-align:right;margin:4px 0}
+#photoGuide{margin-top:10px}
+#manual{min-height:135px}
+.outpost-label{margin:0 0 2px;color:var(--sub);font-size:.9rem}
+</style>
+<script src="../../shared/draft-storage.js"></script>
+<script src="../../shared/feedback-core.js"></script>
 <link rel="icon" type="image/png" href="../../../assets/shibata-seal.png">
 <link rel="apple-touch-icon" href="../../../assets/shibata-seal.png">
 </head>
 <body>
 <div class="page">
-  <header class="masthead">
-    <div class="masthead-inner">
-      <div class="seal" aria-hidden="true">慶</div>
-      <p class="kicker">柴田答案ラボ｜出張所・三田キャンへの道</p>
-      <h1>冬期講習／慶大英語 第２講</h1>
-      <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
-      <p class="lede">本文を基に、UTAについて自分の意見を論じる問題（⑸）の添削を行います。</p>
-      <details class="tool-howto">
-        <summary class="tool-howto-title"><strong>ChatGPTへの事前ログイン推奨（詳しい使い方はこちら）</strong></summary>
-        <ol>
-          <li>① 講習テキストで該当の討論本文・設問・注意事項を確認します。</li>
-          <li>② 答案を入力します。</li>
-          <li>③ <strong>「ChatGPTを開く」</strong>を押すと、採点基準と入力内容をまとめた採点用データが自動的にコピーされます。</li>
-          <li>④ ChatGPTの入力欄に貼り付け、討論本文・設問・注意事項を貼り付けるか添付してから送信します。</li>
-        </ol>
-        <p class="hand-line"><span style="color:#c62828;font-weight:700">※無料プランをご利用の場合は、より丁寧な結果が得られる「思考モード」を送信前に選ぶことをおすすめします。</span><span style="font-weight:400">（入力欄左の「＋」または入力欄右のメニューから、<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.15em"><path d="M12 4.4C10.3 1 5.4 2.1 5.2 6A4.3 4.3 0 0 0 3.5 12a4.4 4.4 0 0 0 1.7 6c.2 3.9 5.1 5 6.8 1.6M12 4.4C13.7 1 18.6 2.1 18.8 6a4.3 4.3 0 0 1 1.7 6 4.4 4.4 0 0 1-1.7 6c-.2 3.9-5.1 5-6.8 1.6M12 4.4v15.2"/></svg>「考えて／より深く思考する／思考／Think」などを選んでください。表示名称は利用環境によって異なります）</span></p>
-        <p class="hand-title">写真・PDFの場合</p><p class="hand-line">写真・PDFは自動的に送信されません。案内に従い、ご自分でChatGPTに添付してください。②で「手書き答案（写真・PDF）」を選び、④で採点用データを貼り付けた後、答案の写真またはPDFを添付します。氏名などの個人情報が写らないようにしてください。</p>
-        <p class="hand-line">※ChatGPT無料プランではファイル添付は１日３ファイルまで／混雑時には制限あり（26年12月現在）。問題資料と答案はテキスト入力でも提出できます。手書き答案は写真・PDFで添付できます。</p>
-              
+<header class="masthead"><div class="masthead-inner">
+<div class="seal" aria-hidden="true">慶</div>
+<p class="outpost-label">柴田答案ラボ｜出張所</p>
+<h1>冬期講習／慶大英語 第２講</h1>
+<div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+<p class="lede">自由英作文</p>
+<details class="tool-howto">
+<summary class="tool-howto-title"><strong>ChatGPTへの事前ログイン推奨（詳しい使い方はこちら）</strong></summary>
+<ol>
+<li>① 講習テキストで該当問題を確認します。</li>
+<li>② 答案を入力するか、答案の写真／PDFを添付するチェックを入れます。</li>
+<li>③ <strong>「ChatGPTを開く」</strong>を押すと、採点基準と入力内容をまとめた採点用データが自動的にコピーされます。</li>
+<li>④ ChatGPTの入力欄に貼り付け、討論本文・設問・注意事項を貼り付けるか添付してから送信します。写真・PDF答案も必要に応じて添付してください。</li>
+</ol>
+<p class="hand-line"><span style="color:#c62828;font-weight:700">※無料プランをご利用の場合は、より丁寧な結果が得られる「思考モード」を送信前に選ぶことをおすすめします。</span><span style="font-weight:400">（入力欄左の「＋」または入力欄右のメニューから、<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.15em"><path d="M12 4.4C10.3 1 5.4 2.1 5.2 6A4.3 4.3 0 0 0 3.5 12a4.4 4.4 0 0 0 1.7 6c.2 3.9 5.1 5 6.8 1.6M12 4.4C13.7 1 18.6 2.1 18.8 6a4.3 4.3 0 0 1 1.7 6 4.4 4.4 0 0 1-1.7 6c-.2 3.9-5.1 5-6.8 1.6M12 4.4v15.2"/></svg>「考えて／より深く思考する／思考／Think」などを選んでください。表示名称は利用環境によって異なります）</span></p>
+<p class="hand-title">写真・PDFの場合</p>
+<p class="hand-line">写真・PDFはこのサイトから自動送信されません。氏名などの個人情報が写らないようにし、ご自分でChatGPTに添付してください。</p>
 </details>
-    </div>
-  </header>
+</div></header>
+<main class="sheet-wrap">
+<section class="panel">
+<h2>問題</h2>
+<p class="question-text">⑸ Should UTA be supported? …</p>
+<p class="note">討論本文・設問の全文・注意事項は講習テキストで確認し、ChatGPTに貼り付けるか写真・PDFを添付してください。</p>
 
-  <div class="sheet-wrap">
-  <div class="panel">
-    <select id="problemSelect" hidden style="display:none" aria-label="第２講の設問"><option value="winter2026-A" selected>2026年度 冬期講習 慶大英語 第２講 ⑸</option></select>
-    <div class="problem-info" id="problemInfo"></div>
-  </div>
-
-  <div class="panel" id="answerPanel" style="display:none;">
-    <label class="field-label" for="essayInput">あなたの答案</label>
-<div class="output-format-picker" style="margin:12px 0 16px;padding:12px 14px;border:1px solid #c9c9c9;border-radius:8px">
+</section>
+<section class="panel">
+<h2>答案を入力する</h2>
+<div id="textAnswers" class=""><div class="field"><label class="lbl" for="answer">英作文の答案（テキスト）</label><textarea id="answer" placeholder="答案を入力します。" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="none" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false"></textarea></div><p id="wordCount" class="note" aria-live="polite">0語</p></div>
+<label class="check"><input id="answerFile" type="checkbox" aria-controls="textAnswers photoGuide">答案の写真／PDFをChatGPTに添付する</label>
+<p class="note" id="photoGuide" hidden>ChatGPTを開いた後、採点用データを貼り付けて、討論本文・設問・注意事項と答案の写真・PDFを添付してください。氏名などは写さないでください。</p>
+</section>
+<section class="panel"><div class="output-format-picker" style="margin:12px 0 16px;padding:12px 14px;border:1px solid #c9c9c9;border-radius:8px">
   <div style="font-weight:700;margin-bottom:8px">添削結果の出力形式</div>
   <label style="display:block;padding:3px 0"><input type="radio" name="outputFormat" value="screen" checked> 画面表示のみ（標準）※最速です</label>
   <label style="display:block;padding:3px 0"><input type="radio" name="outputFormat" value="word"> Word</label>
@@ -531,62 +206,26 @@ footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:
   <label style="display:block;padding:3px 0"><input type="radio" name="outputFormat" value="both"> Word＋PDF</label>
   <p style="font-size:.86em;line-height:1.55;margin:8px 0 0">Word・PDFはJIS B5（182×257 mm）・縦向き。</p>
 </div>
-    <textarea id="essayInput" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="none" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" placeholder="ここに英作文を入力してください"></textarea>
-    <div class="wordcount" id="wordCount">語数: 0 語</div>
-    <div class="error-box" id="errorBox"></div>
-    <div class="notice-box" id="noGrantNotice" style="display:none"></div>
-    <button class="primary" id="submitBtn">ChatGPTを開く</button>
-    <div class="loading" id="loadingBox">添削しています…（本文照合・論理構成の確認をしています。1分ほどかかることがあります）</div>
-  </div>
-
-  <div class="panel" id="resultArea">
-    <div id="resultContent"></div>
-    <button class="secondary" id="showImprovedBtn" style="display:none;">改善例を見る</button>
-    <div id="improvedBox"></div>
-
-    <div class="resubmit-panel" id="resubmitPanel" style="display:none;">
-      <label class="field-label" for="resubmitInput">書き直した答案を再添削する</label>
-      <textarea id="resubmitInput" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="none" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" placeholder="修正した答案をここに入力してください"></textarea>
-      <div class="wordcount" id="resubmitWordCount">語数: 0 語</div>
-      <div class="error-box" id="resubmitErrorBox"></div>
-      <button class="primary" id="resubmitBtn">この答案を再添削する</button>
-      <div class="loading" id="resubmitLoadingBox">再添削しています…</div>
-    </div>
-  </div>
-
-  <p class="disclaimer">この添削は学習支援のための参考情報であり、実際の入試の採点・合否を保証するものではありません。</p>
-    <footer><a class="footer-home-link" href="../../index.html">柴田答案ラボ｜出張所へ戻る</a></footer>
-  </div>
-</div>
-
+</section>
+<section class="panel">
+<button type="button" id="go">ChatGPTを開く</button>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div id="manualBox">
+<label class="lbl" for="manual">コピーできなかった場合は、以下を全選択してコピーしてください。</label>
+<textarea id="manual" readonly></textarea>
+<p><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く</a></p>
+</div></section>
+<p class="disclaimer">この添削は学習支援のための参考情報であり、実際の入試の採点・合否を保証するものではありません。</p>
+<footer><a href="../../index.html" class="footer-home-link">柴田答案ラボ｜出張所へ戻る</a></footer>
+</main></div>
+<script id="lesson-data" type="application/json">{"id":"keio-2","kind":"keio","label":"自由英作文"}</script>
 <script id="kb-data" type="application/json">{"winter2026": {"qA": "講習テキストの設問⑸を参照（問題文非掲載）", "notes": [], "themeA": "UTAを支持すべきか", "cite": "討論全文", "ivNote": null, "passages": {}, "pointA": {"comparison": "賛成・反対のいずれも認める。本文の発言は当該討論の文脈で評価し，外部の現在の米国教育制度や政策を採点根拠にしない。教育の目的・手段・決定権限を互いに関連づけて論じる。特定の立場や模範解答の筋道を強制しない。"}}}</script>
 <script id="kb-core" type="application/json">"【慶應経済 自由英作文で問われている力】\n本文を的確に理解したうえで、自分と異なる見解に反論しつつ本文に言及しながら、自分の意見を文法的に正しい英語で論理的に展開する力。単に意見を書く力ではなく、①本文を理解して使う②異論を示す③その異論に答える④筋の通った主張を最後まで保つ、の4つを1つの答案の中で組み合わせる必要がある。\n\n【答案の6つの機能（6文構成という意味ではなく、順序も固定しない）】\n①主張：賛成/反対、または支持する政策。②根拠：その立場をとる理由。③異論：自分と違う立場の、理由を伴ったもっともらしい主張。④反論：異論があってもなぜ結論が変わらないか。⑤具体例：設問上必要な場合や論証に有効な場合。⑥本文利用：②〜⑤のどこかで本文中の見解・事実を利用する。\n\n【本文利用A〜D型（代表的整理。無理に押し込めない。複数該当・非該当もあり得る）】\nA型＝本文利用が異論（本文の見解を異論として提示し自分で反論する）。B型＝本文利用が反論（自分で異論を設定し本文で反論する）。C型＝本文利用が自説の根拠。D型＝本文利用が具体例。直接引用でなく、本文の見解・事実を自分の英語で言い換えて利用している場合も本文利用として扱う。\n\n【8つの反論技法（該当すれば示す。分類自体が目的ではない）】\n①比較衡量型：相手の指摘する欠点を認めた上で別の利益・損失の方が重要と論じる。②対策可能性型：問題を認めた上で対策により影響を小さくできると論じる。③現実的比較型：理想でなく現実の複数選択肢を比較する。④適用範囲限定型：相手の主張が成立する範囲を限定し今回にはそのまま当てはまらないとする。⑤問題分割型：複数の対象・原因を分けて判断する。⑥目的・手段分離型：目的には賛成しつつ提案された手段には反対する。⑦責任主体変更型：対応の中心を別の主体に置き直す。⑧前提検討型：相手の主張の前提となる事実認識・因果関係を問い直す。\n\n【異論→反論の評価】\n「異論は何か」「それに対する反論は何か」を具体的に特定する。理由が示されていない異論（例：Some people disagree, but I disagree with them.）は十分な異論→反論とは評価しない。異論と反論が論理的に対応しているかを最優先する。\n\n【paraphraseの評価基準】\n中心的な意味・因果関係・数量・比較・評価の強さ・筆者の立場が保たれているかを確認する。難語への置き換えを高く評価する必要はない。高校生が安全に再現できる自然な英語を優先する。新たに作成する英文の改善例・解答例・推奨表現では，内容・論理の質と表現の難度を区別し，高校生が自力で再現できる平易で自然な語彙・構文を優先する。譲歩を表す必要がある場合は It is true that ...（続いて However, ...）や Of course, ...（続いて But ... または However, ...），Although ... などを優先し，Admittedly のような自力で使いこなしにくい難度の高い表現を原則として新たに持ち込まない。設問条件・原文の意味・必要な専門用語を優先し，譲歩を機械的に加えない。生徒が文脈に即して正しく使った表現は，難度だけを理由に誤りとしたり減点したり，無理に置き換えたりしない。登録済み解答例・引用・原答案はこの方針で改変しない。\n\n【本文との照合】\n著者・本文への言及箇所は必ず実際の英文本文と照合し、正確/概ね正確（少しずれ）/強めている・弱めている/因果関係の変化/本文にない内容/出典確認不能、を区別する。本文にない内容を本文による根拠として認めない。\n\n【具体例の評価】\n主張と関係し、主張を具体化し、単なる話題例示でなく論証に役立っているかを見る。根拠のない統計・数字・固有名詞は評価上問題視してよい。仮定的具体例（if / could等）は可。\n\n【英文評価方針】\n入試答案としての安全性・再現可能性を重視。高度な語彙・複雑構文自体を高く評価しない。文法的に正しく自然で論理関係が明確なら基本英語でよい。「誤り」「不自然・入試では避けた方がよい表現」「正しいがより自然な別表現もある」を区別し、明確な理由がなければ修正しない。\n\n【評価と禁止事項】\n点数化・合否判定はしない。「満たしている/概ね満たしている/要修正/確認不能」で評価する。特定の政治的・社会的立場を正解として扱わず、生徒の主張の賛否ではなく論理的に成立しているかを評価する。教材の解答例と違うという理由だけで減点しない。改善答案は生徒自身の立場・論点・構成をできる限り残し、模範解答をコピーしない。\n"</script>
-<script id="kb-years" type="application/json">["winter2026"]</script>
-
-<!-- pdf.js 3.11.174 (Apache-2.0, Mozilla) : PDFの答案を読み込むために同梱 -->
 <script>
-</script>
-
-<script>
-const DATA = JSON.parse(document.getElementById('kb-data').textContent);
-const CORE_RULES = JSON.parse(document.getElementById('kb-core').textContent);
-const YEARS = JSON.parse(document.getElementById('kb-years').textContent);
-
-const UNAVAILABLE_MSG = "この問題は、現在この添削システムが参照している問題データに収録されていないため、添削できません。本文利用や設問条件を正確に確認できない状態での添削は行わない設定になっています。";
-const IV_UNAVAILABLE_MSG = "利用した本文が現在の問題データに収録されていないため，この答案は正確に添削できません";
-
-function renderIvUnavailable(){
-  document.getElementById('resultContent').innerHTML =
-    '<div class="unavailable-msg">' + escapeHtml(IV_UNAVAILABLE_MSG) + '</div>';
-  document.getElementById('showImprovedBtn').style.display = 'none';
-  document.getElementById('improvedBox').classList.remove('show');
-  document.getElementById('improvedBox').innerHTML = '';
-  document.getElementById('resultArea').classList.add('show');
-  document.getElementById('resubmitPanel').style.display = 'block';
-  document.getElementById('resultArea').scrollIntoView({behavior:'smooth', block:'start'});
-}
-
-/* ---------- ChatGPT handoff ---------- */
+(function(){
+"use strict";
+const DATA=JSON.parse(document.getElementById("kb-data").textContent);
+const CORE_RULES=JSON.parse(document.getElementById("kb-core").textContent);
 const CHATGPT_OUTPUT_OVERRIDE = `
 【重要：この依頼はChatGPTの通常チャットで直接実行しています】
 上記に「JSON形式のみで回答」など，旧Webページで結果を画面表示するための内部的な出力指定が含まれていても，最終回答ではJSONをそのまま表示しないでください。採点基準・判定ルール・答案の扱い・機械的に確定した語数や形式判定は上記の指示どおり厳密に守り，JSONの各項目に相当する内容を，生徒がそのまま読める見出し付きの日本語として構成してください。画面表示か指定ファイルへの収録かは末尾の【添削結果の出力形式】の指定に従い，指定がない場合は従来どおり画面に提示してください。
@@ -616,32 +255,7 @@ const CHATGPT_OUTPUT_OVERRIDE = `
 最大3点を簡潔に示してください。
 旧版で「改善例を見る」を押すまで隠していた完成改善答案は，この初回回答には含めないでください。JSONキー名は生徒向けの最終回答に表示しないでください。
 `;
-function showHandoffToast(message){
-  let el=document.getElementById("chatgptHandoffToast");
-  if(!el){ el=document.createElement("div"); el.id="chatgptHandoffToast"; el.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,680px);padding:12px 16px;border-radius:6px;background:#24201a;color:#fff;font:14px/1.6 sans-serif;box-shadow:0 5px 22px rgba(0,0,0,.25)"; document.body.appendChild(el); }
-  el.textContent=message; el.hidden=false; clearTimeout(el._timer); el._timer=setTimeout(()=>{el.hidden=true},7000);
-}
-function showHandoffBox(promptText, needsAttachment=false){
-  let wrap=document.getElementById("chatgptHandoffBox");
-  if(!wrap){
-    wrap=document.createElement("div"); wrap.id="chatgptHandoffBox"; wrap.style.cssText="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px";
-    wrap.innerHTML=`<div style="width:min(760px,96vw);max-height:88vh;overflow:auto;background:#fff;color:#222;border-radius:8px;padding:18px;font-family:sans-serif"><h2 style="font-size:18px;margin:0 0 8px">採点用データ</h2><p style="font-size:14px;margin:0 0 10px">下の全文をコピーし、ChatGPTの新しいチャットに貼り付けて送信してください。</p><textarea id="chatgptHandoffText" style="width:100%;height:48vh;font:13px/1.5 monospace"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" id="chatgptHandoffCopy" style="padding:9px 14px">全文をコピー</button><a href="https://chatgpt.com/" target="_blank" rel="noopener" style="padding:9px 14px">ChatGPTを開く</a><button type="button" id="chatgptHandoffClose" style="padding:9px 14px">閉じる</button></div></div>`;
-    document.body.appendChild(wrap);
-    wrap.querySelector("#chatgptHandoffClose").onclick=()=>{wrap.style.display="none"};
-    wrap.querySelector("#chatgptHandoffCopy").onclick=async()=>{
-      const t=wrap.querySelector("#chatgptHandoffText");
-      t.focus(); t.select();
-      let copied=false;
-      try{if(navigator.clipboard && typeof navigator.clipboard.writeText==="function"){await navigator.clipboard.writeText(t.value);copied=true}}catch(_){}
-      if(!copied){try{copied=document.execCommand("copy")===true}catch(_){}}
-      const sendingHint=wrap.dataset.needsAttachment==="true"?"ChatGPTに貼り付け，討論本文・設問・注意事項と答案の写真・PDFを添付してから送信してください。":"ChatGPTに貼り付け，討論本文・設問・注意事項も貼り付けるか添付して送信してください。";
-      showHandoffToast(copied?"全文をコピーしました。"+sendingHint:"コピーできませんでした。欄内の全文を選択して、手動でコピーしてください。");
-    };
-  }
-  wrap.dataset.needsAttachment=String(needsAttachment);
-  wrap.querySelector("p").textContent=needsAttachment?"下の全文をコピーし，ChatGPTに貼り付け，討論本文・設問・注意事項と答案の写真・PDFを添付してから送信してください。":"下の全文をコピーし、ChatGPTの新しいチャットに貼り付けて送信してください。";
-  wrap.querySelector("#chatgptHandoffText").value=promptText; wrap.style.display="flex";
-}
+
 function getExportInstruction(){
   const radio=document.querySelector('input[name="outputFormat"]:checked');
   const mode=radio?radio.value:"screen";
@@ -657,111 +271,13 @@ function getExportInstruction(){
   parts.push("【保留】資料不足・判読不能・未収録資料など，既定の規則により採点を保留する場合は確認案内だけを示し，ファイルは作成しない。", "【失敗時】指定した２形式の一方だけ生成できた場合は，成功したリンクと失敗した形式・理由だけを提示し，本文を重複掲載しない。どの指定形式も生成できなかった場合に限り，理由と添削結果全文を画面に示す。存在しないリンクを作らない。");
   return parts.join("\n");
 }
-async function handoffToChatGPT(basePrompt, needsAttachment=false){
-  const formatInstruction=getExportInstruction();
-  const promptText=basePrompt+"\n\n"+CHATGPT_OUTPUT_OVERRIDE+(formatInstruction?"\n\n"+formatInstruction:"");
-  const sendingHint=needsAttachment?"ChatGPTに貼り付け，討論本文・設問・注意事項と答案の写真・PDFを添付してから送信してください。":"ChatGPTに貼り付け，討論本文・設問・注意事項も貼り付けるか添付して送信してください。";
-  try{window.open("https://chatgpt.com/","_blank","noopener")}catch(_){}
-  let copied=false; try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(promptText);copied=true}}catch(_){}
-  if(copied){
-    showHandoffToast("採点用データをコピーしました。"+sendingHint+"ChatGPTが開かなかった場合は、手動で開いてください。");
-  }else{
-    showHandoffBox(promptText, needsAttachment);
-    showHandoffToast(needsAttachment?"自動コピーできませんでした。下のボタンから全文をコピーし，ChatGPTに貼り付け，討論本文・設問・注意事項と答案の写真・PDFを添付してから送信してください。":"自動コピーできませんでした。ChatGPTが開かなかった場合は、下のボタンから開いてください。");
-  }
-  return copied;
-}
-// ---------- sample capability ----------
-let sampleFn = null;
-let sampleReady = true;
-(async () => {
-  sampleFn = null;
-  Promise.resolve().then(() => initImportCaps());
-  const notice = document.getElementById('noGrantNotice');
-  notice.classList.add('show');
-  document.getElementById('submitBtn').disabled = false;
-})();
 
-// ---------- fixed problem ----------
-const sel = document.getElementById("problemSelect");
-
-let currentProblem = null;
-let lastEssay = '';
-let lastResultRaw = null;
-let lastImproved = '';
-
-function getProblem(year, letter){
-  const d = DATA[year];
-  if(!d) return null;
-  const q = letter === 'A' ? d.qA : d.qB;
-  if(!q) return null;
-  return {
-    year, letter, question: q, notes: d.notes, cite: d.cite,
-    ivNote: d.ivNote, passages: d.passages, theme: letter === 'A' ? d.themeA : d.themeB,
-    point: letter === 'A' ? d.pointA : d.pointB
-  };
-}
-
-function escapeHtml(s){
-  if(s === undefined || s === null) return '';
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-sel.addEventListener('change', () => {
-  const val = sel.value;
-  const infoBox = document.getElementById('problemInfo');
-  const answerPanel = document.getElementById('answerPanel');
-  resetResult();
-  if(!val){
-    infoBox.classList.remove('show');
-    answerPanel.style.display = 'none';
-    currentProblem = null;
-    return;
-  }
-  const [year, letter] = val.split('-');
-  const p = getProblem(year, letter);
-  if(!p){
-    infoBox.innerHTML = '<div class="unavailable-msg">' + UNAVAILABLE_MSG + '</div>';
-    infoBox.classList.add('show');
-    answerPanel.style.display = 'none';
-    currentProblem = null;
-    return;
-  }
-  currentProblem = p;
-  const html = '<h3>問題</h3><div class="q-text">⑸ Should UTA be supported? …</div><p>討論本文・設問の全文・注意事項は講習テキストで確認し、ChatGPTに貼り付けるか写真・PDFを添付してください。</p>';
-  infoBox.innerHTML = html;
-  infoBox.classList.add('show');
-  answerPanel.style.display = 'block';
-});
-
-// ---------- word count ----------
 function countWords(text){
   const trimmed = text.trim();
   if(!trimmed) return 0;
   return trimmed.split(/\s+/).filter(Boolean).length;
 }
-document.getElementById('essayInput').addEventListener('input', (e) => {
-  document.getElementById('wordCount').textContent = '語数: ' + countWords(e.target.value) + ' 語';
-});
-document.getElementById('resubmitInput').addEventListener('input', (e) => {
-  document.getElementById('resubmitWordCount').textContent = '語数: ' + countWords(e.target.value) + ' 語';
-});
 
-function resetResult(){
-  document.getElementById('resultArea').classList.remove('show');
-  document.getElementById('resultContent').innerHTML = '';
-  document.getElementById('showImprovedBtn').style.display = 'none';
-  document.getElementById('improvedBox').classList.remove('show');
-  document.getElementById('improvedBox').innerHTML = '';
-  document.getElementById('resubmitPanel').style.display = 'none';
-  document.getElementById('resubmitInput').value = '';
-  document.getElementById('resubmitWordCount').textContent = '語数: 0 語';
-  if(resubmitImporter) resubmitImporter.reset();
-  lastResultRaw = null;
-  lastImproved = '';
-}
-
-// ---------- prompt building ----------
 function buildPhotoPrompt(problem){
   const base = buildPrompt(problem, "[答案はこのチャットに添付する写真またはPDFです]", false, null, null);
   return base + `
@@ -877,635 +393,9 @@ ${JSON.stringify(essay)}
 ${schemaDesc}`;
 }
 
-function statusLabel(status){
-  if(status === 'met') return {cls:'met', mark:'✓'};
-  if(status === 'partial') return {cls:'partial', mark:'△'};
-  if(status === 'unmet') return {cls:'unmet', mark:'✕'};
-  return {cls:'unknown', mark:'？'};
-}
 
-function renderResult(result){
-  let html = '';
-
-  html += '<div class="section-title"><span class="section-num">一</span>総評</div>';
-  html += '<p>' + escapeHtml(result.overall || '') + '</p>';
-
-  html += '<div class="section-title"><span class="section-num">二</span>設問条件の確認</div>';
-  (result.conditions || []).forEach(c => {
-    const s = statusLabel(c.status);
-    html += '<div class="cond-row"><span class="badge ' + s.cls + '">' + s.mark + '</span>' +
-      '<div><div>' + escapeHtml(c.label) + '</div>' +
-      (c.comment ? '<div class="hint">' + escapeHtml(c.comment) + '</div>' : '') +
-      '</div></div>';
-  });
-
-  html += '<div class="section-title"><span class="section-num">三</span>答案の設計</div>';
-  const d = result.design || {};
-  const designFields = [
-    ['claim','主張'], ['reason','根拠'], ['counterOpinion','異論'],
-    ['rebuttal','反論'], ['example','具体例'], ['textUseLocation','本文利用']
-  ];
-  designFields.forEach(([key,label]) => {
-    html += '<div class="design-item"><span class="k">' + label + '</span>' + escapeHtml(d[key] || '見当たりません') + '</div>';
-  });
-
-  html += '<div class="section-title"><span class="section-num">四</span>本文利用</div>';
-  const tu = result.textUse || [];
-  if(tu.length === 0){
-    html += '<p class="hint">本文利用は確認されませんでした。</p>';
-  }
-  tu.forEach(t => {
-    html += '<div class="textuse-card">';
-    html += '<span class="tag">' + escapeHtml(t.author || '') + '</span>';
-    if(t.type) html += '<span class="tag">' + escapeHtml(t.type) + '型</span>';
-    if(t.accuracy) html += '<span class="tag">' + escapeHtml(t.accuracy) + '</span>';
-    html += '<div style="margin-top:6px;"><b>原文の該当内容：</b>' + escapeHtml(t.original || '') + '</div>';
-    html += '<div><b>答案での使い方：</b>' + escapeHtml(t.usage || '') + '</div>';
-    if(t.note) html += '<div class="note-flag">' + escapeHtml(t.note) + '</div>';
-    html += '</div>';
-  });
-
-  html += '<div class="section-title"><span class="section-num">五</span>異論→反論</div>';
-  const ca = result.counterArgument || {};
-  html += '<div class="design-item"><span class="k">異論</span>' + escapeHtml(ca.opinion || '見当たりません') + '</div>';
-  html += '<div class="design-item"><span class="k">反論</span>' + escapeHtml(ca.rebuttal || '見当たりません') + '</div>';
-  html += '<div class="design-item"><span class="k">論理的対応</span>' + escapeHtml(ca.logicalFit || '') +
-    (ca.technique ? '（' + escapeHtml(ca.technique) + '）' : '') + '</div>';
-  if(ca.comment) html += '<p class="hint">' + escapeHtml(ca.comment) + '</p>';
-
-  html += '<div class="section-title"><span class="section-num">六</span>具体例</div>';
-  const ex = result.example || {};
-  html += '<p>' + escapeHtml(ex.comment || (ex.present ? '具体例が確認できます。' : 'この答案には具体例が見当たりません。')) + '</p>';
-
-  html += '<div class="section-title"><span class="section-num">七</span>英文の修正</div>';
-  const corr = result.corrections || [];
-  if(corr.length === 0){
-    html += '<p class="hint">修正が必要な箇所は見つかりませんでした。</p>';
-  }
-  corr.forEach(c => {
-    html += '<div class="correction-card">';
-    if(c.improvementOnly) html += '<div class="note-flag">誤りではありませんが</div>';
-    html += '<span class="cl">原文：</span>' + escapeHtml(c.original || '');
-    html += '<span class="cl">修正案：</span>' + escapeHtml(c.revised || '');
-    html += '<span class="cl">理由：</span>' + escapeHtml(c.reason || '');
-    html += '</div>';
-  });
-
-  html += '<div class="section-title"><span class="section-num">八</span>書き直すときのポイント</div>';
-  html += '<ul class="tips-list">';
-  (result.rewriteTips || []).forEach(t => { html += '<li>' + escapeHtml(t) + '</li>'; });
-  html += '</ul>';
-
-  document.getElementById('resultContent').innerHTML = html;
-
-  if(result.improvedEssay){
-    lastImproved = result.improvedEssay;
-    document.getElementById('showImprovedBtn').style.display = 'inline-block';
-  } else {
-    document.getElementById('showImprovedBtn').style.display = 'none';
-  }
-
-  document.getElementById('resultArea').classList.add('show');
-  document.getElementById('resubmitPanel').style.display = 'block';
-  document.getElementById('resultArea').scrollIntoView({behavior:'smooth', block:'start'});
-}
-
-document.getElementById('showImprovedBtn').addEventListener('click', () => {
-  const box = document.getElementById('improvedBox');
-  box.textContent = lastImproved;
-  box.classList.add('show');
-  document.getElementById('showImprovedBtn').style.display = 'none';
-});
-
-function errorMessageFor(err){
-  const code = err && err.code;
-  switch(code){
-    case 'not_granted': return 'このページでのAI機能の利用が許可されていません。';
-    case 'sampling_disabled': return 'この端末・アカウントではAI機能が利用できません。';
-    case 'rate_limited': return '利用が集中しています。しばらく待ってからもう一度お試しください。';
-    case 'session_expired': return '再度サインインしてからお試しください。';
-    case 'refused': return 'この内容には対応できませんでした。答案の内容を見直してもう一度お試しください。';
-    case 'empty_completion': return '添削結果を生成できませんでした。もう一度お試しください。';
-    case 'invalid_json': return '添削結果の形式を解析できませんでした。もう一度お試しください。';
-    case 'prompt_too_large': return '答案が長すぎるため処理できませんでした。分量を減らしてお試しください。';
-    case 'cancelled': return '';
-    default: return '添削中にエラーが発生しました。もう一度お試しください。';
-  }
-}
-
-// ---------- submit handlers ----------
-document.getElementById('submitBtn').addEventListener('click', async () => {
-  const errorBox = document.getElementById('errorBox');
-  errorBox.classList.remove('show'); errorBox.textContent = '';
-  if(!currentProblem){ errorBox.textContent = UNAVAILABLE_MSG; errorBox.classList.add('show'); return; }
-  const essay = document.getElementById('essayInput').value.trim();
-  if(!essay){ errorBox.textContent = '答案を入力してください。'; errorBox.classList.add('show'); return; }
-  if(importHasUnclear(essay)){ errorBox.textContent = IMPORT_MSG.unclear; errorBox.classList.add('show'); return; }
-  const btn = document.getElementById('submitBtn'); btn.disabled = true;
-  try{
-    const prompt = buildPrompt(currentProblem, essay, false, null, null);
-    await handoffToChatGPT(prompt);
-    lastEssay = essay;
-    btn.textContent = 'もう一度ChatGPTを開く';
-  }catch(err){ errorBox.textContent = '採点用データを準備できませんでした。もう一度お試しください。'; errorBox.classList.add('show'); }
-  finally{ btn.disabled = false; }
-});
-
-document.getElementById('resubmitBtn').addEventListener('click', async () => {
-  const errorBox = document.getElementById('resubmitErrorBox');
-  errorBox.classList.remove('show'); errorBox.textContent = '';
-  if(!currentProblem) return;
-  const essay = document.getElementById('resubmitInput').value.trim();
-  if(!essay){ errorBox.textContent = '書き直した答案を入力してください。'; errorBox.classList.add('show'); return; }
-  const prompt = buildPrompt(currentProblem, essay, false, null, null);
-  try{ await handoffToChatGPT(prompt); }
-  catch(err){ errorBox.textContent = '採点用データを準備できませんでした。'; errorBox.classList.add('show'); }
-});
-
-// ===================== 写真・PDFからの答案取り込み（初回答案・再提出答案で共通） =====================
-// 取り込んだ英文は必ず答案欄（textarea）に入れ，生徒が確認・修正してから既存の添削処理に渡す。
-// 添削プロンプト・添削基準は変更しない（ここでは文字起こしだけを行う）。
-var essayImporter = null, resubmitImporter = null;
-const IMPORTERS = [];
-const IMPORT_LIMITS = { pdfBytes: 30 * 1024 * 1024, pdfPages: 10, targetPixels: 1200000 };
-const importCaps = { ready: false, imagesOK: false, imageTypes: ["image/jpeg","image/png","image/webp"], maxImages: 1, maxImageBytes: 20 * 1024 * 1024 };
-const IMPORT_MSG = {
-  privacy: "氏名・学校名・受験番号などの個人情報は入力・撮影しないでください。",
-  imagesUnavailable: "この環境では写真の読み取りは利用できません。文字データを含むPDFを選ぶか、テキストで入力してください。",
-  unclear: "読み取りが不確かな箇所（[? ] の部分）が残っているため、このままでは添削できません。写真・PDFの答案と見比べて正しい文字に直してください。読み取れない場合は、撮り直すかテキストで入力してください。",
-  ocrDone: "読み取った英文を下の欄に表示しました。答案と見比べて、読み取りの誤りがあれば直してから添削してください。答案そのものの書き間違いは直さないでください。",
-};
-const IMPORT_PDF_ERR = {
-  lib: "PDFを読み込む機能を準備できませんでした。ページを開き直すか，写真で選んでください。",
-  size: "PDFが大きすぎます（" + Math.round(IMPORT_LIMITS.pdfBytes / 1024 / 1024) + "MBまで）。答案のページだけのPDFにしてください。",
-  password: "パスワード付きのPDFは開けません。パスワードを外したPDFか，写真で選んでください。",
-  broken: "このPDFを開けませんでした。PDFが壊れている可能性があります。写真で選ぶか，テキストで入力してください。",
-};
-function importPdfErr(e){
-  if(e && e.pdf === "pages") return "このPDFは" + e.pages + "ページあります。答案用のため" + IMPORT_LIMITS.pdfPages + "ページまでのPDFにしてください（答案のページだけを取り出したPDFなど）。";
-  return IMPORT_PDF_ERR[e && e.pdf] || IMPORT_PDF_ERR.broken;
-}
-function importErrMsg(e){
-  switch(e && e.code){
-    case "cancelled": return "";
-    case "not_granted": return "Claudeの利用が許可されなかったため、読み取りできません。ページを開き直すと再度許可を求める表示が出ます。";
-    case "sampling_disabled": return "このアカウントではClaudeを利用できないため、読み取りできません。テキストで入力してください。";
-    case "rate_limited": return "利用が集中しているか、Claudeの利用上限に達しました。しばらく時間をおいてから、もう一度お試しください。";
-    case "session_expired": return "Claudeのログインが切れています。ログインし直してから、もう一度お試しください。";
-    case "image_rejected": return "この画像は送信できませんでした。JPEG・PNG・WebP形式で、サイズの小さい画像にしてください。";
-    case "images_unavailable": return IMPORT_MSG.imagesUnavailable;
-    case "refused": return "この画像は処理できませんでした。答案部分だけが写った画像にしてください。";
-    case "prompt_too_large": return "入力が大きすぎます。画像の枚数を減らしてください。";
-    case "invalid_json": return "読み取り結果を正しく受け取れませんでした。もう一度お試しください。";
-    case "empty_completion": return "英文を読み取れませんでした。答案が大きく写るように撮り直すか，テキストで入力してください。";
-    default: return "読み取り中にエラーが発生しました。時間をおいてもう一度お試しください。";
-  }
-}
-function importHasUnclear(t){ return /\[\?/.test(t || ""); }
-function importIsPdf(f){ return f.type === "application/pdf" || /\.pdf$/i.test(f.name || ""); }
-function importIsImage(f){ return ["image/jpeg","image/png","image/webp"].includes(f.type); }
-function importIsSupported(f){ return importIsPdf(f) || importIsImage(f); }
-function importAnyBusy(){ return IMPORTERS.some(i => i.isBusy()); }
-function importIsVisible(el){ return !!el && el.offsetParent !== null; }
-
-// ---------- 画像の縮小（縦横比を保ち，おおむね120万画素に） ----------
-function importOutType(){ return importCaps.imageTypes.includes("image/jpeg") ? "image/jpeg" : (importCaps.imageTypes[0] || "image/jpeg"); }
-function importCanvasToBlob(canvas){
-  return new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error("toBlob")), importOutType(), 0.92));
-}
-async function importDecodeImage(blob){
-  if(window.createImageBitmap){
-    try { return await createImageBitmap(blob, { imageOrientation: "from-image" }); } catch(_) {}
-  }
-  return await new Promise((res, rej) => {
-    const u = URL.createObjectURL(blob); const img = new Image();
-    img.onload = () => { URL.revokeObjectURL(u); res(img); };
-    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("decode")); };
-    img.src = u;
-  });
-}
-async function importShrinkImage(blob){
-  const src = await importDecodeImage(blob);
-  const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
-  if(!w || !h){ if(src.close) src.close(); throw new Error("size"); }
-  const scale = Math.min(1, Math.sqrt(IMPORT_LIMITS.targetPixels / (w * h)));
-  // すでに十分小さく，そのまま送れる画像は再圧縮しない（画質の劣化を避ける）
-  if(scale >= 1 && blob.size <= importCaps.maxImageBytes && importCaps.imageTypes.includes(blob.type)){ if(src.close) src.close(); return blob; }
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.round(w * scale)); canvas.height = Math.max(1, Math.round(h * scale));
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
-  if(src.close) src.close();
-  const out = await importCanvasToBlob(canvas);
-  canvas.width = canvas.height = 0;
-  return out;
-}
-
-// ---------- PDF（pdf.js） ----------
-// PDF.js の文字要素を，位置情報を使って行と単語間の空白を復元しながらつなぐ
-function importItemsToText(items){
-  let out = "", last = null;
-  const endsWS = () => /\s$/.test(out) || out === "";
-  for(const it of items){
-    if(typeof it.str !== "string") continue;
-    const s = it.str, t = it.transform || [1,0,0,1,0,0];
-    const x = t[4], y = t[5], fh = Math.hypot(t[2], t[3]) || Math.hypot(t[0], t[1]) || 10;
-    if(s !== ""){
-      if(last){
-        const sameLine = !last.eol && Math.abs(y - last.y) < Math.max(last.fh, fh) * 0.5;
-        if(!sameLine){ if(!/\n$/.test(out)) out += "\n"; }
-        else if(!endsWS() && !/^\s/.test(s)){
-          const gap = x - last.end;
-          if(gap > Math.min(last.fh, fh) * 0.12 || gap < -Math.max(last.fh, fh) * 2) out += " ";
-        }
-      }
-      out += s;
-      last = { y, fh, end: x + (it.width || 0), eol: false };
-    }
-    if(it.hasEOL){ if(!/\n$/.test(out) && out !== "") out += "\n"; if(last) last.eol = true; }
-  }
-  return out;
-}
-async function importOpenPdf(file){
-  if(!window.pdfjsLib) throw { pdf: "lib" };
-  if(file.size > IMPORT_LIMITS.pdfBytes) throw { pdf: "size" };
-  let pdf;
-  try { pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise; }
-  catch(e){ throw { pdf: (e && e.name === "PasswordException") ? "password" : "broken" }; }
-  if(pdf.numPages > IMPORT_LIMITS.pdfPages){ const n = pdf.numPages; try { pdf.destroy(); } catch(_){} throw { pdf: "pages", pages: n }; }
-  return pdf;
-}
-async function importPdfText(pdf){
-  const pages = [];
-  for(let n = 1; n <= pdf.numPages; n++){ const tc = await (await pdf.getPage(n)).getTextContent(); pages.push(importItemsToText(tc.items)); }
-  return pages.join("\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-}
-async function importPdfImages(pdf, max){
-  const blobs = []; const take = Math.min(pdf.numPages, max);
-  for(let n = 1; n <= take; n++){
-    const page = await pdf.getPage(n);
-    const v1 = page.getViewport({ scale: 1 });
-    const scale = Math.min(4, Math.sqrt(IMPORT_LIMITS.targetPixels / Math.max(v1.width * v1.height, 1)));
-    const vp = page.getViewport({ scale });
-    const canvas = document.createElement("canvas"); canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
-    const ctx = canvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
-    blobs.push(await importCanvasToBlob(canvas)); canvas.width = canvas.height = 0;
-  }
-  return blobs;
-}
-
-// ---------- 読み取り（文字起こし専用）プロンプト ----------
-function importOcrPrompt(){
-  const p = currentProblem;
-  const target = p ? ("慶應義塾大学経済学部 " + p.year + "年度 自由英作文（" + p.letter + "）") : "慶應義塾大学経済学部 自由英作文";
-  return `添付画像は，大学入試の英作文（${target}）の手書きまたは印刷の答案である。
-あなたの仕事は添削ではない。答案の英文を忠実に文字起こしすることだけである。
-規則：
-- 答案の英文だけを，書かれているとおりに文字起こしする。
-- スペルミスを直さない。
-- 文法ミスを直さない。
-- 大文字・小文字を直さない。
-- 句読点を直さない。
-- 不自然な英文を自然な英文に書き換えない。
-- 書かれていない語を補わない。
-- 答案用紙の1行を1行として，可能な限り改行位置を保つ。
-- 行末で単語が分割されハイフンが書かれている場合も，そのまま写す。
-- 消し線などで明確に削除された部分は写さない。
-- 判読できない語や確信の持てない語は，推測で確定しない。[?候補] の形で書き，候補も挙げられない場合は [?] と書く。例：the [?enviroment] is
-- 氏名・学校名・受験番号などの個人情報は，写っていても text に含めない。
-次のJSONだけを返せ：{"text": 書き起こした英文, "lines_kept": 答案用紙の1行を1行として改行できた場合はtrue，行の区切りが判別できず改行を保てなかった場合はfalse, "unclear_count": [?]の個数, "personal_info": 個人情報が写っていればtrue, "note": 読み取りについての短い日本語の注意（なければ空文字）}`;
-}
-
-// ---------- 入力欄ごとの取り込み部品 ----------
-function createImporter(opt){
-  const k = opt.key;
-  const ta = document.getElementById(opt.textareaId);
-  const panel = document.getElementById(opt.panelId);
-  const submitBtn = document.getElementById(opt.submitBtnId);
-  const wc = document.getElementById(opt.wordCountId);
-
-  const tabs = document.createElement("div");
-  tabs.className = "tabs"; tabs.setAttribute("role", "tablist");
-  tabs.innerHTML =
-    '<button type="button" class="tab" role="tab" id="' + k + 'TabText" aria-selected="true">テキストで入力</button>' +
-    '<button type="button" class="tab" role="tab" id="' + k + 'TabPhoto" aria-selected="false" aria-controls="' + k + 'PhotoPane">手書き答案（写真・PDF）</button>';
-  const pane = document.createElement("div");
-  pane.className = "photo-pane"; pane.id = k + "PhotoPane"; pane.hidden = true;
-  pane.innerHTML =
-    '<div class="photo-chatgpt-guide">' +
-      '<p class="photo-guide-title">写真・PDFの答案は、ChatGPTにそのまま添付して添削できます。</p>' +
-      '<ol><li>下の「ChatGPTを開く」を押します。</li><li>得られた採点用データをChatGPTの入力欄に貼り付けます。</li><li>答案の写真またはPDFを添付して送信します。</li></ol>' +
-      '<p class="hint">氏名・学校名・受験番号などの個人情報は写さないでください。</p>' +
-      '<button type="button" class="primary" id="' + k + 'PhotoChatGPTBtn">ChatGPTを開く</button>' +
-    '</div>' +
-    '<details class="pdf-import-details" hidden><summary>PDF内部処理（公開版では使用しません）</summary>' +
-      '<p class="hint">公開版ではPDFをこのページに取り込みません。ChatGPT側に直接添付してください。</p>' +
-      '<label class="dropzone" id="' + k + 'Dropzone">' +
-        '<input type="file" id="' + k + 'File" accept="application/pdf,.pdf">' +
-        '<b>PDFをここにドラッグ＆ドロップ</b>' +
-        '<span>またはクリックしてPDFを選択</span>' +
-        '<span class="drop-hint" id="' + k + 'DropHint"></span>' +
-        '<span class="file-name" id="' + k + 'FileName"></span>' +
-      '</label>' +
-      '<div class="thumbs" id="' + k + 'Thumbs"></div>' +
-      '<div class="loading" id="' + k + 'PrepLoading">PDFを開いています…</div>' +
-      '<div class="notice-box warn" id="' + k + 'FileNote"></div>' +
-      '<div class="import-actions" hidden>' +
-        '<button type="button" class="secondary" id="' + k + 'ReloadAsImage" hidden>画像として読み取り直す</button>' +
-        '<button type="button" class="secondary" id="' + k + 'OcrBtn" disabled>英文を読み取る</button>' +
-      '</div>' +
-      '<div class="loading" id="' + k + 'OcrLoading"></div>' +
-      '<div class="notice-box warn" id="' + k + 'OcrNote"></div>' +
-      '<div class="error-box" id="' + k + 'OcrError"></div>' +
-    '</details>';
-  ta.parentNode.insertBefore(tabs, ta);
-  ta.parentNode.insertBefore(pane, ta);
-  const unclearNote = document.createElement("div");
-  unclearNote.className = "notice-box warn"; unclearNote.id = k + "UnclearNote";
-  unclearNote.textContent = IMPORT_MSG.unclear;
-  wc.parentNode.insertBefore(unclearNote, wc.nextSibling);
-  panel.classList.add("drag-target");
-
-  const el = id => document.getElementById(k + id);
-  const tabText = el("TabText"), tabPhoto = el("TabPhoto"), fileInput = el("File"), dropzone = el("Dropzone");
-  const dropHint = el("DropHint"), fileName = el("FileName"), thumbs = el("Thumbs"), prepLoading = el("PrepLoading");
-  const fileNote = el("FileNote"), reloadBtn = el("ReloadAsImage"), ocrBtn = el("OcrBtn"), ocrLoading = el("OcrLoading");
-  const ocrNote = el("OcrNote"), ocrError = el("OcrError");
-  const photoChatGPTBtn = el("PhotoChatGPTBtn");
-  photoChatGPTBtn.addEventListener("click", async () => {
-    if(!currentProblem){ note(ocrError, "問題データを読み込めませんでした。ページを再読み込みしてください。"); return; }
-    try{ await handoffToChatGPT(buildPhotoPrompt(currentProblem), true); }
-    catch(_){ note(ocrError, "ChatGPTを開く準備ができませんでした。もう一度お試しください。"); }
-  });
-
-  const st = { mode: "text", photos: [], thumbURLs: [], lastPdf: null, token: 0, busy: false, locked: false };
-
-  function note(box, text){ box.textContent = text || ""; box.classList.toggle("show", !!text); }
-  function loading(box, on, text){ if(text) box.textContent = text; box.classList.toggle("show", on); }
-  function releasePdf(){ if(st.lastPdf){ try { st.lastPdf.destroy(); } catch(_){} } st.lastPdf = null; }
-  function clearThumbs(){ st.thumbURLs.forEach(u => URL.revokeObjectURL(u)); st.thumbURLs = []; thumbs.innerHTML = ""; }
-  function showThumbs(blobs){
-    clearThumbs();
-    blobs.forEach(b => { const u = URL.createObjectURL(b); st.thumbURLs.push(u); const img = document.createElement("img"); img.alt = "答案の画像"; img.src = u; thumbs.appendChild(img); });
-  }
-  function updateOcrBtn(){ ocrBtn.disabled = st.busy || st.locked || !st.photos.length || !sampleFn || !importCaps.imagesOK; }
-  function refreshSubmit(){
-    const u = importHasUnclear(ta.value);
-    unclearNote.classList.toggle("show", u);
-    if(st.locked) return; // 添削中のボタン状態は既存の添削処理が管理する
-    submitBtn.disabled = st.busy || u || opt.isUnavailable();
-  }
-  function applyLock(){
-    const off = st.busy || st.locked;
-    ta.readOnly = st.busy;
-    fileInput.disabled = off; dropzone.classList.toggle("disabled", off);
-    tabText.disabled = off; tabPhoto.disabled = off; reloadBtn.disabled = off;
-    updateOcrBtn();
-    const sel = document.getElementById("problemSelect"); if(sel) sel.disabled = importAnyBusy();
-    refreshSubmit();
-  }
-  function setBusy(on){ st.busy = on; applyLock(); }
-  function setMode(m){
-    st.mode = m;
-    tabText.setAttribute("aria-selected", String(m === "text"));
-    tabPhoto.setAttribute("aria-selected", String(m === "photo"));
-    pane.hidden = m !== "photo";
-    ta.hidden = m === "photo";
-    wc.hidden = m === "photo";
-    submitBtn.hidden = m === "photo";
-  }
-  function setText(text){
-    ta.value = text;
-    ta.dispatchEvent(new Event("input", { bubbles: true })); // 既存の語数カウントを更新する
-  }
-  function clearNotes(){ note(fileNote, ""); note(ocrNote, ""); note(ocrError, ""); }
-
-  async function loadPdfAsImages(pdf, token){
-    if(!importCaps.imagesOK || !sampleFn){ note(ocrError, "このPDFには文字データがありません。" + IMPORT_MSG.imagesUnavailable); return; }
-    const blobs = await importPdfImages(pdf, importCaps.maxImages);
-    if(token !== st.token) return;
-    st.photos = blobs; showThumbs(blobs);
-    const msgs = [];
-    if(pdf.numPages > blobs.length) msgs.push("このPDFは" + pdf.numPages + "ページありますが，一度に読み取れるのは" + importCaps.maxImages + "ページまでのため，" + (blobs.length === 1 ? "1ページ目" : "1〜" + blobs.length + "ページ目") + "だけを使います。答案が続きのページにある場合は，答案のページだけのPDFにするか，写真で選び直してください。");
-    msgs.push("PDFを画像に変換しました。「英文を読み取る」を押してください。");
-    note(fileNote, msgs.join(" "));
-  }
-
-  async function handleFiles(fileList){
-    setMode("photo");
-    showHandoffToast("写真・PDFはこのページには取り込みません。ChatGPT側に直接添付してください。");
-    return;
-    if(st.busy || st.locked || !importIsVisible(panel)) return;
-    const token = ++st.token;
-    const all = Array.from(fileList || []);
-    const files = all.filter(importIsSupported);
-    st.photos = []; releasePdf(); clearThumbs(); clearNotes(); reloadBtn.hidden = true; updateOcrBtn();
-    fileName.textContent = files.map(f => f.name || "貼り付けた画像").join("、");
-    if(!all.length) return;
-    if(!files.length){ note(ocrError, "対応していない形式のファイルです。写真（JPEG・PNG・WebP）またはPDFを選んでください。"); return; }
-
-    const pdfFile = files.find(importIsPdf);
-    if(pdfFile){
-      const extra = files.length > 1 ? "PDFは1ファイルずつ選んでください。最初のPDFだけを使います。 " : "";
-      loading(prepLoading, true, "PDFを開いています…"); setBusy(true);
-      try{
-        const pdf = await importOpenPdf(pdfFile);
-        if(token !== st.token){ try { pdf.destroy(); } catch(_){} return; }
-        const text = await importPdfText(pdf);
-        if(token !== st.token){ try { pdf.destroy(); } catch(_){} return; }
-        st.lastPdf = pdf;
-        if((text.match(/[A-Za-z]/g) || []).length >= 40){
-          setText(text);
-          const canImage = importCaps.imagesOK && !!sampleFn;
-          note(fileNote, extra + "このPDFには文字データが含まれていたため、画像として読み取らずに、そのまま下の欄に取り込みました。答案と見比べて、単語のつながり・改行・答案以外の文字などを確認してから添削してください。" + (canImage ? " スキャナーが自動で付けた文字データなどで内容が正しく取り込めていない場合は、「画像として読み取り直す」を押してください。" : ""));
-          reloadBtn.hidden = !canImage;
-        } else {
-          await loadPdfAsImages(pdf, token);
-          if(extra && token === st.token) note(fileNote, extra + fileNote.textContent);
-        }
-      }catch(e){ if(token === st.token){ note(ocrError, importPdfErr(e)); releasePdf(); } }
-      finally{ if(token === st.token) loading(prepLoading, false); setBusy(false); }
-      return;
-    }
-
-    if(!importCaps.ready){ note(ocrError, "写真の読み取り機能を準備しています。数秒待ってから、もう一度選んでください。"); return; }
-    if(!importCaps.imagesOK || !sampleFn){ note(ocrError, IMPORT_MSG.imagesUnavailable); return; }
-    const usable = files.filter(f => importCaps.imageTypes.includes(f.type));
-    if(!usable.length){ note(ocrError, "この形式の画像は送信できません。JPEG・PNG・WebPのいずれかにしてください。"); return; }
-    const picked = usable.slice(0, importCaps.maxImages);
-    loading(prepLoading, true, "画像を準備しています…"); setBusy(true);
-    try{
-      const out = [];
-      for(const f of picked){ out.push(await importShrinkImage(f)); if(token !== st.token) return; }
-      if(out.some(b => b.size > importCaps.maxImageBytes)){
-        note(ocrError, "画像が大きすぎます（1枚" + Math.round(importCaps.maxImageBytes / 1024 / 1024) + "MBまで）。サイズを小さくしてから選んでください。"); return;
-      }
-      st.photos = out; showThumbs(out);
-      const msgs = [];
-      if(usable.length > importCaps.maxImages) msgs.push("一度に読み取れる画像は" + importCaps.maxImages + "枚までです。最初の" + importCaps.maxImages + "枚を使います。");
-      msgs.push("「英文を読み取る」を押してください。");
-      note(fileNote, msgs.join(" "));
-    }catch(e){ if(token === st.token) note(ocrError, "この画像を読み込めませんでした。別の写真を選ぶか、テキストで入力してください。"); }
-    finally{ if(token === st.token) loading(prepLoading, false); setBusy(false); }
-  }
-
-  async function runOcr(){
-    if(!st.photos.length || st.busy || st.locked || !sampleFn || !importCaps.imagesOK) return;
-    const token = st.token;
-    note(ocrNote, ""); note(ocrError, "");
-    loading(ocrLoading, true); setBusy(true);
-    try{
-      const r = await sampleFn.json(importOcrPrompt(), { images: st.photos, modelTier: "default", cache: false });
-      if(token !== st.token) return;
-      if(!r || typeof r.text !== "string" || !r.text.trim()) throw { code: "empty_completion" };
-      setText(r.text.replace(/\r\n?/g, "\n"));
-      const notes = [IMPORT_MSG.ocrDone];
-      if(Number(r.unclear_count) > 0 || importHasUnclear(r.text)) notes.push("読み取りが不確かな箇所を [? ] で示しています。答案と見比べて正しい文字に直すまで，添削はできません。");
-      if(r.lines_kept !== true) notes.push("答案用紙の行の区切りが読み取れなかったため，改行位置は答案と一致していない可能性があります。");
-      if(r.personal_info === true) notes.push("画像に個人情報が写っていたようです（読み取り結果には含めていません）。次回からは写らないように撮影してください。");
-      if(r.note) notes.push(String(r.note));
-      note(ocrNote, notes.join(" "));
-    }catch(e){ if(token === st.token){ const m = importErrMsg(e); if(m) note(ocrError, m); } }
-    finally{ if(token === st.token) loading(ocrLoading, false); setBusy(false); }
-  }
-
-  async function reloadAsImage(){
-    if(!st.lastPdf || st.busy || st.locked) return;
-    const token = ++st.token; const pdf = st.lastPdf;
-    reloadBtn.hidden = true; note(ocrError, "");
-    loading(prepLoading, true, "PDFを画像に変換しています…"); setBusy(true);
-    try{ await loadPdfAsImages(pdf, token); }
-    catch(e){ if(token === st.token) note(ocrError, importPdfErr(e)); }
-    finally{ if(token === st.token) loading(prepLoading, false); setBusy(false); }
-  }
-
-  function reset(){
-    st.token++; st.photos = []; releasePdf(); clearThumbs();
-    fileInput.value = ""; fileName.textContent = "";
-    clearNotes(); reloadBtn.hidden = true;
-    loading(prepLoading, false); loading(ocrLoading, false);
-    st.busy = false; applyLock();
-  }
-
-  function applyCaps(){
-    if(importCaps.imagesOK && sampleFn){
-      fileInput.accept = importCaps.imageTypes.concat(["application/pdf", ".pdf"]).join(",");
-      dropHint.textContent = "画面にコピーした画像やPDFは、Ctrl+V（Macは⌘+V）で貼り付けられる場合があります。";
-    } else {
-      fileInput.accept = "application/pdf,.pdf";
-      dropHint.textContent = IMPORT_MSG.imagesUnavailable;
-    }
-    applyLock();
-  }
-
-  // 経路1：ファイル選択
-  fileInput.addEventListener("change", ev => { const fs = Array.from(ev.target.files || []); ev.target.value = ""; handleFiles(fs); });
-  // 経路2：ドラッグ＆ドロップ（答案入力パネルのどこに落としても受け付ける）
-  (() => {
-    let depth = 0;
-    const hasFiles = e => Array.from((e.dataTransfer && e.dataTransfer.types) || []).includes("Files");
-    const off = () => { depth = 0; panel.classList.remove("drag-over"); dropzone.classList.remove("over"); };
-    panel.addEventListener("dragenter", e => { if(!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); depth++; panel.classList.add("drag-over"); dropzone.classList.add("over"); });
-    panel.addEventListener("dragover", e => { if(!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = (st.busy || st.locked) ? "none" : "copy"; });
-    panel.addEventListener("dragleave", e => { if(!hasFiles(e)) return; e.stopPropagation(); depth = Math.max(0, depth - 1); if(!depth) off(); });
-    panel.addEventListener("drop", e => {
-      if(!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); off();
-      if(st.busy || st.locked) return;
-      setMode("photo"); showHandoffToast("写真・PDFはこのページには取り込みません。ChatGPT側に直接添付してください。");
-    });
-    window.addEventListener("dragend", off); window.addEventListener("drop", off);
-  })();
-  tabText.addEventListener("click", () => setMode("text"));
-  tabPhoto.addEventListener("click", () => setMode("photo"));
-  ocrBtn.addEventListener("click", runOcr);
-  reloadBtn.addEventListener("click", reloadAsImage);
-  ta.addEventListener("input", refreshSubmit);
-
-  const api = {
-    key: k, textarea: ta, panel,
-    isBusy: () => st.busy, isLocked: () => st.locked, mode: () => st.mode,
-    setMode, handleFiles, reset, applyCaps, refreshSubmit,
-    setLocked(on){ st.locked = on; applyLock(); },
-  };
-  IMPORTERS.push(api);
-  applyLock();
-  return api;
-}
-
-// 画面の外にファイルを落としても，ブラウザがファイルを開いて画面を離れないようにする
-window.addEventListener("dragover", e => { if(Array.from((e.dataTransfer && e.dataTransfer.types) || []).includes("Files")) e.preventDefault(); });
-window.addEventListener("drop", e => { if(Array.from((e.dataTransfer && e.dataTransfer.types) || []).includes("Files")) e.preventDefault(); });
-
-// 経路3：クリップボードからの貼り付け（ブラウザがファイルとして渡してくれる場合だけ）
-document.addEventListener("paste", e => {
-  const cd = e.clipboardData; if(!cd) return;
-  let files = Array.from(cd.files || []);
-  if(!files.length) files = Array.from(cd.items || []).filter(i => i.kind === "file").map(i => i.getAsFile()).filter(Boolean);
-  files = files.filter(importIsSupported);
-  if(!files.length) return; // ファイルがなければ通常の貼り付け（textareaへの英文の貼り付けを妨げない）
-  let imp = IMPORTERS.find(i => importIsVisible(i.panel) && i.panel.contains(e.target));
-  if(!imp) imp = IMPORTERS.find(i => i.key === "resubmit" && importIsVisible(i.panel) && i.mode() === "photo");
-  if(!imp) imp = IMPORTERS.find(i => i.key === "essay" && importIsVisible(i.panel));
-  if(!imp) return;
-  const text = cd.getData("text/plain");
-  if(e.target === imp.textarea && text && text.trim()) return; // 答案欄への文章の貼り付けは妨げない
-  if(imp.isBusy() || imp.isLocked()) return;
-  imp.setMode("photo"); showHandoffToast("写真・PDFはこのページには取り込みません。ChatGPT側に直接添付してください。"); return;
-});
-
-// 既存の sample を再利用して，画像入力の可否・枚数・サイズ・形式を取得する（新しい sample は作らない）
-async function initImportCaps(){
-  importCaps.imagesOK = false;
-  if(sampleFn && typeof sampleFn.limits === "function"){
-    try{
-      const caps = await sampleFn.limits();
-      if(caps && caps.images){
-        const types = Array.isArray(caps.images.mediaTypes) && caps.images.mediaTypes.length
-          ? ["image/jpeg","image/png","image/webp"].filter(t => caps.images.mediaTypes.includes(t))
-          : ["image/jpeg","image/png","image/webp"];
-        if(types.length){
-          importCaps.imagesOK = true;
-          importCaps.imageTypes = types;
-          importCaps.maxImages = caps.images.maxCount || 1;
-          if(caps.images.maxInputBytes) importCaps.maxImageBytes = caps.images.maxInputBytes;
-        }
-      }
-    }catch(_){ importCaps.imagesOK = false; }
-  }
-  importCaps.ready = true;
-  IMPORTERS.forEach(i => i.applyCaps());
-}
-
-essayImporter = createImporter({
-  key: "essay", textareaId: "essayInput", panelId: "answerPanel", submitBtnId: "submitBtn", wordCountId: "wordCount",
-  isUnavailable: () => false,
-});
-resubmitImporter = createImporter({
-  key: "resubmit", textareaId: "resubmitInput", panelId: "resubmitPanel", submitBtnId: "resubmitBtn", wordCountId: "resubmitWordCount",
-  isUnavailable: () => false,
-});
-
-sel.dispatchEvent(new Event("change"));
-if(typeof LabDraft!=="undefined")LabDraft.mount({
- id:"mita-winter-2026-lesson2",anchor:"#answerPanel",
- captureExtra:()=>({mode:essayImporter.mode(),resubmitMode:resubmitImporter.mode(),resubmitVisible:document.getElementById("resubmitPanel").style.display!=="none"}),
- restore(state,api){
-   api.apply(state.fields);
-   api.event(document.getElementById("problemSelect"),"change");
-   api.apply(state.fields);
-   api.event(document.getElementById("essayInput"),"input");
-   api.event(document.getElementById("resubmitInput"),"input");
-   essayImporter.setMode(state.extra?.mode==="photo"?"photo":"text");
-   resubmitImporter.setMode(state.extra?.resubmitMode==="photo"?"photo":"text");
-   if(currentProblem&&document.getElementById("resubmitInput").value){
-     document.getElementById("resultArea").classList.add("show");
-     document.getElementById("resubmitPanel").style.display="block";
-   }
- }
-});
+window.OutpostKeioPrompt=function(lesson,{photo,answer}){const essay=String(answer||"").trim();if(!photo&&!essay)throw Error("答案を入力してください。");const problem={point:DATA.winter2026.pointA};return (photo?buildPhotoPrompt(problem):buildPrompt(problem,essay,false,null,null))+"\n\n"+CHATGPT_OUTPUT_OVERRIDE+"\n\n"+getExportInstruction();};
+})();
 </script>
-</body>
-</html>
+<script src="../../shared/lesson-ui.js"></script>
+</body></html>

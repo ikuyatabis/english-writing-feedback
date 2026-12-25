@@ -27,7 +27,8 @@ el("go").addEventListener("click",async()=>{
  const photo=el("answerFile").checked;
  try{
   const selected=document.querySelector('input[name="outputFormat"]:checked');
-  prompt=OutpostCore.buildPrompt(lesson,{mode:selected?selected.value:"screen",photo,answer:getAnswer()});
+  const builder=lesson.kind==="keio"?window.OutpostKeioPrompt:OutpostCore.buildPrompt;
+  prompt=builder(lesson,{mode:selected?selected.value:"screen",photo,answer:getAnswer()});
  }catch(e){f.className="error";f.textContent=e.message;return;}
  const clipboardResult=copyText(prompt);
  let tab=null;
@@ -36,7 +37,7 @@ el("go").addEventListener("click",async()=>{
  let copied=false;
  try{copied=await clipboardResult;}catch(e){}
  el("manual").value=prompt;
- if(copied){f.textContent="採点用データをコピーしました。ChatGPTの入力欄に貼り付け、問題文を貼り付けるか添付してください。"+(photo?" 答案の写真・PDFも忘れずに添付してください。":"");}
+ if(copied){f.textContent="採点用データをコピーしました。ChatGPTの入力欄に貼り付け、 "+(lesson.kind==="keio"?"討論本文・設問・注意事項":"問題文")+"を貼り付けるか添付してください。"+(photo?" 答案の写真・PDFも忘れずに添付してください。":"");}
  else {el("manualBox").style.display="block";f.className="error";f.textContent="自動コピーできませんでした。下の欄から手動でコピーしてください。";}
  if(!tab){el("manualBox").style.display="block";f.textContent+=" 新しいタブが開かなかった場合は、下のリンクからChatGPTを開いてください。";}
 });
