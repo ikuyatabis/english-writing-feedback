@@ -36,7 +36,7 @@ async function inspectPublicPage(page, viewport, name) {
   return layout;
 }
 async function checkPublicPages(browser) {
-  const files = ["index.html", "history/index.html", "ito/index.html", "buncan/index.html", "mita/index.html", "misc/index.html", "trans/index.html", "sum/index.html", "eiken/index.html", "brain/index.html"];
+  const files = ["index.html", "history/index.html", "ito/index.html", "buncan/index.html", "mita/index.html", "misc/index.html", "trans/index.html", "sum/index.html", "eiken/index.html", "brain/index.html", "outpost/index.html", "outpost/kyoto/01/index.html", "outpost/kyoto/02/index.html", "outpost/kyoto/03/index.html", "outpost/kyoto/04/index.html", "outpost/kyoto/05/index.html", "outpost/keio/02/index.html"];
   const fs = require("node:fs");
   const failures = [];
   for (const file of files) {
