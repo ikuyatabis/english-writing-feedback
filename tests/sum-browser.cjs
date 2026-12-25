@@ -174,6 +174,7 @@ async function checkHome(browser, name, width, height) {
   assert.equal(await page.locator(".card.outpost p").innerText(), "京大英語と慶大英語");
   assert.equal(await page.locator(".card.outpost").evaluate(n => getComputedStyle(n).borderTopColor), "rgb(212, 119, 50)");
   assert.equal(await page.locator(".card.outpost .new-mark").evaluate(n => getComputedStyle(n).backgroundColor), "rgb(212, 119, 50)");
+  assert.equal(await page.locator(".card.eiken .new-mark").evaluate(n => getComputedStyle(n).backgroundColor), "rgb(52, 125, 146)");
   for (const tag of ["h2", "p"]) {
     const outpostAlign = await page.locator(`.card.outpost ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
     const mitaAlign = await page.locator(`.card.mita ${tag}`).evaluate(n => getComputedStyle(n).textAlign);
