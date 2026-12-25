@@ -23,7 +23,9 @@ const testCode=[
  'globalThis.problem=getProblem("winter2026","A"); globalThis.promptBuilder=buildPrompt; globalThis.photoBuilder=buildPhotoPrompt; globalThis.handoff=handoffToChatGPT; globalThis.wordCount=countWords;'
 ].join('\n');
 vm.runInContext(testCode,context);
-assert.equal(context.problem.question,'Should UTA be supported? Why or why not?');
+assert.match(context.problem.question,/問題文非掲載/);
+assert.equal(Object.keys(context.problem.passages).length,0);
+assert.equal(context.problem.notes.length,0);
 const essay='I support UTA because tests can identify problems. However, Sloan argues that tests reduce creative thinking.';
 const wc=context.wordCount(essay);assert.equal(wc,16);
 (async()=>{
@@ -31,7 +33,7 @@ const wc=context.wordCount(essay);assert.equal(wc,16);
   context.outputMode=mode;
   await context.handoff(context.promptBuilder(context.problem,essay,false,null,null));
   const p=context.copied;
-  for(const t of ['Should UTA be supported?', 'Gil Evans:', 'Alfie Sloan:', 'Lisa Fleegan:', 'Monty Kohbra:', '教育の目的','決定する権限','直接引用時に引用符','点数化','８項目','## 八　書き直すときのポイント','語数: 16語',essay]) assert.ok(p.includes(t),'missing '+t);
+  for(const t of ['討論本文・設問・注意事項の提示または確認を求める', '問題文を推測・再現したり検索したりしない', '教育の目的','決定する権限','直接引用時に引用符','点数化','８項目','## 八　書き直すときのポイント','語数: 16語',essay]) assert.ok(p.includes(t),'missing '+t);
   assert.ok(!p.includes('2018年度')&&!p.includes('本文Ⅳ未収録')&&!p.includes('Vapeint (2014)'));
   assert.ok(mode==='screen'?p.includes('画面表示のみ：速度優先'):p.includes('Word書式：共通仕様'));
   assert.equal(context.opened,'https://chatgpt.com/');

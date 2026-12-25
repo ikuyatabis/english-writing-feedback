@@ -175,10 +175,10 @@ footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:
 <details class="tool-howto">
 <summary class="tool-howto-title"><strong>ChatGPTへの事前ログイン推奨（詳しい使い方はこちら）</strong></summary>
 <ol>
-<li>① 問題を確認します。</li>
+<li>① 講習テキストで該当問題を確認します。</li>
 <li>② 答案を入力するか、答案の写真／PDFを添付するチェックを入れます。</li>
 <li>③ <strong>「ChatGPTを開く」</strong>を押すと、採点基準と入力内容をまとめた採点用データが自動的にコピーされます。</li>
-<li>④ ChatGPTの入力欄に貼り付けて送信します。写真・PDFを使う場合は送信前に添付してください。</li>
+<li>④ ChatGPTの入力欄に貼り付け、問題文を貼り付けるか添付してから送信します。写真・PDF答案も必要に応じて添付してください。</li>
 </ol>
 <p class="hand-line"><span style="color:#c62828;font-weight:700">※無料プランをご利用の場合は、より丁寧な結果が得られる「思考モード」を送信前に選ぶことをおすすめします。</span><span style="font-weight:400">（入力欄左の「＋」または入力欄右のメニューから、<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.15em"><path d="M12 4.4C10.3 1 5.4 2.1 5.2 6A4.3 4.3 0 0 0 3.5 12a4.4 4.4 0 0 0 1.7 6c.2 3.9 5.1 5 6.8 1.6M12 4.4C13.7 1 18.6 2.1 18.8 6a4.3 4.3 0 0 1 1.7 6 4.4 4.4 0 0 1-1.7 6c-.2 3.9-5.1 5-6.8 1.6M12 4.4v15.2"/></svg>「考えて／より深く思考する／思考／Think」などを選んでください。表示名称は利用環境によって異なります）</span></p>
 <p class="hand-title">写真・PDFの場合</p>
@@ -188,14 +188,14 @@ footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:
 <main class="sheet-wrap">
 <section class="panel">
 <h2>問題を確認する</h2>
-<p class="question-text">Ⅱ　あなたが研究目的で留学を考える場合，留学先の選定にあたって最も重要と考えることを一つ挙げ，その理由を2点に絞って100語程度の英語で具体的に説明しなさい。</p>
+<p class="note">問題文は掲載していません。講習テキストで該当問題を確認し、ChatGPTに問題文を貼り付けるか写真・PDFを添付してください。</p>
 <p class="note">参考配点：40点満点（当ラボ独自の学習用基準）</p>
 </section>
 <section class="panel">
 <h2>答案を入力する</h2>
 <div id="textAnswers" class=""><div class="field"><label class="lbl" for="answer">英作文の答案（テキスト）</label><textarea id="answer" placeholder="答案を入力します。" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="none" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false"></textarea></div><p id="wordCount" class="note" aria-live="polite">0語</p></div>
 <label class="check"><input id="answerFile" type="checkbox" aria-controls="textAnswers photoGuide">答案の写真／PDFをChatGPTに添付する</label>
-<p class="note" id="photoGuide" hidden>ChatGPTを開いた後、採点用データを貼り付けて、答案の写真・PDFを添付してください。氏名などは写さないでください。</p>
+<p class="note" id="photoGuide" hidden>ChatGPTを開いた後、採点用データを貼り付けて、問題文と答案の写真・PDFを添付してください。氏名などは写さないでください。</p>
 </section>
 <section class="panel"><div class="output-format-picker" style="margin:12px 0 16px;padding:12px 14px;border:1px solid #c9c9c9;border-radius:8px">
   <div style="font-weight:700;margin-bottom:8px">添削結果の出力形式</div>
@@ -217,6 +217,6 @@ footer .footer-home-link:focus-visible{outline:2px solid #197fbc;outline-offset:
 <p class="disclaimer">この添削は学習支援のための参考情報であり、実際の入試の採点・合否を保証するものではありません。</p>
 <footer><a href="../../index.html" class="footer-home-link">柴田答案ラボ｜出張所へ戻る</a></footer>
 </main></div>
-<script id="lesson-data" type="application/json">{"id": "kyoto-3", "number": 3, "kind": "opinion", "label": "自由英作文（意見表明）", "question": "Ⅱ　あなたが研究目的で留学を考える場合，留学先の選定にあたって最も重要と考えることを一つ挙げ，その理由を2点に絞って100語程度の英語で具体的に説明しなさい。", "conditions": ["研究を目的とする留学（単なる語学学習・旅行・一般的な大学での勉強への読み替え不可）。研究そのものにどのような利益があるかを確認する。", "最も重要な選定条件を一つ明確に提示する。単に留学先・国を選ぶことが重要だ，という循環的主張は問いの答えになっていない。複数条件を並列にするだけで一つに絞れていない場合も確認。", "その一つの条件を評価する理由を独立して二つ示す。同じ理由の言い換えや，理由を別の選定条件にすり替えたものを機械的に二つと数えない。", "理由ごとに，研究目的との関連を具体的・論理的に説明する。研究との関連が明確であれば教授による指導，設備，専門分野の実績，研究資金，共同研究者・研究仲間，使用言語等を幅広く認める。生活環境・食文化も研究への具体的で説得的なつながりがあれば一律に排除しない。", "大学の規模を研究室の規模と根拠なく同一視する，著名であれば必ず予算や設備が豊富と断言する，研究を奨励しない大学が一般に存在すると仮定する等の飛躍に注意。語学を理由として挙げても研究のための文献・意見交換などと結び付けば可。結論が語学留学へずれる場合は指摘。", "一パラグラフを推奨（マニュアルの指導上の注意）。設問に段落数の明示はないので複数段落それ自体は減点しない。文ごとの改行等の助言は現行規定に従う。", "100語程度＝現行ラボ基準の90～110語を語数減点なしの範囲とする。外れる場合W＝15点（１回のみ）。理由数・語数の問題を重複減点しない。"], "note": "参考：マニュアルのモデルは適切な教授を条件として，留学中の研究上の機会・情報と，帰国後も及ぶ長期的な指導・影響の２つを論じる。模範解答との一致は不要。マニュアルの生徒答案例を一般的な判断材料として整理したもので，実際の生徒の記述は収録しない。"}</script>
+<script id="lesson-data" type="application/json">{"id": "kyoto-3", "number": 3, "kind": "opinion", "label": "自由英作文（意見表明）", "conditions": ["研究を目的とする留学（単なる語学学習・旅行・一般的な大学での勉強への読み替え不可）。研究そのものにどのような利益があるかを確認する。", "最も重要な選定条件を一つ明確に提示する。単に留学先・国を選ぶことが重要だ，という循環的主張は問いの答えになっていない。複数条件を並列にするだけで一つに絞れていない場合も確認。", "その一つの条件を評価する理由を独立して二つ示す。同じ理由の言い換えや，理由を別の選定条件にすり替えたものを機械的に二つと数えない。", "理由ごとに，研究目的との関連を具体的・論理的に説明する。研究との関連が明確であれば教授による指導，設備，専門分野の実績，研究資金，共同研究者・研究仲間，使用言語等を幅広く認める。生活環境・食文化も研究への具体的で説得的なつながりがあれば一律に排除しない。", "大学の規模を研究室の規模と根拠なく同一視する，著名であれば必ず予算や設備が豊富と断言する，研究を奨励しない大学が一般に存在すると仮定する等の飛躍に注意。語学を理由として挙げても研究のための文献・意見交換などと結び付けば可。結論が語学留学へずれる場合は指摘。", "一パラグラフを推奨（マニュアルの指導上の注意）。設問に段落数の明示はないので複数段落それ自体は減点しない。文ごとの改行等の助言は現行規定に従う。", "100語程度＝現行ラボ基準の90～110語を語数減点なしの範囲とする。外れる場合W＝15点（１回のみ）。理由数・語数の問題を重複減点しない。"], "note": "参考：マニュアルのモデルは適切な教授を条件として，留学中の研究上の機会・情報と，帰国後も及ぶ長期的な指導・影響の２つを論じる。模範解答との一致は不要。マニュアルの生徒答案例を一般的な判断材料として整理したもので，実際の生徒の記述は収録しない。"}</script>
 <script src="../../shared/lesson-ui.js"></script>
 </body></html>
