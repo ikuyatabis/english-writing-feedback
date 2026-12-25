@@ -138,7 +138,7 @@ async function checkHome(browser, name, width, height) {
   assert.equal(await page.locator(".card.ito .new-mark").count(), 0);
   assert.equal(await page.locator(".card.sum .new-mark").count(), 0);
   assert.equal(await page.locator(".card.dojo .new-mark").count(), 0);
-  for (const [card, label] of [["eiken", "試験運用中"]]) {
+  for (const [card, label] of [["eiken", "試験運用中"], ["outpost", "受講生向け"]]) {
     const badge = page.locator(".card." + card + " .new-mark");
     assert.equal(await badge.innerText(), label);
     assert.equal(await badge.isVisible(), true);
@@ -149,9 +149,11 @@ async function checkHome(browser, name, width, height) {
   assert.deepEqual(titles, [
     "ブレスト道場", "持ち込み診療所", "伊都への恋文",
     "ことのは研究室", "よりぬき図書館", "英検の庵",
-    "待ってろ文キャン", "三田キャンへの道", "出張所"
+    "待ってろ文キャン", "三田キャンへの道", "期間限定出張所"
   ]);
   assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして｜要約問題');
+  assert.equal(await page.locator(".card.buncan p").innerText(), "早大 文／文構｜英文要約");
+  assert.equal(await page.locator(".card.mita p").innerText(), "慶應大 経済｜自由英作文");
   assert.match(await page.locator(".lead").innerText(), /入試英語の支援ツール\s*でつ/);
   assert.equal(await page.locator(".lead-detsu").innerText(), "でつ");
   assert.equal(await page.locator(".lead-detsu").evaluate(e => getComputedStyle(e).display), "block");
@@ -176,21 +178,21 @@ async function checkHome(browser, name, width, height) {
     assert.equal(outpostAlign, mitaAlign, `Outpost ${tag} must align like existing cards`);
     assert(["left", "start"].includes(outpostAlign), `Outpost ${tag} must be left-aligned`);
   }
-  assert(bounds[8].y > bounds[7].y, "Outpost must appear on a separate final row");
-  const cardSpan = await page.locator(".card.outpost").evaluate(n => ({width: n.getBoundingClientRect().width, gridWidth: n.parentElement.getBoundingClientRect().width}));
-  assert(Math.abs(cardSpan.width - cardSpan.gridWidth) <= 1, "Outpost must span its full row");
+  assert(await page.locator(".grid .card").evaluateAll(nodes => nodes.every(n => n.parentElement === nodes[0].parentElement)), "All nine cards must share one grid");
   assert.equal(await page.locator(".card.dojo").getAttribute("href"), "./brain/");
   assert.equal(await page.locator(".card.dojo p").innerText(), "手始め｜自由英作文入門");
   assert.equal(await page.locator(".card.eiken p").innerText(), "準1～準2p｜ライティング");
   if(name==="mobile"){
     await page.setViewportSize({width:852,height:393});
     assert.equal(await page.locator(".card.eiken p").innerText(), "準1~準2p｜ライティング");
+    const lastRow=await page.locator(".card.buncan, .card.mita, .card.outpost").evaluateAll(nodes=>nodes.map(n=>Math.round(n.getBoundingClientRect().y)));
+    assert.equal(new Set(lastRow).size,1,"Final three cards must share a row in landscape");
     await page.setViewportSize({width,height});
     assert.equal(await page.locator(".card.eiken p").innerText(), "準1～準2p｜ライティング");
   }
   if (width > 830 || (width > 650 && width >= height)) {
-    // Three cards on each of the first two rows, then two cards on the final row.
-    for (const [first, last] of [[0, 2], [3, 5], [6, 7]]) {
+    // Three equally wide cards per row, including the final row.
+    for (const [first, last] of [[0, 2], [3, 5], [6, 8]]) {
       for (let i = first + 1; i <= last; i++) {
         assert.equal(bounds[i].y, bounds[first].y);
         assert(bounds[i].x > bounds[i - 1].x);
@@ -199,13 +201,15 @@ async function checkHome(browser, name, width, height) {
     }
     assert(bounds[3].y > bounds[2].y);
     assert(bounds[6].y > bounds[5].y);
-    assert(bounds[6].width > bounds[0].width);
+    assert.equal(bounds[6].width, bounds[0].width);
   } else if (width > 650) {
     // Two columns in portrait tablet mode.
     for(const i of [0,2,4,6]) assert.equal(bounds[i].y,bounds[i+1].y);
-    for(const i of [2,4,6]) assert(bounds[i].y>bounds[i-2].y);
+    for(const i of [2,4,6,8]) assert(bounds[i].y>bounds[i-2].y);
+    assert.equal(bounds[8].width,bounds[6].width);
   } else {
     assert(bounds.every((item, i) => i === 0 || item.y > bounds[i-1].y));
+    assert(bounds.every(item => item.width === bounds[0].width));
   }
   const maxWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   assert(maxWidth <= width + 1, "Homepage overflow: " + maxWidth + " > " + width);
