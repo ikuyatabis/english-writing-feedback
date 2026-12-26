@@ -153,7 +153,7 @@ async function checkHome(browser, name, width, height) {
   ]);
   assert.equal(await page.locator('.card.sum p').innerText(), '船頭多くして｜要約問題');
   assert.equal(await page.locator(".card.buncan p").innerText(), "早大 文･文構｜英文要約");
-  assert.equal(await page.locator(".card.mita p").innerText(), "慶応大 経済｜自由英作文");
+  assert.equal(await page.locator(".card.mita p").innerText(), "慶大 経済｜自由英作文");
   assert.match(await page.locator(".lead").innerText(), /入試英語の支援ツール\s*でつ/);
   assert.equal(await page.locator(".lead-detsu").innerText(), "でつ");
   assert.equal(await page.locator(".lead-detsu").evaluate(e => getComputedStyle(e).display), "block");
