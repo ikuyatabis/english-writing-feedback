@@ -24,6 +24,8 @@ for(let i=1;i<=5;i++){
    assert.ok(!('question' in d));assert.ok(p.includes('問題文の提示または確認を求める'));assert.ok(p.includes('問題文を推測・再現したり検索したりしない'));assert.ok(p.includes('公開解答例は検索せず'));
    assert.ok(p.includes('同じ会話で書き直した答案'));
    assert.ok(mode==='screen'?p.includes('Word・PDFファイルは作成しない'):p.includes('JIS B5（182×257mm）縦'));
+   assert.equal(p.includes('【ファイル名・文字化け防止：共通規定】'),mode!=='screen');
+   assert.equal(p.includes('_YYYYMMDD_HHMM'),mode!=='screen');
    if(mode==='pdf'||mode==='both')assert.ok(p.includes('PDF書式：Wordから変換'));
    if(photo){assert.ok(p.includes('添付されていなければ添削を保留'));assert.ok(!p.includes(d.kind==='task'?arr[0]:answer));}
    else {assert.ok(p.includes(d.kind==='task'?arr[0]:answer));}

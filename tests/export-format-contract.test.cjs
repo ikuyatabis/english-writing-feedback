@@ -16,6 +16,10 @@ const pages = [
   ["英検の庵", "eiken"]
 ];
 const modes = ["screen", "word", "pdf", "both"];
+function assertFilenameRule(prompt, mode) {
+  const requirements = ["【ファイル名・文字化け防止：共通規定】", "_YYYYMMDD_HHMM", "日本時間（JST）", "日本語・全角文字・空白・%をファイル名に含めない", "拡張子のみを変える", "文字化けや文字欠けがないことを確認する"];
+  for (const item of requirements) assert.equal(prompt.includes(item), mode !== "screen", mode + ": " + item);
+}
 const expectedMenu = [
   ["screen", "画面表示のみ（標準）※最速です"],
   ["word", "Word"],
@@ -103,6 +107,7 @@ for (const [name, directory] of pages) {
       checkMenu(html, directory);
       const prompt = getOutputInstruction(functionSource, mode);
       assert.equal(typeof prompt, "string");
+      assertFilenameRule(prompt, mode);
       if (mode === "screen") {
         assert.equal(prompt, "【画面表示のみ：速度優先】進捗表示や作業経過の報告は自主的に行わず，必要な確認を除き，結果を直接画面に示す。Word・PDFファイルは作成しない。");
         assert.doesNotMatch(prompt,/【ファイル出力|【Word書式|【PDF書式|【Word・PDF出力時の進捗表示/);
@@ -170,5 +175,6 @@ test("Brain dojo: pagination prohibition in actual Word-based output instruction
     const ctx={ $:id=>values[id],chosen:n=>({source:"own",level:"basic",output:mode,guide:"no",problemMode:"text",memoMode:"text"})[n], paperProblem:()=>false,paperMemo:()=>false,memoEntries:()=>[{id:"memo-free",value:"安全面"}],document:{querySelector:()=>({textContent:"構想メモ"})},difficultyLabel:v=>v,current:"" };
     const prompt=vm.runInNewContext(source+"\nbuild();",ctx,{timeout:3000});
     assert.equal(prompt.includes(paginationRule),mode!=="screen",mode);
+    assertFilenameRule(prompt, mode);
   }
 });
