@@ -68,7 +68,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>window.__copied.includes('This example')&&window.__opened==='https://chatgpt.com/');
       const prompt=await page.evaluate(()=>window.__copied);
       assert.match(prompt,/Word/);assert.match(prompt,/PDF/);assert.match(prompt,/問題文を推測・再現したり検索したりしない/);
-      if(id.startsWith('special/')){assert(prompt.includes('冬期講習／特別選抜英語 第'+Number(id.slice(-2))+'講'));assert(prompt.includes('和文英訳補充問題プリント'));assert(prompt.includes('満点：20点'));}
+      if(id.startsWith('special/')){assert(prompt.includes('冬期講習／特別選抜英語 第'+Number(id.slice(-2))+'講'));assert(prompt.includes('和文英訳補充問題プリント'));assert(prompt.includes('満点：20点'));assert(prompt.includes('区分の配点を超えた減点を他の区分に持ち越さない'));assert(prompt.includes('軽微なミスは１か所につき－1点'));}
       if(id==='kyoto/05')for(let i=1;i<=4;i++)assert(prompt.includes(answer+' '+i));
       await page.reload();
       assert.equal(await page.locator(id==='kyoto/05'?'#answer1':'#answer').inputValue(),id==='kyoto/05'?answer+' 1':answer);

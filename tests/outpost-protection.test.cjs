@@ -41,6 +41,8 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
       assert.equal(data.segments.length,3);
       assert.equal(data.manualScoring.max,20);
       assert.equal(data.manualScoring.parts.length,3);
+      assert.ok(data.manualScoring.parts.every(p=>Number.isInteger(p.max)&&p.max>=1&&!('grades' in p)));
+      assert.equal(data.manualScoring.parts.reduce((sum,p)=>sum+p.max,0),20);
       assert.ok(!Object.hasOwn(data,'model'));
       assert.equal(Object.hasOwn(data,"question"),false);
       assert.match(html, /<h2>問題<\/h2>/);

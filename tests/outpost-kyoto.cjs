@@ -44,13 +44,14 @@ for(let i=1;i<=5;i++){
  assert.equal(d.id,'special-'+i);
  assert.equal(d.segments.length,3);
  const scoring=d.manualScoring;
- const expected=[[[12,9,6,3,0],[6,4,3,2,0],[7,5,4,2,0]],[[6,4,3,1,0],[7,5,4,2,0],[7,5,4,2,0]],[[9,6,4,2,0],[8,6,4,2,0],[8,6,4,2,0]],[[4,3,2,1,0],[8,6,4,2,0],[8,6,4,2,0]],[[8,6,4,2,0],[6,4,3,1,0],[6,4,3,1,0]]][i-1];
+ const expected=[[9,5,6],[6,7,7],[8,6,6],[4,8,8],[8,6,6]][i-1];
  assert.equal(scoring.max,20);
- assert.equal(scoring.originalMax,i===1||i===3?25:20);
- assert.deepEqual(scoring.parts.map(p=>p.grades),expected);
+ assert.ok(!('originalMax' in scoring)&&!('excludeZeroMinor' in scoring));
+ assert.deepEqual(scoring.parts.map(p=>p.max),expected);
+ assert.ok(scoring.parts.every(p=>Number.isInteger(p.max)&&p.max>=1&&!('grades' in p)));
+ assert.equal(scoring.parts.reduce((sum,p)=>sum+p.max,0),20);
  assert.deepEqual(scoring.parts.map(p=>p.label),i===1||i===5?['第１文','第２文（A）','第２文（B）']:['第１文','第２文','第３文']);
- assert.equal(scoring.excludeZeroMinor,i===1||i===3);
- assert.match(html,/参考配点：20点満点（出典教材の採点基準に準拠）/);
+ assert.match(html,/参考配点：20点満点（当ラボ独自の減点法）/);
  assert.ok(!('question' in d)&&!('model' in d));
  assert.ok(entry.includes('href="./special/'+String(i).padStart(2,'0')+'/"'));
  assert.throws(()=>core.buildPrompt(d,{answer:''}),/答案を入力/);
@@ -60,18 +61,17 @@ for(let i=1;i<=5;i++){
    assert.ok(p.includes('和文英訳補充問題プリント')&&p.includes('満点：20点'));
    assert.ok(p.includes('問題文を推測・再現したり検索したりしない'));
    assert.ok(p.includes('「避ける」は原則として減点なし'));
-   assert.ok(p.includes('区分別段階評価（加点法）'));
-   assert.ok(p.includes('0件＝0点，1〜2件＝1点，3〜5件＝2点，6件以上＝3点'));
+   assert.ok(p.includes('区分別の減点法'));
+   assert.ok(p.includes('軽微なミスは１か所につき－1点'));
+   assert.ok(p.includes('－2点')&&p.includes('－3点以上'));
+   assert.ok(p.includes('区分の配点を超えた減点を他の区分に持ち越さない'));
+   assert.ok(p.includes('配点6点の区分の減点候補が7点なら'));
+   assert.ok(p.includes('全体への追加減点・一括減点なし'));
+   assert.ok(p.includes('配点・減点・得点はすべて整数'));
    assert.ok(p.includes('マニュアルの［△］')&&p.includes('それ自体で評価を下げず'));
    assert.ok(p.includes(scoring.source));
-   assert.ok(!p.includes('満点：20点（当ラボの和文英訳の既定配点）')&&!p.includes('満点から減点し'));
-   for(const row of scoring.parts){
-     assert.ok(p.includes(row.label+'：'+row.grades.join('／')+'点'));
-     const normalized=row.grades.map(n=>Math.round(n*20/scoring.originalMax*10)/10);
-     assert.ok(p.includes(row.label+'：'+normalized.join('／')+'点'));
-   }
-   assert.equal(p.includes('換算後一括減点は0／0.8／1.6／2.4点'),scoring.originalMax===25);
-   assert.equal(p.includes('区分評価が0点の箇所の軽微なミスは集計・減点対象外'),scoring.excludeZeroMinor);
+   assert.ok(!p.includes('満点：20点（当ラボの和文英訳の既定配点）')&&!p.includes('A／B／B′／C／D')&&!p.includes('0.8倍')&&!p.includes('段階点'));
+   for(const row of scoring.parts)assert.ok(p.includes(row.label+'：'+row.max+'点'));
    assert.ok(p.includes('模範解答全文を再現・転載しない'));
    if(i===4)assert.ok(p.includes('because 等の接続表現を必須としない'));
    if(i===5)assert.ok(p.includes('seem の省略も認める'));
