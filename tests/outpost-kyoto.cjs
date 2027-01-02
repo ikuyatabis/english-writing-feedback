@@ -42,7 +42,15 @@ for(let i=1;i<=5;i++){
  const d=JSON.parse(html.match(/<script id="lesson-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
  specialLessons.push(d);
  assert.equal(d.id,'special-'+i);
- assert.equal(d.segments.length,i===1?2:3);
+ assert.equal(d.segments.length,3);
+ const scoring=d.manualScoring;
+ const expected=[[[12,9,6,3,0],[6,4,3,2,0],[7,5,4,2,0]],[[6,4,3,1,0],[7,5,4,2,0],[7,5,4,2,0]],[[9,6,4,2,0],[8,6,4,2,0],[8,6,4,2,0]],[[4,3,2,1,0],[8,6,4,2,0],[8,6,4,2,0]],[[8,6,4,2,0],[6,4,3,1,0],[6,4,3,1,0]]][i-1];
+ assert.equal(scoring.max,20);
+ assert.equal(scoring.originalMax,i===1||i===3?25:20);
+ assert.deepEqual(scoring.parts.map(p=>p.grades),expected);
+ assert.deepEqual(scoring.parts.map(p=>p.label),i===1||i===5?['第１文','第２文（A）','第２文（B）']:['第１文','第２文','第３文']);
+ assert.equal(scoring.excludeZeroMinor,i===1||i===3);
+ assert.match(html,/参考配点：20点満点（出典教材の採点基準に準拠）/);
  assert.ok(!('question' in d)&&!('model' in d));
  assert.ok(entry.includes('href="./special/'+String(i).padStart(2,'0')+'/"'));
  assert.throws(()=>core.buildPrompt(d,{answer:''}),/答案を入力/);
@@ -52,6 +60,21 @@ for(let i=1;i<=5;i++){
    assert.ok(p.includes('和文英訳補充問題プリント')&&p.includes('満点：20点'));
    assert.ok(p.includes('問題文を推測・再現したり検索したりしない'));
    assert.ok(p.includes('「避ける」は原則として減点なし'));
+   assert.ok(p.includes('区分別段階評価（加点法）'));
+   assert.ok(p.includes('0件＝0点，1〜2件＝1点，3〜5件＝2点，6件以上＝3点'));
+   assert.ok(p.includes('マニュアルの［△］')&&p.includes('それ自体で評価を下げず'));
+   assert.ok(p.includes(scoring.source));
+   assert.ok(!p.includes('満点：20点（当ラボの和文英訳の既定配点）')&&!p.includes('満点から減点し'));
+   for(const row of scoring.parts){
+     assert.ok(p.includes(row.label+'：'+row.grades.join('／')+'点'));
+     const normalized=row.grades.map(n=>Math.round(n*20/scoring.originalMax*10)/10);
+     assert.ok(p.includes(row.label+'：'+normalized.join('／')+'点'));
+   }
+   assert.equal(p.includes('換算後一括減点は0／0.8／1.6／2.4点'),scoring.originalMax===25);
+   assert.equal(p.includes('区分評価が0点の箇所の軽微なミスは集計・減点対象外'),scoring.excludeZeroMinor);
+   assert.ok(p.includes('模範解答全文を再現・転載しない'));
+   if(i===4)assert.ok(p.includes('because 等の接続表現を必須としない'));
+   if(i===5)assert.ok(p.includes('seem の省略も認める'));
    assert.ok(p.includes('原文に忠実な合理的別解'));
    assert.equal(p.includes(answer),!photo);
    assert.equal(p.includes('_YYYYMMDD_HHMM'),mode!=='screen');

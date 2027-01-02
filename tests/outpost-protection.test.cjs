@@ -38,7 +38,10 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
       assert.equal(data.id,'special-'+Number(id.slice(-2)));
       assert.equal(data.course,'特別選抜英語');
       assert.equal(data.kind,'translation');
-      assert.equal(data.segments.length,id==='special/01'?2:3);
+      assert.equal(data.segments.length,3);
+      assert.equal(data.manualScoring.max,20);
+      assert.equal(data.manualScoring.parts.length,3);
+      assert.ok(!Object.hasOwn(data,'model'));
       assert.equal(Object.hasOwn(data,"question"),false);
       assert.match(html, /<h2>問題<\/h2>/);
       const excerpt=html.match(/<p class="question-text">([^<]+)<\/p>/);
