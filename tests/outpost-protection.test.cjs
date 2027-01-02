@@ -7,7 +7,7 @@ const {pathToFileURL} = require('node:url');
 const base = path.resolve(__dirname, '..');
 const HOST = 'https://test.invalid';
 const PASSWORD = 'local-test-password-not-a-real-secret';
-const lessons = ['kyoto/01','kyoto/02','kyoto/03','kyoto/04','kyoto/05','keio/02'];
+const lessons = ['kyoto/01','kyoto/02','kyoto/03','kyoto/04','kyoto/05','keio/02','special/01','special/02','special/03','special/04','special/05'];
 const files = lessons.map(id=>'/outpost/'+id+'/index.html');
 const readLesson = file=>fs.readFileSync(path.join(base,file.slice(1)),'utf8');
 const load = import(pathToFileURL(path.join(base, 'functions/_middleware.js')).href);
@@ -23,7 +23,7 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
     assert.match(html, /<meta[^>]+name="robots"[^>]+noindex/);
     assert.match(html, /href="\.\.\/\.\.\/index\.html"/);
     assert.doesNotMatch(html, /english-writing-feedback\.pages\.dev|ikuyatabis\.github\.io|__lab\/login|OUTPOST_LESSONS|LAB_ACCESS_PASSWORD|アクセス制限のある柴田答案ラボ/);
-    const match=html.match(/<script id="(?:lesson-data|kb-data)" type="application\/json">([\s\S]*?)<\/script>/);
+    const match=html.match(id.startsWith("keio/")?/<script id="kb-data" type="application\/json">([\s\S]*?)<\/script>/:/<script id="lesson-data" type="application\/json">([\s\S]*?)<\/script>/);
     assert.ok(match, id+' must contain lesson-specific criteria');
     const data=JSON.parse(match[1]);
     if(id.startsWith('kyoto/')){
@@ -34,16 +34,26 @@ test('GitHub Pages is the source: every menu links to a complete local lesson', 
       assert.ok(excerpt&&excerpt[1].endsWith("…")&&excerpt[1].length<=40,id+" must expose only a short opening extract");
       assert.ok(data.segments?.length||data.conditions?.length);
       assert.equal(data.kind,id==='kyoto/03'?'opinion':id==='kyoto/05'?'task':'translation');
+    } else if(id.startsWith('special/')){
+      assert.equal(data.id,'special-'+Number(id.slice(-2)));
+      assert.equal(data.course,'特別選抜英語');
+      assert.equal(data.kind,'translation');
+      assert.equal(data.segments.length,id==='special/01'?2:3);
+      assert.equal(Object.hasOwn(data,"question"),false);
+      assert.match(html, /<h2>問題<\/h2>/);
+      const excerpt=html.match(/<p class="question-text">([^<]+)<\/p>/);
+      assert.ok(excerpt&&excerpt[1].endsWith("…")&&excerpt[1].length<=40);
+      assert.match(html,/和文英訳補充問題プリントで確認し/);
     } else {
       assert.deepEqual(Object.keys(data),['winter2026']);
       assert.deepEqual(data.winter2026.passages,{});
       assert.deepEqual(data.winter2026.notes,[]);
       assert.match(data.winter2026.qA,/問題文非掲載/);
-      assert.match(html, /<h3>問題<\/h3><div class="q-text">⑸ [^<]{1,40}…<\/div>/);
-      assert.match(html,/id="essayInput"/);
+      assert.match(html, /<h2>問題<\/h2>[\s\S]*?<p class="question-text">⑸ [^<]{1,40}…<\/p>/);
+      assert.match(html,/id="answer"/);
     }
     assert.match(html,/ChatGPTを開く/);
-    assert.match(html,/講習テキストで確認し/);
+    assert.match(html,/(?:講習テキスト|和文英訳補充問題プリント)で確認し/);
   }
   assert(menu.includes('href="../index.html"'));
 });

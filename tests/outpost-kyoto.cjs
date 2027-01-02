@@ -36,6 +36,30 @@ for(let i=1;i<=5;i++){
   }
  }
 }
+const specialLessons=[];
+for(let i=1;i<=5;i++){
+ const html=fs.readFileSync(path.join(base,'special',String(i).padStart(2,'0'),'index.html'),'utf8');
+ const d=JSON.parse(html.match(/<script id="lesson-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+ specialLessons.push(d);
+ assert.equal(d.id,'special-'+i);
+ assert.equal(d.segments.length,i===1?2:3);
+ assert.ok(!('question' in d)&&!('model' in d));
+ assert.ok(entry.includes('href="./special/'+String(i).padStart(2,'0')+'/"'));
+ assert.throws(()=>core.buildPrompt(d,{answer:''}),/答案を入力/);
+ for(const mode of modes)for(const photo of [false,true]){
+   const p=core.buildPrompt(d,{mode,photo,answer});
+   assert.ok(p.includes('冬期講習／特別選抜英語 第'+i+'講 和文英訳（補充問題）'));
+   assert.ok(p.includes('和文英訳補充問題プリント')&&p.includes('満点：20点'));
+   assert.ok(p.includes('問題文を推測・再現したり検索したりしない'));
+   assert.ok(p.includes('「避ける」は原則として減点なし'));
+   assert.ok(p.includes('原文に忠実な合理的別解'));
+   assert.equal(p.includes(answer),!photo);
+   assert.equal(p.includes('_YYYYMMDD_HHMM'),mode!=='screen');
+   for(const [label,criterion] of d.segments){assert.ok(p.includes(label)&&p.includes(criterion));}
+   if(i===3)assert.ok(p.includes('your friends は最新版で『避ける』扱い'));
+   pass('Special '+i+' '+mode+' '+(photo?'photo':'text'));
+ }
+}
 assert.equal(core.countWords('  I  can\nwrite.  '),3);
 for(const n of [89,90,100,110,111]){const a=Array(n).fill('word').join(' ');assert.equal(core.countWords(a),n);assert.ok(core.buildPrompt(lessons[2],{answer:a}).includes('入力時の機械計数：'+n+'語'));}
 pass('word-count boundaries 89/90/100/110/111');
@@ -65,7 +89,7 @@ function mock(lesson,options={}){
  return {elements,get copied(){return copied;},get opened(){return opened;},get mounted(){return mounted;}};
 }
 (async()=>{
- for(const d of lessons){
+ for(const d of [...lessons,...specialLessons]){
   const m=mock(d);const el=m.elements;
   assert.equal(m.mounted,'outpost-2026-winter-'+d.id);
   await el.go.fire('click');assert.equal(m.opened,'');assert.match(el.feedback.textContent,/答案を入力/);

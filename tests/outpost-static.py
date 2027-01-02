@@ -17,7 +17,7 @@ class Parser(HTMLParser):
         if tag=='label' and attrs.get('for'):self.labels.append(attrs['for'])
     handle_startendtag=handle_starttag
 pages=list(outpost.rglob('*.html'))
-assert len(pages)==7
+assert len(pages)==12
 for p in sorted(pages):
     s=p.read_text()
     q=Parser();q.feed(s)
@@ -33,4 +33,4 @@ for p in sorted(pages):
         assert '../../index.html' in [v for _,v in q.links]
         assert all(x in q.ids for x in q.labels),f'Bad label {p}'
     print('PASS static '+str(p.relative_to(root)))
-print('TOTAL 7 pages verified')
+print('TOTAL 12 pages verified')
